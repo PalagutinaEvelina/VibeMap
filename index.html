@@ -24,12 +24,12 @@ main{max-width:1400px;margin:auto;padding:20px 20px 100px}
 .page{display:none}
 .page.active{display:block}
 #map{height:570px;border-radius:18px;margin-top:18px;z-index:1}
-nav{position:fixed;bottom:0;left:0;right:0;background:#1b1530;display:flex;justify-content:space-around;padding:10px 4px;z-index:1000}
-nav button{background:transparent;color:#c9b9e8;font-size:12px;padding:10px 7px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#1b1530;display:flex;justify-content:space-around;padding:10px 4px;z-index:1000;overflow-x:auto}
+nav button{background:transparent;color:#c9b9e8;font-size:12px;padding:10px 7px;white-space:nowrap}
 nav button.active{color:#c5a5ff}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:20px}
 .card{background:#211a35;border:1px solid #392c55;border-radius:16px;overflow:hidden;position:relative;transition:.25s}
-.card:hover{transform:translateY(-5px);box-shadow:0 12px 35px #0006}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 35px #0006}
 .card img{width:100%;height:165px;object-fit:cover;display:block}
 .card-content{padding:15px}
 .card h3{margin:0 0 8px}
@@ -39,8 +39,7 @@ nav button.active{color:#c5a5ff}
 .tag{background:#382951;color:#d9c6ff;padding:6px 9px;border-radius:8px;font-size:11px}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .actions button{font-size:12px;padding:9px 11px}
-.details-button{opacity:0;transform:translateY(5px);transition:.2s;background:#9565e8;color:white}
-.card:hover .details-button{opacity:1;transform:translateY(0)}
+.details-button{background:#9565e8;color:white}
 .search{margin-top:15px}
 .modal{display:none;position:fixed;inset:0;background:#000b;z-index:2000;align-items:center;justify-content:center;padding:15px}
 .modal.show{display:flex}
@@ -56,7 +55,7 @@ nav button.active{color:#c5a5ff}
 .check-option input{width:auto;margin:0}
 .comments{border-top:1px solid #493968;margin-top:15px;padding-top:13px}
 .comments-title{font-size:14px;color:#c5a5ff;font-weight:bold;margin-bottom:10px}
-.comment{background:#30264b;border-radius:10px;padding:10px;margin:8px 0}
+.comment{background:#30264b;border-radius:10px;padding:10px;margin:8px 0;overflow-wrap:anywhere}
 .comment-author{color:#c5a5ff;font-size:13px;font-weight:bold}
 .comment-text{font-size:13px;line-height:1.5;margin-top:5px;white-space:pre-wrap;overflow-wrap:anywhere}
 .comment-date{font-size:10px;color:#a99abd;margin-top:5px}
@@ -72,20 +71,22 @@ nav button.active{color:#c5a5ff}
 .stat{background:#30264b;padding:15px 5px;text-align:center;border-radius:12px}
 .stat strong{display:block;font-size:25px;color:#c5a5ff}
 .stat span{font-size:11px;color:#c2b8d5}
-
+.admin-section{background:#211a35;border:1px solid #493968;border-radius:15px;padding:16px;margin:18px 0}
+.admin-user{background:#30264b;border-radius:10px;padding:13px;margin:9px 0;overflow-wrap:anywhere}
+.admin-user p{margin:6px 0}
 @media(max-width:700px){
  main{padding:15px 12px 100px}
  #map{height:430px}
- nav button{font-size:10px;padding:9px 3px}
+ nav button{font-size:10px;padding:9px 5px}
  .check-grid{grid-template-columns:1fr}
- .details-button{opacity:1;transform:none}
  .details-modal-content{padding:16px}
+ .stats{gap:6px}
+ .stat strong{font-size:20px}
 }
 </style>
 </head>
 
 <body>
-
 <header>
   <div class="logo">✦ VibeMap</div>
   <div id="userInfo" class="muted">Гость</div>
@@ -117,14 +118,41 @@ nav button.active{color:#c5a5ff}
   <h1>Мой профиль</h1>
   <div id="profile"></div>
 </section>
+
+<section id="adminPage" class="page">
+  <h1>⚙ Панель администратора</h1>
+  <p class="muted">Управление VibeMap</p>
+
+  <div class="stats">
+    <div class="stat"><strong id="adminPlacesCount">0</strong><span>Места</span></div>
+    <div class="stat"><strong id="adminCommentsCount">0</strong><span>Комментарии</span></div>
+    <div class="stat"><strong id="adminUsersCount">0</strong><span>Пользователи</span></div>
+  </div>
+
+  <div class="admin-section">
+    <h2>📍 Все места</h2>
+    <div id="adminPlaces" class="cards"></div>
+  </div>
+
+  <div class="admin-section">
+    <h2>💬 Все комментарии</h2>
+    <div id="adminComments"></div>
+  </div>
+
+  <div class="admin-section">
+    <h2>👥 Пользователи</h2>
+    <div id="adminUsers"></div>
+  </div>
+</section>
 </main>
 
 <nav>
-  <button class="active" onclick="openPage('mapPage',this)">🗺 Карта</button>
-  <button onclick="openPage('catalogPage',this)">▦ Каталог</button>
-  <button onclick="openPage('favoritesPage',this)">♡ Избранное</button>
+  <button class="active" data-page="mapPage" onclick="openPage('mapPage',this)">🗺 Карта</button>
+  <button data-page="catalogPage" onclick="openPage('catalogPage',this)">▦ Каталог</button>
+  <button data-page="favoritesPage" onclick="openPage('favoritesPage',this)">♡ Избранное</button>
   <button onclick="startAdding()">＋ Добавить</button>
-  <button onclick="openPage('profilePage',this)">☻ Профиль</button>
+  <button data-page="profilePage" onclick="openPage('profilePage',this)">☻ Профиль</button>
+  <button id="adminNavButton" data-page="adminPage" style="display:none" onclick="openPage('adminPage',this)">⚙ Админ</button>
 </nav>
 
 <div class="modal" id="authModal">
@@ -159,11 +187,8 @@ nav button.active{color:#c5a5ff}
   <textarea id="placeDescription" placeholder="Расскажи об этом месте"></textarea>
   <label>Категория</label>
   <select id="placeCategory">
-    <option>Кафе</option>
-    <option>Ресторан</option>
-    <option>Прогулка</option>
-    <option>Развлечения</option>
-    <option>Другое</option>
+    <option>Кафе</option><option>Ресторан</option><option>Прогулка</option>
+    <option>Развлечения</option><option>Другое</option>
   </select>
   <label>Особенности</label>
   <div class="check-grid" id="featureInputs"></div>
@@ -198,12 +223,9 @@ nav button.active{color:#c5a5ff}
     <h2>Мой профиль</h2>
     <button class="secondary" onclick="closeModal('profileModal')">✕</button>
   </div>
-  <label>Имя</label>
-  <input id="profileName">
-  <label>Никнейм</label>
-  <input id="profileNick">
-  <label>О себе</label>
-  <textarea id="profileBio"></textarea>
+  <label>Имя</label><input id="profileName">
+  <label>Никнейм</label><input id="profileNick">
+  <label>О себе</label><textarea id="profileBio"></textarea>
   <label>Фотография профиля</label>
   <input type="file" id="profileAvatar" accept="image/*">
   <button class="primary" style="width:100%" onclick="saveProfile()">Сохранить</button>
@@ -215,232 +237,163 @@ nav button.active{color:#c5a5ff}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-// ======================================
-// НАСТРОЙКИ SUPABASE
-// ======================================
+const SUPABASE_URL='https://qnucsbpvxxwptikjipbt.supabase.co';
+const SUPABASE_KEY='sb_publishable_x1so_iGygUgjHvRI8_JFlQ_tafOszy-';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-const SUPABASE_URL = 'https://qnucsbpvxxwptikjipbt.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_x1so_iGygUgjHvRI8_JFlQ_tafOszy-';
-
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-// ======================================
-// ДАННЫЕ
-// ======================================
-
-const FEATURES = [
-  {id:'quiet',label:'☁️ Спокойное место'},
-  {id:'wifi',label:'📶 Есть Wi-Fi'},
-  {id:'sockets',label:'🔌 Есть розетки'},
-  {id:'nature',label:'🌳 На природе'},
-  {id:'cheap',label:'💸 Недорого'},
-  {id:'date',label:'💕 Для свиданий'},
-  {id:'friends',label:'🎉 Для компании'},
-  {id:'photo',label:'📸 Красивые фото'}
+const FEATURES=[
+{id:'quiet',label:'☁️ Спокойное место'},
+{id:'wifi',label:'📶 Есть Wi-Fi'},
+{id:'sockets',label:'🔌 Есть розетки'},
+{id:'nature',label:'🌳 На природе'},
+{id:'cheap',label:'💸 Недорого'},
+{id:'date',label:'💕 Для свиданий'},
+{id:'friends',label:'🎉 Для компании'},
+{id:'photo',label:'📸 Красивые фото'}
 ];
 
-let currentUser=null;
-let profile=null;
-let places=[];
-let comments=[];
-let favorites=[];
-let map;
-let markers=new Map();
-let selectedPoint=null;
-let authMode='login';
+let currentUser=null,profile=null,places=[],comments=[],favorites=[];
+let map,markers=new Map(),selectedPoint=null,authMode='login',isAdmin=false;
 
-function closeModal(id) {
-  document.getElementById(id).classList.remove('show');
-}
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+function showError(id,message){document.getElementById(id).textContent=message}
+function setBusy(button,busy,text){button.disabled=busy;button.textContent=busy?'Подожди...':text}
 
-function openPage(id,button) {
+function openPage(id,button){
+  if(id==='adminPage'&&!isAdmin){alert('Нет доступа к админ-панели.');return}
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
   if(button)button.classList.add('active');
-
   if(id==='mapPage'&&map)setTimeout(()=>map.invalidateSize(),150);
   if(id==='catalogPage')renderCatalog();
   if(id==='favoritesPage')renderFavorites();
   if(id==='profilePage')renderProfile();
+  if(id==='adminPage')renderAdmin();
 }
 
-function showError(id,message) {
-  document.getElementById(id).textContent=message;
-}
-
-function setBusy(button,busy,text) {
-  button.disabled=busy;
-  button.textContent=busy?'Подожди...':text;
-}
-
-// ======================================
 // АВТОРИЗАЦИЯ
-// ======================================
-
-function openAuth() {
-  authMode='login';
-  updateAuthForm();
-  document.getElementById('authModal').classList.add('show');
-}
-
-function switchAuth() {
-  authMode=authMode==='login'?'register':'login';
-  updateAuthForm();
-}
-
-function updateAuthForm() {
+function openAuth(){authMode='login';updateAuthForm();document.getElementById('authModal').classList.add('show')}
+function switchAuth(){authMode=authMode==='login'?'register':'login';updateAuthForm()}
+function updateAuthForm(){
   document.getElementById('authTitle').textContent=authMode==='login'?'Вход':'Регистрация';
   document.getElementById('nameField').style.display=authMode==='register'?'block':'none';
   document.getElementById('authSwitch').textContent=authMode==='login'?'Нет аккаунта? Зарегистрироваться':'Уже есть аккаунт? Войти';
   showError('authError','');
 }
 
-async function submitAuth() {
+async function submitAuth(){
   const email=document.getElementById('authEmail').value.trim();
   const password=document.getElementById('authPassword').value;
   const name=document.getElementById('authName').value.trim();
   const button=document.querySelector('#authModal .primary');
-
-  if(!email||!password) {
-    showError('authError','Заполни почту и пароль.');
-    return;
-  }
-  if(authMode==='register'&&!name) {
-    showError('authError','Введи своё имя.');
-    return;
-  }
-  if(password.length<6) {
-    showError('authError','Пароль должен содержать минимум 6 символов.');
-    return;
-  }
-
+  if(!email||!password){showError('authError','Заполни почту и пароль.');return}
+  if(authMode==='register'&&!name){showError('authError','Введи своё имя.');return}
+  if(password.length<6){showError('authError','Пароль должен содержать минимум 6 символов.');return}
   setBusy(button,true,'Продолжить');
-
-  try {
-    if(authMode==='register') {
+  try{
+    if(authMode==='register'){
       const {data,error}=await db.auth.signUp({email,password,options:{data:{name}}});
       if(error)throw error;
-
-      if(data.session) {
+      if(data.session){
         currentUser=data.user;
         await saveInitialProfile(name);
         closeModal('authModal');
         await loadEverything();
-      } else {
+      }else{
         showError('authError','Регистрация создана. Проверь почту и подтверди адрес, затем войди.');
       }
-    } else {
+    }else{
       const {data,error}=await db.auth.signInWithPassword({email,password});
       if(error)throw error;
       currentUser=data.user;
       closeModal('authModal');
       await loadEverything();
     }
-  } catch(error) {
-    showError('authError',error.message||'Ошибка авторизации.');
-  } finally {
-    setBusy(button,false,'Продолжить');
-  }
+  }catch(error){showError('authError',error.message||'Ошибка авторизации.')}
+  finally{setBusy(button,false,'Продолжить')}
 }
 
-async function saveInitialProfile(name) {
+async function saveInitialProfile(name){
   if(!currentUser)return;
-  const {error}=await db.from('profiles').upsert({
-    id:currentUser.id,name,nickname:'',bio:''
-  });
-  if(error)console.error('Ошибка профиля:',error.message);
+  const {error}=await db.from('profiles').upsert({id:currentUser.id,name,nickname:'',bio:''});
+  if(error)console.error(error.message);
 }
 
-async function logout() {
+async function logout(){
   const {error}=await db.auth.signOut();
-  if(error) {
-    alert(error.message);
-    return;
-  }
-  currentUser=null;
-  profile=null;
-  favorites=[];
-  comments=[];
+  if(error){alert(error.message);return}
+  currentUser=null;profile=null;favorites=[];comments=[];isAdmin=false;
   await loadEverything();
-  openPage('mapPage',document.querySelector('nav button'));
+  openPage('mapPage',document.querySelector('[data-page="mapPage"]'));
 }
 
-function updateHeader() {
+function updateHeader(){
   document.getElementById('userInfo').textContent=currentUser?(profile?.name||currentUser.email):'Гость';
   const button=document.getElementById('authButton');
   button.textContent=currentUser?'Выйти':'Войти';
   button.onclick=currentUser?logout:openAuth;
+  document.getElementById('adminNavButton').style.display=isAdmin?'block':'none';
 }
 
-// ======================================
-// ПРОФИЛЬ
-// ======================================
-
-async function loadProfile() {
-  if(!currentUser) {
-    profile=null;
+// ПРОВЕРКА АДМИНИСТРАТОРА
+async function checkAdmin(){
+  isAdmin=false;
+  if(!currentUser){
+    document.getElementById('adminNavButton').style.display='none';
     return;
   }
+  const {data,error}=await db.from('admins').select('user_id').eq('user_id',currentUser.id).maybeSingle();
+  if(error){
+    console.error('Проверка администратора:',error.message);
+    document.getElementById('adminNavButton').style.display='none';
+    return;
+  }
+  isAdmin=!!data;
+  document.getElementById('adminNavButton').style.display=isAdmin?'block':'none';
+}
 
+// ПРОФИЛЬ
+async function loadProfile(){
+  if(!currentUser){profile=null;return}
   const {data,error}=await db.from('profiles').select('*').eq('id',currentUser.id).maybeSingle();
   if(error)throw error;
-
-  if(!data) {
+  if(!data){
     await saveInitialProfile(currentUser.user_metadata?.name||'Пользователь');
     const result=await db.from('profiles').select('*').eq('id',currentUser.id).single();
     if(result.error)throw result.error;
     profile=result.data;
-  } else {
-    profile=data;
-  }
+  }else profile=data;
 }
 
-async function saveProfile() {
+async function saveProfile(){
   if(!currentUser)return;
-
   const name=document.getElementById('profileName').value.trim();
   const nickname=document.getElementById('profileNick').value.trim();
   const bio=document.getElementById('profileBio').value.trim();
   const file=document.getElementById('profileAvatar').files[0];
   const button=document.querySelector('#profileModal .primary');
-
-  if(!name) {
-    showError('profileError','Имя не может быть пустым.');
-    return;
-  }
-
+  if(!name){showError('profileError','Имя не может быть пустым.');return}
   setBusy(button,true,'Сохранить');
-
-  try {
+  try{
     let avatarUrl=profile?.avatar_url||null;
-
-    if(file) {
+    if(file){
       if(!file.type.startsWith('image/'))throw new Error('Выбери изображение.');
       if(file.size>5*1024*1024)throw new Error('Фотография должна быть меньше 5 МБ.');
-
       const path=currentUser.id+'/avatar-'+Date.now()+'.jpg';
-      const {error:uploadError}=await db.storage.from('place-images').upload(path,file,{upsert:true,contentType:file.type});
-      if(uploadError)throw uploadError;
-
+      const {error}=await db.storage.from('place-images').upload(path,file,{upsert:true,contentType:file.type});
+      if(error)throw error;
       avatarUrl=db.storage.from('place-images').getPublicUrl(path).data.publicUrl;
     }
-
-    const {error}=await db.from('profiles').upsert({
-      id:currentUser.id,name,nickname,bio,avatar_url:avatarUrl
-    });
+    const {error}=await db.from('profiles').upsert({id:currentUser.id,name,nickname,bio,avatar_url:avatarUrl});
     if(error)throw error;
-
     closeModal('profileModal');
     await loadEverything();
-  } catch(error) {
-    showError('profileError',error.message);
-  } finally {
-    setBusy(button,false,'Сохранить');
-  }
+  }catch(error){showError('profileError',error.message)}
+  finally{setBusy(button,false,'Сохранить')}
 }
 
-function editProfile() {
+function editProfile(){
   if(!profile)return;
   document.getElementById('profileName').value=profile.name||'';
   document.getElementById('profileNick').value=profile.nickname||'';
@@ -450,24 +403,21 @@ function editProfile() {
   document.getElementById('profileModal').classList.add('show');
 }
 
-function renderProfile() {
+function renderProfile(){
   const box=document.getElementById('profile');
-
-  if(!currentUser) {
+  if(!currentUser){
     box.innerHTML='<div class="empty">Войди или зарегистрируйся, чтобы открыть профиль.<br><br><button class="primary" onclick="openAuth()">Войти</button></div>';
     return;
   }
-
   const own=places.filter(p=>p.user_id===currentUser.id);
   const avatar=profile?.avatar_url||'https://placehold.co/300x300/382951/c5a5ff?text=USER';
-
   box.innerHTML=`
     <div class="profile-card">
       <img class="avatar" src="${avatar}" alt="Аватар">
-      <h2>${profile?.name||'Пользователь'}</h2>
-      <p class="muted">${profile?.nickname||''}</p>
-      <p class="muted">${currentUser.email}</p>
-      <p>${profile?.bio||'Расскажи немного о себе ✨'}</p>
+      <h2>${escapeHTML(profile?.name||'Пользователь')}</h2>
+      <p class="muted">${escapeHTML(profile?.nickname||'')}</p>
+      <p class="muted">${escapeHTML(currentUser.email)}</p>
+      <p>${escapeHTML(profile?.bio||'Расскажи немного о себе ✨')}</p>
       <div class="stats">
         <div class="stat"><strong>${own.length}</strong><span>Мои места</span></div>
         <div class="stat"><strong>${favorites.length}</strong><span>Избранное</span></div>
@@ -479,30 +429,22 @@ function renderProfile() {
       <button class="secondary" style="width:100%;margin-top:10px" onclick="logout()">Выйти</button>
     </div>
     <h2>Мои последние места</h2>
-    <div id="myPlaces" class="cards"></div>
-  `;
-
+    <div id="myPlaces" class="cards"></div>`;
   renderCards('myPlaces',own.slice().reverse().slice(0,3));
 }
 
-function showMyPlaces() {
+function showMyPlaces(){
   if(!currentUser)return;
   const own=places.filter(p=>p.user_id===currentUser.id);
   document.getElementById('profile').innerHTML=`
-    <div class="topline">
-      <h2>Мои места</h2>
-      <button class="secondary" onclick="renderProfile()">Назад</button>
-    </div>
+    <div class="topline"><h2>Мои места</h2><button class="secondary" onclick="renderProfile()">Назад</button></div>
     <div id="myPlaces" class="cards"></div>`;
   renderCards('myPlaces',own);
 }
 
-// ======================================
 // ЗАГРУЗКА ДАННЫХ
-// ======================================
-
-async function loadEverything() {
-  try {
+async function loadEverything(){
+  try{
     const {data:placeData,error:placeError}=await db.from('places').select('*').order('created_at',{ascending:false});
     if(placeError)throw placeError;
     places=placeData||[];
@@ -511,683 +453,461 @@ async function loadEverything() {
     if(commentError)throw commentError;
     comments=commentData||[];
 
-    if(currentUser) {
+    if(currentUser){
       await loadProfile();
       const {data:favoriteData,error:favoriteError}=await db.from('favorites').select('place_id').eq('user_id',currentUser.id);
       if(favoriteError)throw favoriteError;
       favorites=(favoriteData||[]).map(f=>f.place_id);
-    } else {
-      profile=null;
-      favorites=[];
+    }else{
+      profile=null;favorites=[];
     }
 
+    await checkAdmin();
     updateHeader();
     renderCatalog();
     renderFavorites();
     renderProfile();
     refreshMarkers();
 
+    if(isAdmin&&document.getElementById('adminPage').classList.contains('active')){
+      await renderAdmin();
+    }
+
     const modal=document.getElementById('detailsModal');
-    if(modal.classList.contains('show')) {
+    if(modal.classList.contains('show')){
       const id=modal.dataset.placeId;
       if(id)openPlaceDetails(id);
     }
-  } catch(error) {
+  }catch(error){
     console.error(error);
     alert('Ошибка загрузки данных: '+error.message);
   }
 }
 
-// ======================================
 // КАРТА
-// ======================================
-
-function initMap() {
+function initMap(){
   map=L.map('map').setView([55.751244,37.618423],12);
-
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
-    attribution:'© OpenStreetMap'
-  }).addTo(map);
-
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(map);
   map.on('click',event=>{
-    if(!currentUser) {
-      openAuth();
-      return;
-    }
-
+    if(!currentUser){openAuth();return}
     selectedPoint={lat:event.latlng.lat,lng:event.latlng.lng};
     document.getElementById('placeCoords').textContent='Координаты выбраны ✓';
+    showError('placeError','');
     document.getElementById('placeModal').classList.add('show');
   });
 }
 
-function refreshMarkers() {
+function refreshMarkers(){
   if(!map)return;
-
   markers.forEach(marker=>map.removeLayer(marker));
   markers.clear();
-
   places.forEach(place=>{
     const marker=L.marker([place.lat,place.lng]).addTo(map);
-
     const popup=document.createElement('div');
-    popup.style.minWidth='190px';
-    popup.style.maxWidth='260px';
-    popup.style.color='#211a35';
-
+    popup.style.minWidth='190px';popup.style.maxWidth='260px';popup.style.color='#211a35';
     const title=document.createElement('strong');
-    title.textContent=place.name;
-    title.style.display='block';
-    title.style.fontSize='15px';
-    title.style.marginBottom='6px';
-
+    title.textContent=place.name;title.style.display='block';title.style.marginBottom='6px';
     const category=document.createElement('div');
-    category.textContent=place.category;
-    category.style.color='#8055c5';
-    category.style.fontSize='12px';
-    category.style.marginBottom='7px';
-
+    category.textContent=place.category;category.style.color='#8055c5';category.style.marginBottom='7px';
     const description=document.createElement('p');
     description.textContent=place.description||'Описание отсутствует';
-    description.style.fontSize='12px';
-    description.style.margin='0 0 10px';
-    description.style.lineHeight='1.4';
-
-    const detailsButton=document.createElement('button');
-    detailsButton.textContent='Подробнее';
-    detailsButton.style.background='#9565e8';
-    detailsButton.style.color='white';
-    detailsButton.style.padding='9px 13px';
-    detailsButton.style.borderRadius='8px';
-    detailsButton.style.width='100%';
-    detailsButton.onclick=()=>{
-      map.closePopup();
-      openPlaceDetails(place.id);
-    };
-
-    popup.append(title,category,description,detailsButton);
-    marker.bindPopup(popup);
-    markers.set(place.id,marker);
+    const button=document.createElement('button');
+    button.textContent='Подробнее';button.style.background='#9565e8';button.style.color='white';
+    button.onclick=()=>{map.closePopup();openPlaceDetails(place.id)};
+    popup.append(title,category,description,button);
+    marker.bindPopup(popup);markers.set(place.id,marker);
   });
 }
 
-function searchMap() {
+function searchMap(){
   const query=document.getElementById('mapSearch').value.toLowerCase().trim();
-  const box=document.getElementById('mapResults');
-  box.innerHTML='';
+  const box=document.getElementById('mapResults');box.innerHTML='';
   if(!query)return;
-
-  const found=places.filter(p=>(p.name+' '+p.description+' '+p.category).toLowerCase().includes(query));
-
-  found.slice(0,8).forEach(place=>{
+  places.filter(p=>(p.name+' '+p.description+' '+p.category).toLowerCase().includes(query)).slice(0,8).forEach(place=>{
     const button=document.createElement('button');
-    button.className='secondary';
-    button.style.width='100%';
-    button.style.textAlign='left';
-    button.style.margin='4px 0';
-    button.textContent='📍 '+place.name;
-    button.onclick=()=>{
-      map.setView([place.lat,place.lng],16);
-      markers.get(place.id)?.openPopup();
-      box.innerHTML='';
-    };
+    button.className='secondary';button.style.width='100%';button.style.textAlign='left';
+    button.style.margin='4px 0';button.textContent='📍 '+place.name;
+    button.onclick=()=>{map.setView([place.lat,place.lng],16);markers.get(place.id)?.openPopup();box.innerHTML=''};
     box.appendChild(button);
   });
 }
 
-function startAdding() {
-  if(!currentUser) {
-    openAuth();
-    return;
-  }
-  openPage('mapPage',document.querySelector('nav button'));
+function startAdding(){
+  if(!currentUser){openAuth();return}
+  openPage('mapPage',document.querySelector('[data-page="mapPage"]'));
   alert('Нажми на нужную точку карты, чтобы добавить место.');
 }
 
-// ======================================
 // ДОБАВЛЕНИЕ МЕСТ
-// ======================================
-
-function renderFeatureInputs() {
-  const box=document.getElementById('featureInputs');
-  box.innerHTML='';
-
+function renderFeatureInputs(){
+  const box=document.getElementById('featureInputs');box.innerHTML='';
   FEATURES.forEach(feature=>{
-    const label=document.createElement('label');
-    label.className='check-option';
-
-    const input=document.createElement('input');
-    input.type='checkbox';
-    input.value=feature.id;
-
-    const span=document.createElement('span');
-    span.textContent=feature.label;
-
-    label.append(input,span);
-    box.appendChild(label);
+    const label=document.createElement('label');label.className='check-option';
+    const input=document.createElement('input');input.type='checkbox';input.value=feature.id;
+    const span=document.createElement('span');span.textContent=feature.label;
+    label.append(input,span);box.appendChild(label);
   });
 }
 
-async function uploadImage(file) {
+async function uploadImage(file){
   if(!file)return null;
   if(!file.type.startsWith('image/'))throw new Error('Выбери изображение.');
   if(file.size>5*1024*1024)throw new Error('Изображение должно быть меньше 5 МБ.');
-
   const extension=(file.name.split('.').pop()||'jpg').replace(/[^a-zA-Z0-9]/g,'');
   const path=currentUser.id+'/'+crypto.randomUUID()+'.'+extension;
-
-  const {error}=await db.storage.from('place-images').upload(path,file,{
-    contentType:file.type,upsert:false
-  });
+  const {error}=await db.storage.from('place-images').upload(path,file,{contentType:file.type,upsert:false});
   if(error)throw error;
-
   return db.storage.from('place-images').getPublicUrl(path).data.publicUrl;
 }
 
-async function savePlace() {
-  if(!currentUser) {
-    openAuth();
-    return;
-  }
-  if(!selectedPoint) {
-    showError('placeError','Сначала выбери точку на карте.');
-    return;
-  }
-
+async function savePlace(){
+  if(!currentUser){openAuth();return}
+  if(!selectedPoint){showError('placeError','Сначала выбери точку на карте.');return}
   const name=document.getElementById('placeName').value.trim();
   const description=document.getElementById('placeDescription').value.trim();
   const category=document.getElementById('placeCategory').value;
   const file=document.getElementById('placeImage').files[0];
   const features=Array.from(document.querySelectorAll('#featureInputs input:checked')).map(i=>i.value);
   const button=document.querySelector('#placeModal .primary');
-
-  if(!name) {
-    showError('placeError','Введи название места.');
-    return;
-  }
-
+  if(!name){showError('placeError','Введи название места.');return}
   setBusy(button,true,'Опубликовать');
-
-  try {
+  try{
     const imageUrl=await uploadImage(file);
-
     const {error}=await db.from('places').insert({
       user_id:currentUser.id,name,description,category,
-      lat:selectedPoint.lat,lng:selectedPoint.lng,
-      image_url:imageUrl,features
+      lat:selectedPoint.lat,lng:selectedPoint.lng,image_url:imageUrl,features
     });
     if(error)throw error;
-
     closeModal('placeModal');
     document.getElementById('placeName').value='';
     document.getElementById('placeDescription').value='';
     document.getElementById('placeImage').value='';
     document.querySelectorAll('#featureInputs input').forEach(i=>i.checked=false);
     selectedPoint=null;
-
     await loadEverything();
-    openPage('catalogPage',document.querySelectorAll('nav button')[1]);
-  } catch(error) {
-    showError('placeError',error.message);
-  } finally {
-    setBusy(button,false,'Опубликовать');
-  }
+    openPage('catalogPage',document.querySelector('[data-page="catalogPage"]'));
+  }catch(error){showError('placeError',error.message)}
+  finally{setBusy(button,false,'Опубликовать')}
 }
 
-// ======================================
-// КАТАЛОГ И КАРТОЧКИ
-// ======================================
-
-function renderCatalog() {
+// КАТАЛОГ
+function renderCatalog(){
   const query=(document.getElementById('catalogSearch')?.value||'').toLowerCase().trim();
   const filtered=places.filter(p=>(p.name+' '+p.description+' '+p.category+' '+(p.features||[]).join(' ')).toLowerCase().includes(query));
   renderCards('catalog',filtered);
 }
 
-function renderCards(containerId,list) {
-  const box=document.getElementById(containerId);
-  if(!box)return;
+function escapeHTML(value){
+  return String(value??'').replace(/[&<>"']/g,char=>({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  })[char]);
+}
+
+function renderCards(containerId,list){
+  const box=document.getElementById(containerId);if(!box)return;
   box.innerHTML='';
-
-  if(!list.length) {
-    box.innerHTML='<div class="empty">Пока здесь нет мест.</div>';
-    return;
-  }
-
+  if(!list.length){box.innerHTML='<div class="empty">Пока здесь нет мест.</div>';return}
   list.forEach(place=>{
-    const card=document.createElement('div');
-    card.className='card';
-
+    const card=document.createElement('div');card.className='card';
     const image=document.createElement('img');
     image.src=place.image_url||'https://placehold.co/600x400/30264b/ffffff?text=VibeMap';
-    image.alt=place.name;
-
-    const content=document.createElement('div');
-    content.className='card-content';
-
-    const title=document.createElement('h3');
-    title.textContent=place.name;
-
-    const category=document.createElement('div');
-    category.className='category';
-    category.textContent=place.category;
-
-    const description=document.createElement('p');
-    description.className='description';
+    image.alt=place.name||'Фото места';
+    const content=document.createElement('div');content.className='card-content';
+    const title=document.createElement('h3');title.textContent=place.name;
+    const category=document.createElement('div');category.className='category';category.textContent=place.category;
+    const description=document.createElement('p');description.className='description';
     const fullDescription=place.description||'Описание отсутствует';
     description.textContent=fullDescription.length>110?fullDescription.slice(0,110)+'...':fullDescription;
-
-    const tags=document.createElement('div');
-    tags.className='tags';
-
+    const tags=document.createElement('div');tags.className='tags';
     (place.features||[]).forEach(id=>{
-      const feature=FEATURES.find(f=>f.id===id);
-      if(!feature)return;
-      const tag=document.createElement('span');
-      tag.className='tag';
-      tag.textContent=feature.label;
-      tags.appendChild(tag);
+      const feature=FEATURES.find(f=>f.id===id);if(!feature)return;
+      const tag=document.createElement('span');tag.className='tag';tag.textContent=feature.label;tags.appendChild(tag);
     });
-
-    const actions=document.createElement('div');
-    actions.className='actions';
-
-    const detailsButton=document.createElement('button');
-    detailsButton.className='details-button';
-    detailsButton.textContent='Подробнее';
-    detailsButton.onclick=()=>openPlaceDetails(place.id);
-    actions.appendChild(detailsButton);
-
-    const favoriteButton=document.createElement('button');
-    favoriteButton.className='secondary';
-    favoriteButton.textContent=favorites.includes(place.id)?'★ В избранном':'☆ В избранное';
-    favoriteButton.onclick=()=>toggleFavorite(place.id);
-    actions.appendChild(favoriteButton);
-
-    if(currentUser&&place.user_id===currentUser.id) {
-      const deleteButton=document.createElement('button');
-      deleteButton.className='danger';
-      deleteButton.textContent='Удалить';
-      deleteButton.onclick=()=>deletePlace(place.id);
-      actions.appendChild(deleteButton);
+    const actions=document.createElement('div');actions.className='actions';
+    const details=document.createElement('button');details.className='details-button';
+    details.textContent='Подробнее';details.onclick=()=>openPlaceDetails(place.id);actions.appendChild(details);
+    const favorite=document.createElement('button');favorite.className='secondary';
+    favorite.textContent=favorites.includes(place.id)?'★ В избранном':'☆ В избранное';
+    favorite.onclick=()=>toggleFavorite(place.id);actions.appendChild(favorite);
+    if(currentUser&&place.user_id===currentUser.id){
+      const remove=document.createElement('button');remove.className='danger';
+      remove.textContent='Удалить';remove.onclick=()=>deletePlace(place.id);actions.appendChild(remove);
     }
-
-    const commentsBox=document.createElement('div');
-    commentsBox.className='comments';
+    const commentsBox=document.createElement('div');commentsBox.className='comments';
     renderComments(place,commentsBox);
-
     content.append(title,category,description);
     if(place.features?.length)content.appendChild(tags);
-    content.append(actions,commentsBox);
-
-    card.append(image,content);
-    box.appendChild(card);
+    content.append(actions,commentsBox);card.append(image,content);box.appendChild(card);
   });
 }
 
-// ======================================
 // ПОДРОБНОЕ ОКНО
-// ======================================
-
-function openPlaceDetails(placeId) {
-  const place=places.find(p=>String(p.id)===String(placeId));
-  if(!place)return;
-
-  const modal=document.getElementById('detailsModal');
-  modal.dataset.placeId=place.id;
-
+function openPlaceDetails(placeId){
+  const place=places.find(p=>String(p.id)===String(placeId));if(!place)return;
+  const modal=document.getElementById('detailsModal');modal.dataset.placeId=place.id;
   document.getElementById('detailsTitle').textContent=place.name;
   document.getElementById('detailsCategory').textContent=place.category;
   document.getElementById('detailsDescription').textContent=place.description||'Описание отсутствует.';
-
   const image=document.getElementById('detailsImage');
-  image.src=place.image_url||'https://placehold.co/600x400/30264b/ffffff?text=VibeMap';
-  image.alt=place.name;
-
-  const tags=document.getElementById('detailsTags');
-  tags.innerHTML='';
-
+  image.src=place.image_url||'https://placehold.co/600x400/30264b/ffffff?text=VibeMap';image.alt=place.name;
+  const tags=document.getElementById('detailsTags');tags.innerHTML='';
   (place.features||[]).forEach(id=>{
-    const feature=FEATURES.find(f=>f.id===id);
-    if(!feature)return;
-    const tag=document.createElement('span');
-    tag.className='tag';
-    tag.textContent=feature.label;
-    tags.appendChild(tag);
+    const feature=FEATURES.find(f=>f.id===id);if(!feature)return;
+    const tag=document.createElement('span');tag.className='tag';tag.textContent=feature.label;tags.appendChild(tag);
   });
-
-  const favoriteButton=document.getElementById('detailsFavorite');
-  favoriteButton.textContent=favorites.includes(place.id)?'★ В избранном':'☆ В избранное';
-  favoriteButton.onclick=()=>toggleFavorite(place.id);
-
-  const commentsBox=document.getElementById('detailsComments');
-  commentsBox.innerHTML='';
-  renderComments(place,commentsBox);
-
-  modal.classList.add('show');
+  const favorite=document.getElementById('detailsFavorite');
+  favorite.textContent=favorites.includes(place.id)?'★ В избранном':'☆ В избранное';
+  favorite.onclick=()=>toggleFavorite(place.id);
+  const commentsBox=document.getElementById('detailsComments');commentsBox.innerHTML='';
+  renderComments(place,commentsBox);modal.classList.add('show');
 }
 
-// ======================================
-// КОММЕНТАРИИ С ФОТОГРАФИЯМИ
-// ======================================
-
-function renderComments(place,box) {
+// КОММЕНТАРИИ
+function renderComments(place,box){
   const list=comments.filter(c=>String(c.place_id)===String(place.id));
-
-  const title=document.createElement('div');
-  title.className='comments-title';
-  title.textContent='💬 Комментарии ('+list.length+')';
-  box.appendChild(title);
-
+  const title=document.createElement('div');title.className='comments-title';
+  title.textContent='💬 Комментарии ('+list.length+')';box.appendChild(title);
   list.forEach(comment=>{
-    const item=document.createElement('div');
-    item.className='comment';
-
-    const author=document.createElement('div');
-    author.className='comment-author';
+    const item=document.createElement('div');item.className='comment';
+    const author=document.createElement('div');author.className='comment-author';
     author.textContent=comment.author_name||'Пользователь';
-
-    const text=document.createElement('div');
-    text.className='comment-text';
-    text.textContent=comment.body;
-
+    const text=document.createElement('div');text.className='comment-text';text.textContent=comment.body;
     item.append(author,text);
-
-    if(comment.image_url) {
-      const image=document.createElement('img');
-      image.className='comment-photo';
-      image.src=comment.image_url;
-      image.alt='Фотография к комментарию';
-      image.loading='lazy';
-      image.onclick=()=>window.open(comment.image_url,'_blank');
+    if(comment.image_url){
+      const image=document.createElement('img');image.className='comment-photo';
+      image.src=comment.image_url;image.alt='Фотография к комментарию';image.loading='lazy';
+      image.onclick=()=>window.open(comment.image_url,'_blank','noopener');
       item.appendChild(image);
     }
-
-    const date=document.createElement('div');
-    date.className='comment-date';
-    date.textContent=new Date(comment.created_at).toLocaleDateString('ru-RU');
-    item.appendChild(date);
-
-    if(currentUser&&comment.user_id===currentUser.id) {
-      const deleteButton=document.createElement('button');
-      deleteButton.className='danger comment-delete';
-      deleteButton.textContent='Удалить комментарий';
-      deleteButton.onclick=()=>deleteComment(comment.id);
-      item.appendChild(deleteButton);
+    const date=document.createElement('div');date.className='comment-date';
+    date.textContent=new Date(comment.created_at).toLocaleDateString('ru-RU');item.appendChild(date);
+    if(currentUser&&comment.user_id===currentUser.id){
+      const remove=document.createElement('button');remove.className='danger comment-delete';
+      remove.textContent='Удалить комментарий';remove.onclick=()=>deleteComment(comment.id);item.appendChild(remove);
     }
-
     box.appendChild(item);
   });
-
-  if(!list.length) {
-    const empty=document.createElement('p');
-    empty.className='muted';
-    empty.style.fontSize='12px';
-    empty.textContent='Пока нет комментариев.';
-    box.appendChild(empty);
+  if(!list.length){
+    const empty=document.createElement('p');empty.className='muted';
+    empty.style.fontSize='12px';empty.textContent='Пока нет комментариев.';box.appendChild(empty);
   }
-
-  if(currentUser) {
-    const textarea=document.createElement('textarea');
-    textarea.className='comment-input';
-    textarea.placeholder='Напиши комментарий...';
-
-    const photoLabel=document.createElement('label');
-    photoLabel.className='photo-label';
-    photoLabel.textContent='📷 Прикрепить фотографию';
-
-    const fileInput=document.createElement('input');
-    fileInput.type='file';
-    fileInput.accept='image/*';
-    fileInput.style.display='none';
-
-    const preview=document.createElement('img');
-    preview.className='photo-preview';
-    preview.alt='Предпросмотр фотографии';
-
+  if(currentUser){
+    const textarea=document.createElement('textarea');textarea.className='comment-input';textarea.placeholder='Напиши комментарий...';
+    const photoLabel=document.createElement('label');photoLabel.className='photo-label';photoLabel.textContent='📷 Прикрепить фотографию';
+    const fileInput=document.createElement('input');fileInput.type='file';fileInput.accept='image/*';fileInput.style.display='none';
+    const preview=document.createElement('img');preview.className='photo-preview';preview.alt='Предпросмотр фотографии';
     fileInput.addEventListener('change',()=>{
       const file=fileInput.files[0];
-
-      if(!file) {
-        preview.style.display='none';
-        preview.removeAttribute('src');
-        photoLabel.firstChild.textContent='📷 Прикрепить фотографию';
-        return;
-      }
-
-      if(!file.type.startsWith('image/')) {
-        alert('Выбери файл изображения.');
-        fileInput.value='';
-        return;
-      }
-
-      if(file.size>5*1024*1024) {
-        alert('Фотография должна быть меньше 5 МБ.');
-        fileInput.value='';
-        return;
-      }
-
-      preview.src=URL.createObjectURL(file);
-      preview.style.display='block';
+      if(!file){preview.style.display='none';preview.removeAttribute('src');photoLabel.firstChild.textContent='📷 Прикрепить фотографию';return}
+      if(!file.type.startsWith('image/')){alert('Выбери файл изображения.');fileInput.value='';return}
+      if(file.size>5*1024*1024){alert('Фотография должна быть меньше 5 МБ.');fileInput.value='';return}
+      preview.src=URL.createObjectURL(file);preview.style.display='block';
       photoLabel.firstChild.textContent='✓ Фотография выбрана';
     });
-
     photoLabel.appendChild(fileInput);
-
-    const button=document.createElement('button');
-    button.className='primary';
-    button.style.width='100%';
-    button.textContent='Отправить комментарий';
+    const button=document.createElement('button');button.className='primary';
+    button.style.width='100%';button.textContent='Отправить комментарий';
     button.onclick=()=>addComment(place,textarea,button,fileInput);
-
     box.append(textarea,photoLabel,preview,button);
-  } else {
-    const hint=document.createElement('p');
-    hint.className='muted';
-    hint.style.fontSize='12px';
-    hint.textContent='Войди, чтобы оставить комментарий.';
-    box.appendChild(hint);
+  }else{
+    const hint=document.createElement('p');hint.className='muted';
+    hint.style.fontSize='12px';hint.textContent='Войди, чтобы оставить комментарий.';box.appendChild(hint);
   }
 }
 
-// Загрузка фотографии комментария в Supabase Storage
-async function uploadCommentImage(file) {
+async function uploadCommentImage(file){
   if(!file)return {url:null,path:null};
-
-  if(!file.type.startsWith('image/')) {
-    throw new Error('Можно прикреплять только фотографии.');
-  }
-
-  if(file.size>5*1024*1024) {
-    throw new Error('Фотография должна быть меньше 5 МБ.');
-  }
-
-  const extension=(file.name.split('.').pop()||'jpg')
-    .replace(/[^a-zA-Z0-9]/g,'');
-
+  if(!file.type.startsWith('image/'))throw new Error('Можно прикреплять только фотографии.');
+  if(file.size>5*1024*1024)throw new Error('Фотография должна быть меньше 5 МБ.');
+  const extension=(file.name.split('.').pop()||'jpg').replace(/[^a-zA-Z0-9]/g,'');
   const path=currentUser.id+'/comments/'+crypto.randomUUID()+'.'+extension;
-
-  const {error}=await db.storage
-    .from('place-images')
-    .upload(path,file,{
-      contentType:file.type,
-      upsert:false
-    });
-
+  const {error}=await db.storage.from('place-images').upload(path,file,{contentType:file.type,upsert:false});
   if(error)throw error;
-
-  const url=db.storage
-    .from('place-images')
-    .getPublicUrl(path).data.publicUrl;
-
+  const url=db.storage.from('place-images').getPublicUrl(path).data.publicUrl;
   return {url,path};
 }
 
-async function addComment(place,textarea,button,fileInput) {
-  if(!currentUser) {
-    openAuth();
-    return;
-  }
-
-  const body=textarea.value.trim();
-  const file=fileInput.files[0];
-
-  if(!body&&!file) {
-    alert('Напиши комментарий или прикрепи фотографию.');
-    return;
-  }
-
+async function addComment(place,textarea,button,fileInput){
+  if(!currentUser){openAuth();return}
+  const body=textarea.value.trim(),file=fileInput.files[0];
+  if(!body&&!file){alert('Напиши комментарий или прикрепи фотографию.');return}
   setBusy(button,true,'Отправить комментарий');
-
   let uploadedPath=null;
-
-  try {
-    const uploaded=await uploadCommentImage(file);
-    uploadedPath=uploaded.path;
-
+  try{
+    const uploaded=await uploadCommentImage(file);uploadedPath=uploaded.path;
     const {error}=await db.from('comments').insert({
-      place_id:place.id,
-      user_id:currentUser.id,
-      body:body||'📷 Фотография',
+      place_id:place.id,user_id:currentUser.id,body:body||'📷 Фотография',
       author_name:profile?.nickname||profile?.name||currentUser.email,
-      image_url:uploaded.url,
-      image_path:uploaded.path
+      image_url:uploaded.url,image_path:uploaded.path
     });
-
     if(error)throw error;
-
-    await loadEverything();
-    openPlaceDetails(place.id);
-
-  } catch(error) {
-    if(uploadedPath) {
-      await db.storage.from('place-images').remove([uploadedPath]);
-    }
+    await loadEverything();openPlaceDetails(place.id);
+  }catch(error){
+    if(uploadedPath)await db.storage.from('place-images').remove([uploadedPath]);
     alert('Не удалось отправить комментарий: '+error.message);
-  } finally {
-    setBusy(button,false,'Отправить комментарий');
-  }
+  }finally{setBusy(button,false,'Отправить комментарий')}
 }
 
-// Удаление комментария и его фотографии
-async function deleteComment(commentId) {
+async function deleteComment(commentId){
   if(!currentUser)return;
-
   const comment=comments.find(c=>String(c.id)===String(commentId));
-
-  if(!comment||comment.user_id!==currentUser.id) {
-    alert('Можно удалять только свои комментарии.');
-    return;
-  }
-
+  if(!comment||comment.user_id!==currentUser.id){alert('Можно удалять только свои комментарии.');return}
   if(!confirm('Удалить комментарий вместе с фотографией?'))return;
-
-  try {
-    const {error}=await db.from('comments')
-      .delete()
-      .eq('id',commentId)
-      .eq('user_id',currentUser.id);
-
+  try{
+    const {error}=await db.from('comments').delete().eq('id',commentId).eq('user_id',currentUser.id);
     if(error)throw error;
-
-    if(comment.image_path) {
-      const {error:imageError}=await db.storage
-        .from('place-images')
-        .remove([comment.image_path]);
-
-      if(imageError) {
-        console.error('Ошибка удаления фотографии:',imageError.message);
-      }
+    if(comment.image_path){
+      const {error:imageError}=await db.storage.from('place-images').remove([comment.image_path]);
+      if(imageError)console.error(imageError.message);
     }
-
     await loadEverything();
-
-  } catch(error) {
-    alert('Не удалось удалить комментарий: '+error.message);
-  }
+  }catch(error){alert('Не удалось удалить комментарий: '+error.message)}
 }
 
-// ======================================
 // ИЗБРАННОЕ
-// ======================================
-
-async function toggleFavorite(placeId) {
-  if(!currentUser) {
-    openAuth();
-    return;
-  }
-
-  try {
-    if(favorites.includes(placeId)) {
-      const {error}=await db.from('favorites').delete()
-        .eq('user_id',currentUser.id).eq('place_id',placeId);
+async function toggleFavorite(placeId){
+  if(!currentUser){openAuth();return}
+  try{
+    if(favorites.includes(placeId)){
+      const {error}=await db.from('favorites').delete().eq('user_id',currentUser.id).eq('place_id',placeId);
       if(error)throw error;
-    } else {
-      const {error}=await db.from('favorites').insert({
-        user_id:currentUser.id,place_id:placeId
-      });
+    }else{
+      const {error}=await db.from('favorites').insert({user_id:currentUser.id,place_id:placeId});
       if(error)throw error;
     }
     await loadEverything();
-  } catch(error) {
-    alert('Ошибка избранного: '+error.message);
-  }
+  }catch(error){alert('Ошибка избранного: '+error.message)}
 }
 
-function renderFavorites() {
-  if(!currentUser) {
-    document.getElementById('favorites').innerHTML='<div class="empty">Войди, чтобы пользоваться избранным.</div>';
-    return;
+function renderFavorites(){
+  if(!currentUser){
+    document.getElementById('favorites').innerHTML='<div class="empty">Войди, чтобы пользоваться избранным.</div>';return;
   }
   renderCards('favorites',places.filter(p=>favorites.includes(p.id)));
 }
 
-// ======================================
-// УДАЛЕНИЕ МЕСТ
-// ======================================
-
-async function deletePlace(id) {
+// УДАЛЕНИЕ СВОИХ МЕСТ
+async function deletePlace(id){
   const place=places.find(p=>String(p.id)===String(id));
   if(!place||place.user_id!==currentUser?.id)return;
   if(!confirm('Удалить это место?'))return;
-
   const {error}=await db.from('places').delete().eq('id',id);
-  if(error) {
-    alert('Не удалось удалить место: '+error.message);
-    return;
-  }
+  if(error){alert('Не удалось удалить место: '+error.message);return}
   await loadEverything();
 }
 
-async function deleteAllMyPlaces() {
+async function deleteAllMyPlaces(){
   if(!currentUser)return;
-
   const own=places.filter(p=>p.user_id===currentUser.id);
-  if(!own.length) {
-    alert('У тебя пока нет своих мест.');
-    return;
-  }
+  if(!own.length){alert('У тебя пока нет своих мест.');return}
   if(!confirm('Удалить все свои места?'))return;
-
   const {error}=await db.from('places').delete().eq('user_id',currentUser.id);
-  if(error) {
-    alert('Ошибка удаления: '+error.message);
-    return;
-  }
+  if(error){alert('Ошибка удаления: '+error.message);return}
   await loadEverything();
 }
 
 // ======================================
-// ЗАПУСК
+// АДМИН-ПАНЕЛЬ
 // ======================================
 
-async function startApp() {
+function adminElement(tag,text,className){
+  const element=document.createElement(tag);
+  element.textContent=text??'';
+  if(className)element.className=className;
+  return element;
+}
+
+async function renderAdmin(){
+  if(!isAdmin||!currentUser)return;
+
+  document.getElementById('adminPlacesCount').textContent=places.length;
+  document.getElementById('adminCommentsCount').textContent=comments.length;
+
+  const placesBox=document.getElementById('adminPlaces');
+  const commentsBox=document.getElementById('adminComments');
+  const usersBox=document.getElementById('adminUsers');
+  placesBox.innerHTML='';commentsBox.innerHTML='';usersBox.innerHTML='';
+
+  // Все места
+  if(!places.length)placesBox.appendChild(adminElement('p','Мест пока нет.','empty'));
+  places.forEach(place=>{
+    const card=document.createElement('div');card.className='card';
+    if(place.image_url){
+      const image=document.createElement('img');image.src=place.image_url;
+      image.alt=place.name||'Фото места';card.appendChild(image);
+    }
+    const content=document.createElement('div');content.className='card-content';
+    content.appendChild(adminElement('h3',place.name));
+    content.appendChild(adminElement('p','Категория: '+(place.category||'Не указана')));
+    content.appendChild(adminElement('p','Автор ID: '+place.user_id,'muted'));
+    content.appendChild(adminElement('p',place.description||'Без описания','description'));
+    const remove=document.createElement('button');remove.className='danger';
+    remove.textContent='Удалить место';remove.onclick=()=>adminDeletePlace(place.id);
+    content.appendChild(remove);card.appendChild(content);placesBox.appendChild(card);
+  });
+
+  // Все комментарии
+  if(!comments.length)commentsBox.appendChild(adminElement('p','Комментариев пока нет.','empty'));
+  comments.forEach(comment=>{
+    const item=document.createElement('div');item.className='comment';
+    item.appendChild(adminElement('div',comment.author_name||'Пользователь','comment-author'));
+    item.appendChild(adminElement('p',comment.body||'','comment-text'));
+    item.appendChild(adminElement('small','Автор ID: '+comment.user_id,'muted'));
+    if(comment.image_url){
+      const image=document.createElement('img');image.src=comment.image_url;
+      image.className='comment-photo';image.alt='Фото комментария';item.appendChild(image);
+    }
+    const remove=document.createElement('button');remove.className='danger comment-delete';
+    remove.textContent='Удалить комментарий';remove.onclick=()=>adminDeleteComment(comment.id);
+    item.appendChild(remove);commentsBox.appendChild(item);
+  });
+
+  // Пользователи из profiles
+  const {data:users,error}=await db.from('profiles').select('id,name,nickname,bio').order('name');
+  if(error){
+    usersBox.appendChild(adminElement('p','Не удалось загрузить пользователей: '+error.message,'muted'));
+    document.getElementById('adminUsersCount').textContent='—';
+    return;
+  }
+  document.getElementById('adminUsersCount').textContent=users.length;
+  if(!users.length)usersBox.appendChild(adminElement('p','Пользователей пока нет.','empty'));
+  users.forEach(user=>{
+    const item=document.createElement('div');item.className='admin-user';
+    item.appendChild(adminElement('strong',user.name||'Без имени','comment-author'));
+    item.appendChild(adminElement('p',user.nickname?'@'+user.nickname:'Без никнейма'));
+    item.appendChild(adminElement('p',user.bio||''));
+    item.appendChild(adminElement('small','ID: '+user.id,'muted'));
+    usersBox.appendChild(item);
+  });
+}
+
+async function adminDeletePlace(id){
+  if(!isAdmin)return;
+  if(!confirm('Удалить это место без возможности восстановления?'))return;
+  const {error}=await db.from('places').delete().eq('id',id);
+  if(error){alert('Ошибка удаления места: '+error.message);return}
+  await loadEverything();
+}
+
+async function adminDeleteComment(id){
+  if(!isAdmin)return;
+  if(!confirm('Удалить этот комментарий?'))return;
+  const comment=comments.find(c=>String(c.id)===String(id));
+  const {error}=await db.from('comments').delete().eq('id',id);
+  if(error){alert('Ошибка удаления комментария: '+error.message);return}
+  if(comment?.image_path){
+    const {error:imageError}=await db.storage.from('place-images').remove([comment.image_path]);
+    if(imageError)console.error('Не удалось удалить фото:',imageError.message);
+  }
+  await loadEverything();
+}
+
+// ЗАПУСК
+async function startApp(){
   renderFeatureInputs();
   initMap();
-
   const {data,error}=await db.auth.getSession();
   if(error)console.error(error);
-
   currentUser=data.session?.user||null;
   await loadEverything();
 
@@ -1201,6 +921,5 @@ async function startApp() {
 
 startApp();
 </script>
-
 </body>
 </html>
