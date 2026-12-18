@@ -165,7 +165,8 @@ label{font-size:13px;color:#cbd5e1}
 .profile-card>.primary,.profile-card>.secondary,.profile-card>.danger{display:block;width:100%;min-height:52px;padding:14px 18px;font-size:15px;font-weight:750;border-radius:15px;letter-spacing:.1px}
 .profile-card>.primary{box-shadow:0 6px 18px #6d5dfc44}
 .profile-card>.secondary{background:#292f42;border-color:#555d75}
-.profile-card>.danger{background:linear-gradient(135deg,#c04468,#92304f)}
+.profile-card>.danger{background:#292f42;border:1px solid #555d75;color:#e8e4f5}
+.profile-card>.logout-button{background:linear-gradient(135deg,#e34b67,#a9274c)!important;border:1px solid #ff7890!important;color:#fff!important;box-shadow:0 6px 18px #e34b6744}
 .photo-gallery{display:flex;gap:9px;flex-wrap:wrap;margin:8px 0 14px}
 .photo-gallery img{width:88px;height:70px;object-fit:cover;border-radius:10px;border:1px solid #555d75;cursor:pointer}
 .photo-gallery img:hover{outline:2px solid #8b5cf6}
@@ -254,21 +255,208 @@ input:focus,textarea:focus,select:focus{border-color:#8876ff;box-shadow:0 0 0 3p
 .place-popup-tile:nth-child(3){background-image:linear-gradient(145deg,#8259e8,#48328f)}
 nav{background:linear-gradient(135deg,#6650e8,#4438a8);border-color:#ffffff30}
 header{background:linear-gradient(135deg,#7657f6,#5146c8)}
+
+.map-topbar{position:fixed;z-index:1105;top:18px;left:50%;transform:translateX(-50%);width:min(590px,calc(100vw - 28px));display:flex;align-items:center;gap:10px}
+.map-profile-button{width:54px;height:54px;flex:0 0 54px;padding:3px;border-radius:50%;background:linear-gradient(145deg,#8b5cf6,#5146c8);border:1px solid #c4b5fd;box-shadow:0 5px 22px #7657f655;overflow:hidden}
+.map-profile-button img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.map-search-wrap{height:54px;min-width:0;flex:1;display:flex;align-items:center;gap:11px;padding:0 10px 0 17px;border-radius:18px;background:rgba(20,22,34,.94);border:1px solid #7770a4;box-shadow:0 8px 28px #08061199,0 0 0 1px #ffffff08 inset;backdrop-filter:blur(16px)}
+.map-search-icon{font-size:27px;color:#c4b5fd;line-height:1}
+#mapSearch{position:static;transform:none;width:100%;min-width:0;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;font-size:15px;color:#f8f7ff}
+#mapSearch:focus{outline:none;box-shadow:none}
+.category-toggle{width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:rgba(104,75,190,.28);border:1px solid #ffffff25;color:#e5ddff;font-size:25px;line-height:1;display:grid;place-items:center;transition:transform .2s,background .2s,box-shadow .2s}
+.category-toggle[aria-expanded="true"]{transform:rotate(180deg);background:#6049bd;box-shadow:0 0 16px #8b5cf688}
+.category-row-wrap{display:none;position:fixed;z-index:1104;top:88px;left:50%;transform:translateX(-50%);width:min(590px,calc(100vw - 28px));padding:10px;border:1px solid #ffffff25;border-radius:20px;background:rgba(10,14,30,.94);box-shadow:0 16px 38px #000b;backdrop-filter:blur(20px)}
+.category-row-wrap.expanded{display:block;animation:categoryDrop .18s ease-out}
+@keyframes categoryDrop{from{opacity:0;transform:translate(-50%,-7px)}to{opacity:1;transform:translate(-50%,0)}}
+.category-filters{position:static;transform:none;width:100%;display:flex;flex-wrap:nowrap;justify-content:center;gap:8px;padding:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;white-space:nowrap}.category-filters::-webkit-scrollbar{display:none}
+.category-filters.collapsed{display:flex}
+#mapResults{top:82px}
+.profile-favorites-panel,.theme-panel{margin:14px 0 18px;padding:16px;border:1px solid #514878;border-radius:17px;background:linear-gradient(145deg,#25233a,#191a2a);box-shadow:0 8px 22px #08061155}
+.profile-favorites-panel h3,.theme-panel h3{margin:0 0 6px;font-size:16px}
+.profile-favorites-panel p,.theme-panel p{font-size:12px;color:var(--muted);margin:0 0 12px}
+.profile-favorites-panel button{width:100%;padding:12px;border-radius:12px;background:linear-gradient(110deg,#7657f6,#5146c8);color:#fff}
+.theme-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.theme-option{padding:10px 6px;border-radius:13px;border:1px solid #514878;background:#242238;color:#eee9ff;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12px}
+.theme-option .theme-swatch{width:100%;height:38px;border-radius:9px;border:1px solid #ffffff25}
+.theme-option.active{border-color:#b7a5ff;box-shadow:0 0 0 2px #8b5cf655,0 0 18px #7657f644;background:#342b59}
+.theme-swatch.light{background:linear-gradient(135deg,#e7e5df,#aab8c5)}
+.theme-swatch.dark{background:linear-gradient(135deg,#202a35,#111820)}
+.theme-swatch.neon{background:linear-gradient(135deg,#160d2b,#5422a0 55%,#a33dff)}
+#map.theme-dark .leaflet-tile-pane{filter:brightness(.58) saturate(.78) contrast(1.08)}
+#map.theme-neon .leaflet-tile-pane{filter:brightness(.62) saturate(1.55) hue-rotate(235deg) contrast(1.12)}
+#map.theme-light .leaflet-tile-pane{filter:none}
+@media(max-width:700px){.map-topbar{top:12px;width:calc(100vw - 20px);gap:8px}.map-profile-button{width:46px;height:46px;flex-basis:46px}.map-search-wrap{height:46px;border-radius:15px;padding-left:13px}#mapSearch{font-size:13px}.category-filters{top:68px;width:calc(100vw - 16px);flex-wrap:wrap;gap:6px;padding:7px}.category-chip{font-size:11px;padding:7px 10px}#mapResults{top:68px;width:calc(100vw - 20px)}.theme-options{gap:6px}}
+
+
+/* Нижняя навигация: тёмная панель с фиолетовым состоянием выбора */
+nav{
+  background:rgba(17,19,29,.96)!important;
+  border:1px solid #383449!important;
+  box-shadow:0 10px 32px #0009,0 1px 0 #ffffff0a inset,0 0 18px #7657f61a!important;
+  backdrop-filter:blur(18px);
+}
+nav button{
+  color:#b9b8c9!important;
+  background:transparent!important;
+  border:1px solid transparent!important;
+  border-radius:12px!important;
+  transition:background .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease;
+}
+nav button:hover{
+  color:#fff!important;
+  background:#7657f622!important;
+  border-color:#7657f644!important;
+}
+nav button.active{
+  color:#fff!important;
+  background:linear-gradient(135deg,#7657f6,#5146c8)!important;
+  border-color:#a99aff!important;
+  box-shadow:0 4px 16px #7657f655,0 0 0 1px #ffffff12 inset!important;
+}
+nav button:focus-visible{outline:2px solid #b9a8ff;outline-offset:2px}
+
+
+/* Центральная круглая кнопка добавления места */
+nav{overflow:visible!important;gap:10px;padding:9px 16px!important}
+nav .nav-add-place{position:relative;z-index:3;flex:0 0 60px!important;width:60px!important;height:60px!important;min-width:60px;padding:0!important;margin:-27px 5px 0!important;display:flex;align-items:center;justify-content:center;border-radius:50%!important;background:linear-gradient(145deg,#a78bfa 0%,#7657f6 48%,#5146c8 100%)!important;border:3px solid #171923!important;color:#fff!important;font-size:34px!important;font-weight:400;line-height:1;box-shadow:0 8px 24px #7657f688,0 0 0 2px #a78bfa55,0 0 28px #7657f655!important;transform:translateY(-2px);transition:transform .18s ease,box-shadow .18s ease}
+nav .nav-add-place:hover,nav .nav-add-place:focus-visible{transform:translateY(-6px);background:linear-gradient(145deg,#c4b5fd,#8b5cf6 55%,#6d28d9)!important;box-shadow:0 12px 30px #8b5cf699,0 0 0 3px #c4b5fd66,0 0 34px #8b5cf688!important}
+nav .nav-add-place.active{background:linear-gradient(145deg,#c4b5fd,#8b5cf6 55%,#6d28d9)!important;box-shadow:0 10px 28px #8b5cf699,0 0 0 3px #c4b5fd66,0 0 34px #8b5cf688!important}
+@media(max-width:700px){nav{width:calc(100vw - 24px);gap:4px;padding:7px 10px!important}nav button{flex:1;min-width:0}nav .nav-add-place{flex:0 0 54px!important;width:54px!important;height:54px!important;min-width:54px;margin:-24px 3px 0!important;font-size:31px!important}}
+
+
+/* МОБИЛЬНАЯ ВЕРСИЯ — компактный интерфейс приложения */
+@media (max-width:700px){
+  html,body{height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none}
+  #mapPage{inset:0;overflow:hidden}
+  #map{inset:0;height:100%;height:100dvh}
+  .map-topbar{top:max(10px,env(safe-area-inset-top));width:calc(100vw - 20px);gap:8px}
+  .map-profile-button{width:44px;height:44px;flex-basis:44px;border-radius:15px}
+  .map-search-wrap{height:44px;min-width:0;border-radius:15px;padding:0 8px 0 12px;gap:8px}
+  .map-search-icon{font-size:23px}
+  #mapSearch{font-size:13px;padding:0;margin:0}
+  .category-toggle{width:32px;height:32px;flex-basis:32px}
+  .category-filters:not(.collapsed){top:64px;left:10px;right:10px;transform:none;width:auto;max-width:none;display:flex;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;overflow-y:hidden;gap:7px;padding:7px 2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch;white-space:nowrap}
+  .category-filters:not(.collapsed)::-webkit-scrollbar{display:none}
+  .category-chip{flex:0 0 auto;font-size:11px;padding:8px 12px}
+  #mapResults{top:64px;left:10px;right:10px;transform:none;width:auto;max-height:42dvh;border-radius:14px;overflow:auto}
+  .map-hint-banner,.active-place-banner{top:72px;max-width:calc(100vw - 20px)}
+  .zoom-controls{left:10px;top:auto;bottom:calc(92px + env(safe-area-inset-bottom));transform:none}
+  .zoom-btn{width:38px;height:38px;border-radius:12px}
+  .locate-btn{right:10px;bottom:calc(92px + env(safe-area-inset-bottom));width:44px;height:44px;border-radius:14px}
+  nav{left:10px;right:10px;bottom:max(8px,env(safe-area-inset-bottom));transform:none;width:auto;max-width:none;justify-content:space-around;gap:5px;padding:7px 10px!important;border-radius:19px}
+  nav button{flex:1;min-width:0;padding:10px 5px;font-size:11px;white-space:nowrap}
+  nav .nav-add-place{flex:0 0 54px!important;width:54px!important;height:54px!important;min-width:54px;margin:-23px 2px 0!important;font-size:31px!important}
+  .page:not(#mapPage).active{position:absolute;inset:0 0 calc(72px + env(safe-area-inset-bottom)) 0;max-width:none;width:100%;margin:0;padding:18px 14px 28px;border:0;border-radius:0;background:#171827;overflow-y:auto;overscroll-behavior:contain}
+  .page:not(#mapPage).active h1{font-size:23px;margin:6px 2px 14px}
+  .cards,.discovery-cards{grid-template-columns:1fr;gap:12px;margin-top:14px}
+  .card{border-radius:17px}
+  .card img{height:190px}
+  .card-content{padding:14px}
+  .profile-card{width:100%;max-width:none;margin:8px 0 18px;padding:18px;border-radius:19px}
+  .profile-card .avatar{width:82px;height:82px}
+  .stats{gap:7px;margin:16px 0}
+  .stat{padding:12px 4px;border-radius:12px}
+  .stat strong{font-size:20px}
+  .stat span{font-size:10px}
+  .profile-favorites-panel,.theme-panel{padding:14px;margin:12px 0;border-radius:16px}
+  .theme-options{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .theme-option{font-size:11px;padding:8px 5px}
+  .theme-option .theme-swatch{height:32px}
+  .catalog-filter-group,.catalog-filter-title{max-width:100%}
+  .catalog-filter-group{gap:6px}
+  .catalog-filter-chip{font-size:11px;padding:8px 10px}
+  input,textarea,select{font-size:16px}
+  .modal{align-items:flex-end;padding:8px}
+  .modal-content{max-width:none;width:100%;max-height:88dvh;border-radius:22px 22px 14px 14px;padding:18px}
+  .leaflet-popup-content{max-width:calc(100vw - 56px)!important}
+}
+@media (max-width:380px){
+  nav{gap:2px;padding:6px 7px!important}
+  nav button{font-size:10px;padding:9px 3px}
+  nav .nav-add-place{flex-basis:50px!important;width:50px!important;height:50px!important;min-width:50px;margin-top:-21px!important}
+  .profile-card{padding:14px}
+  .theme-options{gap:5px}
+}
+
+
+/* Map-first visual treatment inspired by the supplied VibeMap references */
+.map-topbar{width:min(690px,calc(100vw - 48px));top:20px;gap:14px}
+.map-search-wrap{height:58px;border-radius:999px;background:rgba(15,20,43,.86);border:1px solid rgba(183,165,255,.35);box-shadow:0 12px 35px #020617aa,0 0 24px #7657f622;backdrop-filter:blur(20px);padding-left:22px}
+.map-search-icon{font-size:0;width:22px;height:22px;position:relative;flex:0 0 22px}
+.map-search-icon:before{content:"";position:absolute;width:13px;height:13px;border:2px solid #e8e5ff;border-radius:50%;left:1px;top:0}
+.map-search-icon:after{content:"";position:absolute;width:8px;height:2px;background:#e8e5ff;transform:rotate(48deg);left:14px;top:15px;border-radius:2px}
+.map-profile-button{order:2;width:58px;height:58px;flex-basis:58px;border-radius:50%;padding:2px;background:linear-gradient(145deg,#f0abff,#7552ff,#283e85);box-shadow:0 0 20px #9b5cff55}
+.map-profile-button img{border-radius:50%}
+.map-search-wrap{order:1}
+
+.category-row-wrap{top:96px;left:50%;transform:translateX(-50%);width:min(1120px,calc(100vw - 48px));padding:0;background:transparent;border:0;box-shadow:none;backdrop-filter:none}.category-chip{padding:10px 17px;border-radius:999px;background:rgba(16,21,42,.88);border:1px solid #ffffff24;color:#e5e7f5;font-size:13px;box-shadow:0 7px 20px #02061766;backdrop-filter:blur(14px)}
+.category-chip-icon{width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;color:#e7ddff}
+.category-chip-icon svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.category-chip.active{background:linear-gradient(135deg,#9b35ff,#6425e8 55%,#4514b8);border-color:#d6b8ff;box-shadow:0 0 0 1px #ffffff18 inset,0 0 24px #8b35ff99;color:#fff}
+.category-more{flex:0 0 auto;padding:10px 17px;border-radius:999px;color:#e9e6ff;background:rgba(16,21,42,.9);border:1px solid #ffffff2b;font-size:12px;box-shadow:0 7px 20px #02061766}
+
+#map{background:#080d22}
+.active-place-banner{display:none!important}
+.leaflet-popup-pane{display:none!important}
+#map.theme-neon .leaflet-tile-pane{filter:brightness(.48) saturate(1.65) hue-rotate(220deg) contrast(1.22)}
+#map.theme-dark .leaflet-tile-pane{filter:brightness(.52) saturate(.82) contrast(1.12)}
+#map.theme-light .leaflet-tile-pane{filter:brightness(1) saturate(.9) hue-rotate(0deg) contrast(1)}
+#map:after{content:"";position:absolute;inset:0;z-index:400;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 35%,rgba(4,8,27,.24) 100%),linear-gradient(135deg,rgba(65,35,135,.10),transparent 40%,rgba(20,80,150,.08));}
+.leaflet-marker-icon{filter:drop-shadow(0 0 8px #8b5cf688)}
+.zoom-controls{left:28px;top:50%;gap:12px}
+.zoom-btn,.locate-btn{width:54px;height:54px;border-radius:17px;background:rgba(15,20,43,.9);border:1px solid #ffffff30;backdrop-filter:blur(16px);box-shadow:0 8px 25px #0009,0 0 15px #8b5cf622}
+.zoom-btn{font-size:30px}
+.locate-btn{left:28px;right:auto;top:calc(50% - 126px);bottom:auto}
+.map-featured-card{position:fixed;z-index:1100;left:28px;bottom:28px;width:min(470px,42vw);min-height:112px;display:flex;align-items:center;gap:14px;padding:12px;border-radius:24px;background:rgba(15,20,43,.92);border:1px solid #ffffff30;box-shadow:0 14px 38px #0009,0 0 22px #7657f622;backdrop-filter:blur(18px);cursor:pointer;color:#fff}
+.map-featured-card[hidden]{display:none}
+.map-featured-card>img,.map-featured-placeholder{width:150px;height:86px;flex:0 0 150px;border-radius:15px;object-fit:cover;background:linear-gradient(135deg,#39265e,#172a3d);display:grid;place-items:center}
+.map-featured-copy{min-width:0;flex:1;display:grid;gap:7px}
+.map-featured-copy strong{font-size:17px;line-height:1.25}
+.map-featured-copy span{font-size:13px;color:#b8bad0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.map-featured-save{background:none;color:#f0edff;font-size:27px;padding:6px}
+.map-add-cta{position:fixed;z-index:1102;right:28px;bottom:42px;display:flex;align-items:center;gap:13px;padding:16px 30px;border-radius:999px;background:linear-gradient(110deg,#a329ff,#6d28e8 55%,#5018c8);border:1px solid #d6b8ff;color:#fff;font-size:17px;font-weight:750;box-shadow:0 10px 30px #7c2dff88,0 0 30px #8b35ff66}
+.map-add-cta span{font-size:27px;line-height:20px;font-weight:400}
+body.map-view-active nav{display:none!important}
+body:not(.map-view-active) .map-add-cta,body:not(.map-view-active) .map-featured-card{display:none!important}
+body:not(.map-view-active) .zoom-controls,body:not(.map-view-active) .locate-btn{display:none!important}
+@media(max-width:700px){
+ .map-topbar{top:max(18px,env(safe-area-inset-top));width:calc(100vw - 44px);gap:12px}
+ .map-search-wrap{height:54px;border-radius:999px;padding-left:17px}
+ .map-profile-button{width:54px;height:54px;flex-basis:54px;border-radius:50%}
+ .category-row-wrap{top:calc(max(18px,env(safe-area-inset-top)) + 66px);left:14px;right:14px;transform:none;width:auto;max-height:42vh;overflow:hidden;padding:9px;border:1px solid #ffffff2b;border-radius:18px;background:rgba(10,14,30,.96);box-shadow:0 16px 38px #000b;backdrop-filter:blur(20px)}
+ .category-row-wrap.expanded{animation:categoryDropMobile .18s ease-out}
+ @keyframes categoryDropMobile{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
+ .category-filters{justify-content:flex-start;gap:7px;overflow-x:auto;flex-wrap:nowrap}
+ .category-chip{font-size:12px;padding:9px 13px}
+ 
+ #mapResults{top:154px;left:22px;right:22px;width:auto}
+ .zoom-controls{left:16px;top:auto;bottom:210px;gap:8px}
+ .zoom-btn,.locate-btn{width:48px;height:48px;border-radius:15px}
+ .locate-btn{left:16px;right:auto;top:auto;bottom:calc(210px + 116px)}
+ .map-featured-card{left:18px;right:auto;bottom:100px;width:min(340px,calc(100vw - 36px));min-height:92px;padding:9px;border-radius:20px;gap:11px}
+ .map-featured-card>img,.map-featured-placeholder{width:112px;height:72px;flex-basis:112px;border-radius:13px}
+ .map-featured-copy strong{font-size:14px}
+ .map-featured-copy span{font-size:11px}
+ .map-featured-save{font-size:23px}
+ .map-add-cta{left:50%;right:auto;transform:translateX(-50%);bottom:24px;width:min(345px,calc(100vw - 72px));justify-content:center;padding:13px 22px;font-size:16px;box-shadow:0 9px 28px #7c2dff99,0 0 28px #8b35ff77}
+ .map-add-cta span{font-size:25px}
+ .map-hint-banner{top:150px}
+ .active-place-banner{display:none!important}
+}
+@media(max-width:380px){.map-featured-card{bottom:94px}.map-featured-card>img,.map-featured-placeholder{width:92px;flex-basis:92px}.map-add-cta{bottom:18px}}
+
 </style>
 </head>
-<body>
-  <header>
-  <div class="logo">✦ VibeMap</div>
-  <div id="userInfo" class="muted">Гость</div>
-  <button class="primary" id="authButton" onclick="openAuth()">Войти</button>
-</header>
-
+<body class="map-view-active">
 <main>
 <section id="mapPage" class="page active">
   <h1>Найди своё место ✨</h1>
   <p class="muted">Открывай интересные места и делись находками.</p>
-  <input id="mapSearch" class="search" placeholder="🔍 Поиск места на карте" oninput="searchMap()">
-  <div class="category-filters" id="categoryFilters" aria-label="Фильтр по категориям"></div>
+  <div class="map-topbar">
+    <div class="map-search-wrap"><span class="map-search-icon">⌕</span><input id="mapSearch" class="search" placeholder="Найти место или район" oninput="searchMap()"><button class="category-toggle" type="button" onclick="toggleCategoryList()" aria-expanded="false" aria-controls="categoryRowWrap" aria-label="Показать категории">⌄</button></div>
+    <button class="map-profile-button" type="button" onclick="openProfileFromMap()" aria-label="Открыть профиль"><img id="mapProfileAvatar" src="https://placehold.co/96x96/30265b/e9ddff?text=U" alt=""></button>
+  </div>
+  <div class="category-row-wrap" id="categoryRowWrap"><div class="category-filters" id="categoryFilters" aria-label="Фильтр по категориям"></div></div>
   <div id="mapResults"></div>
   <div class="map-hint-banner" id="pickHintBanner">
     <span>Нажмите на карту, чтобы поставить метку</span>
@@ -283,7 +471,8 @@ header{background:linear-gradient(135deg,#7657f6,#5146c8)}
     <button class="banner-close" onclick="hideBanner()">×</button>
   </div>
   <div id="map"></div>
-  <p class="muted">Чтобы добавить место, войди в аккаунт и нажми на карту.</p>
+  <div class="map-featured-card" id="mapFeaturedCard" hidden></div>
+  <button class="map-add-cta" type="button" onclick="startAdding()"><span>＋</span> Добавить место</button>
 </section>
 
 <section id="catalogPage" class="page">
@@ -296,12 +485,6 @@ header{background:linear-gradient(135deg,#7657f6,#5146c8)}
   <div id="catalogFilters"></div>
   <div id="catalog" class="cards"></div>
 </section>
-
-<section id="favoritesPage" class="page">
-  <h1>Избранное ♡</h1>
-  <div id="favorites" class="cards"></div>
-</section>
-
 <section id="profilePage" class="page">
   <h1>Мой профиль</h1>
   <div id="profile"></div>
@@ -355,10 +538,8 @@ header{background:linear-gradient(135deg,#7657f6,#5146c8)}
 
 <nav>
   <button class="active" data-page="mapPage" onclick="openPage('mapPage',this)">🗺 Карта</button>
+  <button class="nav-add-place" type="button" onclick="startAdding()" title="Добавить место" aria-label="Добавить место">＋</button>
   <button data-page="catalogPage" onclick="openPage('catalogPage',this)">▦ Каталог</button>
-  <button data-page="favoritesPage" onclick="openPage('favoritesPage',this)">♡ Избранное</button>
-  <button onclick="startAdding()">＋ Добавить</button>
-  <button data-page="profilePage" onclick="openPage('profilePage',this)">☻ Профиль</button>
   <button id="adminNavButton" data-page="adminPage" style="display:none" onclick="openPage('adminPage',this)">⚙ Админ</button>
 </nav>
 
@@ -521,6 +702,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 let map,markers=new Map(),selectedPoint=null,authMode='login',isAdmin=false;
 let activeCategoryFilter='Все';
+let mapQuietOnly=false;
 let catalogCategoryFilter='Все';
 let catalogFeatureFilters=new Set();
 const PLACE_CATEGORIES=['Кафе','Ресторан','Прогулки и парки','Достопримечательности','Развлечения','Магазины','Другое'];
@@ -550,11 +732,12 @@ function openPage(id,button){
   cancelPickMode();
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.getElementById(id).classList.add('active');
+  document.body.classList.toggle('map-view-active',id==='mapPage');
+  if(id!=='mapPage')hideBanner();
   document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
   if(button)button.classList.add('active');
   if(id==='mapPage'&&map)setTimeout(()=>map.invalidateSize(),150);
   if(id==='catalogPage'){renderCatalogFilters();renderCatalog();}
-  if(id==='favoritesPage')renderFavorites();
   if(id==='profilePage')renderProfile();
   if(id==='adminPage')renderAdmin();
 }
@@ -623,27 +806,36 @@ async function logout(){
 }
 
 function updateHeader(){
-  document.getElementById('userInfo').textContent=currentUser?(profile?.name||currentUser.email):'Гость';
-  const button=document.getElementById('authButton');
-  button.textContent=currentUser?'Выйти':'Войти';
-  button.onclick=currentUser?logout:openAuth;
-  document.getElementById('adminNavButton').style.display=isAdmin?'block':'none';
+  const avatar=document.getElementById('mapProfileAvatar');
+  if(avatar)avatar.src=profile?.avatar_url||'https://placehold.co/96x96/30265b/e9ddff?text=U';
+  const adminButton=document.getElementById('adminNavButton');
+  if(adminButton)adminButton.style.display=isAdmin?'block':'none';
+}
+function openProfileFromMap(){openPage('profilePage',document.querySelector('[data-page="profilePage"]'))}
+function toggleCategoryList(){
+  const panel=document.getElementById('categoryRowWrap');
+  const button=document.querySelector('.category-toggle');
+  if(!panel||!button)return;
+  const expanded=panel.classList.toggle('expanded');
+  button.setAttribute('aria-expanded',String(expanded));
+  button.setAttribute('aria-label',expanded?'Скрыть категории':'Показать категории');
+  button.textContent=expanded?'⌃':'⌄';
 }
 // ПРОВЕРКА АДМИНИСТРАТОРА
 async function checkAdmin(){
   isAdmin=false;
   if(!currentUser){
-    document.getElementById('adminNavButton').style.display='none';
+    if(document.getElementById('adminNavButton'))document.getElementById('adminNavButton').style.display='none';
     return;
   }
   const {data,error}=await db.from('admins').select('user_id').eq('user_id',currentUser.id).maybeSingle();
   if(error){
     console.error('Проверка администратора:',error.message);
-    document.getElementById('adminNavButton').style.display='none';
+    if(document.getElementById('adminNavButton'))document.getElementById('adminNavButton').style.display='none';
     return;
   }
   isAdmin=!!data;
-  document.getElementById('adminNavButton').style.display=isAdmin?'block':'none';
+  if(document.getElementById('adminNavButton'))document.getElementById('adminNavButton').style.display=isAdmin?'block':'none';
 }
 
 // ПРОФИЛЬ
@@ -698,6 +890,7 @@ function editProfile(){
 
 function renderProfile(){
   const box=document.getElementById('profile');
+  if(!box)return;
   if(!currentUser){
     box.innerHTML='<div class="empty">Войди или зарегистрируйся, чтобы открыть профиль.<br><br><button class="primary" onclick="openAuth()">Войти</button></div>';
     return;
@@ -717,16 +910,45 @@ function renderProfile(){
         <div class="stat"><strong>${visitedPlaces.length}</strong><span>Посещено</span></div>
       </div>
       <button class="primary" style="width:100%" onclick="editProfile()">Редактировать профиль</button>
+      <div class="profile-favorites-panel"><h3>♡ Избранное</h3><p>Все места, которые ты сохранил.</p><button type="button" onclick="showFavorites()">Открыть избранное · ${favorites.length}</button></div>
+      <div class="theme-panel"><h3>Оформление карты</h3><p>Выбери стиль карты. Настройка сохранится на этом устройстве.</p><div class="theme-options">
+        <button type="button" class="theme-option" data-theme-option="light" onclick="setMapTheme('light')"><span class="theme-swatch light"></span>Светлая</button>
+        <button type="button" class="theme-option" data-theme-option="dark" onclick="setMapTheme('dark')"><span class="theme-swatch dark"></span>Тёмная</button>
+        <button type="button" class="theme-option" data-theme-option="neon" onclick="setMapTheme('neon')"><span class="theme-swatch neon"></span>Фиолетовый неон</button>
+      </div></div>
       <button class="secondary" style="width:100%;margin-top:10px" onclick="showMyPlaces()">Мои места</button>
       <button class="secondary" style="width:100%;margin-top:10px" onclick="showVisitedPlaces()">✦ Мои путешествия · Посещённые места</button>
       <button class="danger" style="width:100%;margin-top:10px" onclick="deleteAllMyPlaces()">Удалить все мои места</button>
-      <button class="secondary" style="width:100%;margin-top:10px" onclick="logout()">Выйти</button>
+      <button class="danger logout-button" style="width:100%;margin-top:10px" onclick="logout()">Выйти</button>
     </div>
     <h2>Мои последние места</h2>
     <div id="myPlaces" class="cards"></div>`;
   renderCards('myPlaces',own.slice().reverse().slice(0,3));
+  let selectedTheme='dark';try{selectedTheme=localStorage.getItem('vibemap-map-theme')||'dark'}catch(e){}
+  document.querySelectorAll('[data-theme-option]').forEach(button=>button.classList.toggle('active',button.dataset.themeOption===selectedTheme));
 }
 
+function setMapTheme(theme){
+  if(!['light','dark','neon'].includes(theme))theme='dark';
+  try{localStorage.setItem('vibemap-map-theme',theme)}catch(e){}
+  applyMapTheme(theme);
+  document.querySelectorAll('[data-theme-option]').forEach(button=>button.classList.toggle('active',button.dataset.themeOption===theme));
+}
+function applyMapTheme(theme){
+  const el=document.getElementById('map');if(!el)return;
+  el.classList.remove('theme-light','theme-dark','theme-neon');el.classList.add('theme-'+(theme||'dark'));
+}
+function loadMapTheme(){
+  let theme='dark';try{theme=localStorage.getItem('vibemap-map-theme')||'dark'}catch(e){}
+  applyMapTheme(theme);
+}
+function showFavorites(){
+  const box=document.getElementById('profile');
+  const saved=places.filter(place=>favorites.some(id=>String(id)===String(place.id)));
+  box.innerHTML=`<div class="topline"><h2>♡ Избранное</h2><button class="secondary" onclick="renderProfile()">Назад в профиль</button></div><p class="muted">Места, которые ты сохранил.</p><div id="profileFavorites" class="cards"></div>`;
+  if(saved.length)renderCards('profileFavorites',saved);
+  else document.getElementById('profileFavorites').innerHTML='<div class="empty">Пока ничего нет. Сохрани понравившееся место на карте.</div>';
+}
 async function toggleVisited(placeId){
   if(!currentUser){openAuth();return;}
   const exists=visitedPlaces.some(id=>String(id)===String(placeId));
@@ -882,7 +1104,7 @@ async function ensurePlaceAddress(place){
   place.address=address;
   const {error}=await db.from('places').update({address}).eq('id',place.id);
   if(error)console.warn('Не удалось сохранить адрес места:',error.message);
-  showPlaceBanner(place);
+  renderMapFeaturedPlace(place);
   refreshMarkers();
 }
 
@@ -911,27 +1133,46 @@ function renderCategoryFilters(){
   const box=document.getElementById('categoryFilters');
   if(!box)return;
   box.innerHTML='';
-  ['Все',...PLACE_CATEGORIES].forEach(category=>{
+  const categories=[
+    {value:'Все',label:'Все',icon:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>'},
+    {value:'Тихие места',label:'Тихие места',icon:'<svg viewBox="0 0 24 24"><path d="M20 4C10 4 5 8 5 15c0 3 2 5 5 5 7 0 10-7 10-16Z"/><path d="M4 21c3-5 7-8 12-11"/></svg>'},
+    {value:'Кафе',label:'Кафе',icon:'<svg viewBox="0 0 24 24"><path d="M4 8h13v7a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8ZM17 10h2a2 2 0 1 1 0 4h-2M7 3v2M12 3v2"/></svg>'},
+    {value:'Прогулки и парки',label:'Прогулки',icon:'<svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="m10 9-3 4 3 2-1 6m5-12 3 4-3 2 1 6m-7-8h8"/></svg>'},
+    {value:'Достопримечательности',label:'Культура',icon:'<svg viewBox="0 0 24 24"><path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6M3 9h18"/></svg>'},
+    {value:'Развлечения',label:'Развлечения',icon:'<svg viewBox="0 0 24 24"><path d="M4 7.5 20 4l1 12-16 4zM8 7l1 11M16 5l1 11"/></svg>'},
+    {value:'Магазины',label:'Магазины',icon:'<svg viewBox="0 0 24 24"><path d="M4 9h16v11H4zM3 9l2-5h14l2 5M9 20v-6h6v6"/></svg>'},
+    {value:'Ресторан',label:'Рестораны',icon:'<svg viewBox="0 0 24 24"><path d="M5 3v7M8 3v7M5 6h3M6.5 10v11M16 3v18M16 3c3 2 4 5 4 8h-4"/></svg>'},
+    {value:'Другое',label:'Другое',icon:'<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>'}
+  ];
+  categories.forEach(item=>{
     const button=document.createElement('button');
-    button.type='button';
-    button.className='category-chip'+(activeCategoryFilter===category?' active':'');
-    if(category!=='Все'){
-      const dot=document.createElement('span');
-      dot.className='category-chip-dot';
-      dot.style.background=categoryColor(category);
-      dot.style.color=categoryColor(category);
-      button.appendChild(dot);
-    }
-    const label=document.createElement('span');
-    label.textContent=category;
-    button.appendChild(label);
+    button.type='button';button.className='category-chip'+(activeCategoryFilter===item.value?' active':'');
+    const icon=document.createElement('span');icon.className='category-chip-icon';icon.innerHTML=item.icon;
+    const label=document.createElement('span');label.textContent=item.label;
+    button.append(icon,label);
     button.onclick=()=>{
-      activeCategoryFilter=category;
-      renderCategoryFilters();
+      if(item.value==='Тихие места'){
+        mapQuietOnly=true;activeCategoryFilter='Все';
+      }else{
+        mapQuietOnly=false;
+        activeCategoryFilter=item.value==='Культура'?'Достопримечательности':item.value;
+      }
       refreshMarkers();
+      renderCategoryFilters();
     };
     box.appendChild(button);
   });
+}
+
+function renderMapFeaturedPlace(place){
+  const card=document.getElementById('mapFeaturedCard');
+  if(!card)return;
+  if(!place){card.hidden=true;card.innerHTML='';return;}
+  const photo=(Array.isArray(place.photos)?place.photos[0]:place.image_url)||'';
+  const meta=(Array.isArray(place.features)?place.features.slice(0,2).join(' · '):'')||place.category||'Место рядом';
+  card.innerHTML=`${photo?`<img src="${escapeHTML(photo)}" alt="">`:'<div class="map-featured-placeholder">✦</div>'}<div class="map-featured-copy"><strong>${escapeHTML(place.name||'Интересное место')}</strong><span>${escapeHTML(meta)}</span></div><button type="button" class="map-featured-save" aria-label="Открыть место">♧</button>`;
+  card.hidden=false;
+  card.onclick=event=>{if(event.target.closest('.map-featured-save')){event.stopPropagation();toggleFavorite(place.id);return;}openPlaceDetails(place.id);};
 }
 
 function refreshMarkers(){
@@ -939,7 +1180,7 @@ function refreshMarkers(){
   markers.forEach(marker=>map.removeLayer(marker));
   markers.clear();
 
-  places.filter(place=>activeCategoryFilter==='Все'||place.category===activeCategoryFilter).forEach(place=>{
+  places.filter(place=>mapQuietOnly ? (Array.isArray(place.features)&&place.features.includes('quiet')) : (activeCategoryFilter==='Все'||place.category===activeCategoryFilter)).forEach(place=>{
     const markerIcon=L.divIcon({
       className:'',
       html:`<div class="vibemap-pin" style="--pin-color:${categoryColor(place.category)}"><span>${categoryIconSvg(place.category)}</span></div>`,
@@ -949,106 +1190,11 @@ function refreshMarkers(){
     });
     const marker=L.marker([place.lat,place.lng],{icon:markerIcon}).addTo(map);
 
-    const popup=document.createElement('div');
-    popup.className='place-popup';
-
-    const brand=document.createElement('div');
-    brand.className='place-popup-brand';
-    brand.textContent='VibeMap';
-
-    const head=document.createElement('div');
-    head.className='place-popup-head';
-
-    const icon=document.createElement('div');
-    icon.className='place-popup-icon';
-    icon.style.background=categoryColor(place.category);
-    icon.innerHTML=categoryIconSvg(place.category);
-
-    const info=document.createElement('div');
-    info.style.minWidth='0';
-    info.style.flex='1';
-
-    const title=document.createElement('div');
-    title.className='place-popup-title';
-    title.textContent=place.name||'Место';
-
-    const address=document.createElement('div');
-    address.className='place-popup-address';
-    address.textContent=placeAddress(place);
-
-    const savedCount=document.createElement('div');
-    savedCount.className='discovery-save-count';
-    const savedTotal=placeFavoriteCounts.get(String(place.id))||0;
-    savedCount.textContent=`★ В избранном у ${savedTotal} ${savedTotal===1?'человека':'человек'}`;
-
-    const tags=document.createElement('div');
-    tags.className='place-popup-tags';
-
-    [place.category||'Место',...(place.features||[]).slice(0,2).map(id=>FEATURES.find(f=>f.id===id)?.label).filter(Boolean)].forEach(label=>{
-      const tag=document.createElement('span');
-      tag.className='place-popup-tag';
-      tag.textContent=label;
-      tags.appendChild(tag);
-    });
-
-    info.append(title,address,savedCount,tags);
-
-    const heart=document.createElement('button');
-    heart.className='place-popup-heart';
-    heart.type='button';
-    heart.textContent=favorites.includes(place.id)?'♥':'♡';
-    heart.title='В избранное';
-    heart.onclick=()=>toggleFavorite(place.id);
-    head.append(icon,info,heart);
-
-    const tiles=document.createElement('div');
-    tiles.className='place-popup-tiles';
-
-    const popupPhotos=Array.isArray(place.image_urls)&&place.image_urls.length
-      ? place.image_urls
-      : (place.image_url?[place.image_url]:[]);
-    for(let index=0;index<3;index++){
-      const tile=document.createElement('button');
-      tile.type='button';
-      tile.className='place-popup-tile place-popup-photo';
-      tile.setAttribute('aria-label',`Открыть место, фото ${index+1}`);
-      const photoUrl=popupPhotos[index];
-      if(photoUrl){
-        tile.style.backgroundImage=`linear-gradient(#0001,#0003),url("${String(photoUrl).replace(/\\/g,'').replace(/"/g,'%22')}")`;
-        tile.textContent='';
-      }else{
-        tile.textContent='Нет фото';
-        tile.style.opacity='.55';
-      }
-      tile.onclick=()=>openPlaceDetails(place.id);
-      tiles.appendChild(tile);
-    }
-
-    const description=document.createElement('p');
-    description.className='place-popup-description';
-    description.textContent=place.description||'Открой это место и узнай о нём подробнее.';
-
-    const open=document.createElement('button');
-    open.className='place-popup-open';
-    open.textContent='Открыть место';
-    open.onclick=()=>{map.closePopup();openPlaceDetails(place.id)};
-
-    const route=document.createElement('button');
-    route.className='place-popup-route';
-    route.textContent='↗ Построить маршрут сюда';
-    route.onclick=()=>{map.closePopup();buildRouteToPlace(place)};
-
-    popup.append(brand,head,tiles,description,open,route);
-    marker.bindPopup(popup,{maxWidth:350,closeButton:true});
     marker.on('click',()=>{
       markers.forEach(other=>{const el=other.getElement()?.querySelector('.vibemap-pin');if(el)el.classList.remove('is-selected')});
       const pin=marker.getElement()?.querySelector('.vibemap-pin');if(pin)pin.classList.add('is-selected');
-      icon.classList.add('is-selected');
-      icon.style.setProperty('--pin-color',categoryColor(place.category));
-      showPlaceBanner(place);ensurePlaceAddress(place);
+      showPlaceBanner(place);renderMapFeaturedPlace(place);ensurePlaceAddress(place);
     });
-    marker.on('popupopen',()=>{const pin=marker.getElement()?.querySelector('.vibemap-pin');if(pin)pin.classList.add('is-selected');icon.classList.add('is-selected');icon.style.setProperty('--pin-color',categoryColor(place.category))});
-    marker.on('popupclose',()=>{const pin=marker.getElement()?.querySelector('.vibemap-pin');if(pin)pin.classList.remove('is-selected');icon.classList.remove('is-selected')});
     markers.set(place.id,marker);
   });
 }
@@ -1082,9 +1228,8 @@ function startAdding(){
   isPickingLocation=true;
   document.getElementById('map').style.cursor='crosshair';
   document.getElementById('pickHintBanner').classList.add('visible');
-  document.querySelectorAll('nav button').forEach(button=>{
-    button.classList.toggle('active',button.textContent.includes('Добавить'));
-  });
+  document.querySelectorAll('nav button').forEach(button=>button.classList.remove('active'));
+  document.querySelector('.nav-add-place')?.classList.add('active');
 }
 
 function cancelPickMode(){
@@ -1097,14 +1242,13 @@ function cancelPickMode(){
 function showPlaceBanner(place){
   if(isPickingLocation)return;
   activePlaceId=place.id;
-  document.getElementById('bannerTitle').textContent=place.name||'Место';
-  document.getElementById('bannerAddress').textContent=placeAddress(place);
-  document.getElementById('bannerDetailsBtn').onclick=()=>openPlaceDetails(place.id);
-  document.getElementById('activePlaceBanner').classList.add('visible');
+  // Информация о выбранном месте показывается только в нижней карточке.
+  document.getElementById('activePlaceBanner')?.classList.remove('visible');
 }
 
 function hideBanner(){
   document.getElementById('activePlaceBanner').classList.remove('visible');
+  renderMapFeaturedPlace(null);
   activePlaceId=null;
 }
 
@@ -1624,11 +1768,15 @@ async function toggleFavorite(placeId){
 }
 
 function renderFavorites(){
+  // Отдельная страница избранного удалена: избранное открывается из профиля.
+  // Не обращаемся к отсутствующему #favorites при общей загрузке данных.
+  const favoritesBox=document.getElementById('favorites');
+  if(!favoritesBox)return;
   if(!currentUser){
-    document.getElementById('favorites').innerHTML='<div class="empty">Войди, чтобы пользоваться избранным.</div>';
+    favoritesBox.innerHTML='<div class="empty">Войди, чтобы пользоваться избранным.</div>';
     return;
   }
-  renderCards('favorites',places.filter(p=>favorites.includes(p.id)));
+  renderCards('favorites',places.filter(p=>favorites.some(id=>String(id)===String(p.id))));
 }
 
 // УДАЛЕНИЕ СВОИХ МЕСТ
@@ -2074,6 +2222,7 @@ function scheduleLiveRefresh(){
 
 // ЗАПУСК
 async function startApp(){
+  loadMapTheme();
   renderFeatureInputs();
   initMap();
   if(!map)return;
