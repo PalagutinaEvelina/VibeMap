@@ -71,7 +71,7 @@ main{position:absolute;inset:0;max-width:none;margin:0;padding:0}
 #mapResults{position:fixed;z-index:1100;top:180px;left:50%;transform:translateX(-50%);width:min(420px,calc(100vw - 32px));max-height:35vh;overflow:auto}
 .category-filters{position:fixed;z-index:1000;top:132px;left:50%;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:7px;align-items:center;width:min(900px,calc(100vw - 32px));overflow:visible;padding:4px 4px 8px}
 .category-chip{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;padding:8px 13px;border:1px solid #ffffff24;border-radius:999px;background:#202333ed;color:#d9dbea;font-size:12px;font-weight:650;white-space:nowrap;box-shadow:0 4px 14px #0003}
-.category-chip.active{background:linear-gradient(110deg,#7657f6,#5146c8);border-color:#a99aff;color:#fff;box-shadow:0 4px 16px #7657f655}
+.category-chip{transition:background .18s,border-color .18s,color .18s,box-shadow .18s,transform .18s;cursor:pointer}.category-chip:hover,.category-chip:focus-visible{background:linear-gradient(110deg,#5945a9,#382d72);border-color:#a78bfa;color:#fff;box-shadow:0 0 0 1px #a78bfa55,0 0 18px #8b5cf688;transform:translateY(-2px);outline:none}.category-chip.active{background:linear-gradient(110deg,#7657f6,#5146c8);border-color:#c4b5fd;color:#fff;box-shadow:0 0 0 1px #c4b5fd55,0 0 20px #8b5cf688}
 .catalog-discovery{margin:18px 0 24px;display:grid;gap:18px}
 .discovery-save-count{display:inline-flex;align-items:center;gap:5px;margin:0 0 8px;padding:5px 8px;border-radius:8px;background:#f4b94218;color:#f5c45e;font-size:11px;font-weight:700}
 .discovery-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 10px}
@@ -138,8 +138,8 @@ label{font-size:13px;color:#cbd5e1}
 /* Удобные размеры основных кнопок и крестиков */
 .modal .topline>.secondary{width:44px;height:44px;min-width:44px;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:23px;line-height:1;flex-shrink:0}
 .modal .primary,.modal .details-button{min-height:48px;padding:12px 20px;font-size:15px}
-#authSwitch{display:block;text-align:center;margin:14px 0 2px;padding:13px 15px;min-height:46px;border:1px solid var(--line);border-radius:14px;background:#232938;color:#ddd6fe;font-size:14px;font-weight:600;line-height:1.35;cursor:pointer;transition:background .15s,border-color .15s}
-#authSwitch:hover{background:#30364a;border-color:#7568ed}
+#authSwitch{display:inline-block;text-align:center;margin:9px auto 0;padding:2px 0;min-height:0;border:0;background:transparent;color:#b9a2ff;font-size:12px;font-weight:500;line-height:1.3;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#authSwitch:hover{color:#fff;background:transparent}
 @media(max-width:520px){.modal{padding:10px}.modal-content{padding:18px;border-radius:20px}.modal .topline>.secondary{width:46px;height:46px;min-width:46px}}
 .details-image{width:100%;max-height:380px;object-fit:cover;border-radius:14px;margin:12px 0;display:block}
 .details-description{color:#d2c7e5;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -167,6 +167,38 @@ label{font-size:13px;color:#cbd5e1}
 .profile-card>.secondary{background:#292f42;border-color:#555d75}
 .profile-card>.danger{background:#292f42;border:1px solid #555d75;color:#e8e4f5}
 .profile-card>.logout-button{background:linear-gradient(135deg,#e34b67,#a9274c)!important;border:1px solid #ff7890!important;color:#fff!important;box-shadow:0 6px 18px #e34b6744}
+/* Профиль: центральная карточка и боковые карточки новых мест */
+#profilePage{overflow-x:hidden}
+#profilePage>h1{text-align:center;margin:8px 0 22px}
+.profile-showcase{width:min(1480px,100%);margin:0 auto;display:grid;grid-template-columns:minmax(210px,1fr) minmax(420px,1.55fr) minmax(210px,1fr);gap:22px;align-items:center;padding:8px 18px 34px}
+.profile-center{min-width:0;position:relative;z-index:2}
+.profile-center .profile-card{max-width:none;width:100%;margin:0;padding:26px 24px;background:linear-gradient(145deg,#211d39f5,#151629f5);border:1px solid #62518b;border-radius:22px;box-shadow:0 18px 55px #07051299,0 0 28px #8b5cf633}
+.profile-center .avatar{display:block;width:92px;height:92px;margin:0 auto 12px}
+.profile-center .profile-card>h2{text-align:center;margin:0 0 5px}
+.profile-center .profile-card>p{text-align:center;margin:5px 0;color:#c9c2dc}
+.profile-center .stats{gap:9px;margin:18px 0}
+.profile-center .stat{background:#24213a;border:1px solid #393354;border-radius:13px;padding:13px 8px;text-align:center}
+.profile-center .stat strong{font-size:21px;color:#e4d7ff}
+.profile-center .stat span{font-size:12px}
+.profile-center .profile-favorites-panel,.profile-center .theme-panel{background:#211f35;border-color:#514477}
+.profile-center .profile-card>button{margin-top:9px!important}
+.profile-side{display:flex;flex-direction:column;gap:22px;min-width:0}
+.profile-side .side-title{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#bda8f5;margin:0 0 2px 8px}
+.profile-side .cards{display:flex;flex-direction:column;gap:18px;margin:0}
+.profile-side .card{border:1px solid #9160c9;border-radius:18px;background:linear-gradient(145deg,#211d35,#141526);box-shadow:0 8px 28px #08061188,0 0 15px #9a50ff22;transform:rotate(-2deg);overflow:hidden}
+.profile-side.right .card{transform:rotate(2deg)}
+.profile-side .card:nth-child(even){transform:rotate(1.5deg)}
+.profile-side.right .card:nth-child(even){transform:rotate(-1.5deg)}
+.profile-side .card:hover{transform:translateY(-4px) rotate(0);box-shadow:0 12px 30px #8b5cf655}
+.profile-side .card img{height:125px}
+.profile-side .card-content{padding:11px 12px}
+.profile-side .card h3{font-size:14px}
+.profile-side .description{font-size:11px;line-height:1.4}
+.profile-side .tags{margin:8px 0 0}
+.profile-side .tag{font-size:10px;padding:5px 8px}
+.profile-side .category{font-size:11px}
+@media(max-width:900px){.profile-showcase{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:14px;padding:4px 8px 30px}.profile-side.right{display:none}.profile-side.left .card:nth-child(n+3){display:none}}
+@media(max-width:650px){.profile-showcase{display:flex;flex-direction:column;padding:0 0 28px}.profile-center{width:100%;order:0}.profile-side{width:100%;order:1}.profile-side .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.profile-side .card,.profile-side.right .card,.profile-side .card:nth-child(even){transform:none}.profile-side.right{display:flex}.profile-side .card img{height:105px}.profile-side .card-content{padding:9px}.profile-side .description{display:none}.profile-center .profile-card{padding:20px 15px}.profile-center .stats{gap:6px}.profile-center .stat{padding:10px 4px}}
 .photo-gallery{display:flex;gap:9px;flex-wrap:wrap;margin:8px 0 14px}
 .photo-gallery img{width:88px;height:70px;object-fit:cover;border-radius:10px;border:1px solid #555d75;cursor:pointer}
 .photo-gallery img:hover{outline:2px solid #8b5cf6}
@@ -198,7 +230,7 @@ label{font-size:13px;color:#cbd5e1}
 .admin-profile-list{background:#232938;border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;overflow-wrap:anywhere}
 .admin-profile-list small{display:block;color:var(--muted);margin-top:5px}
 @media(max-width:600px){.admin-profile-hero{align-items:flex-start}.admin-profile-avatar{width:82px;height:82px;flex-basis:82px}.admin-insights-grid{grid-template-columns:1fr}.admin-insights-columns{grid-template-columns:1fr}}
-.page:not(#mapPage).active{position:absolute;inset:78px 16px 88px;overflow:auto;padding:22px;max-width:1180px;margin:0 auto;background:rgba(24,28,38,.97);border:1px solid #3b4254;border-radius:24px;box-shadow:0 16px 45px #0008}
+.page:not(#mapPage).active{position:absolute;inset:0!important;overflow:auto;padding:90px max(24px,calc((100vw - 1180px)/2)) 100px!important;width:100%;max-width:none;margin:0;background:rgba(24,28,38,.99);border:0;border-radius:0;box-shadow:none}
 .page:not(#mapPage).active h1{font-size:25px;margin-bottom:10px;color:#fff}
 .page:not(#mapPage).active>input{max-width:520px}
  .admin-insights-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
@@ -263,8 +295,10 @@ header{background:linear-gradient(135deg,#7657f6,#5146c8)}
 .map-search-icon{font-size:27px;color:#c4b5fd;line-height:1}
 #mapSearch{position:static;transform:none;width:100%;min-width:0;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;font-size:15px;color:#f8f7ff}
 #mapSearch:focus{outline:none;box-shadow:none}
-.category-toggle{width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:rgba(104,75,190,.28);border:1px solid #ffffff25;color:#e5ddff;font-size:25px;line-height:1;display:grid;place-items:center;transition:transform .2s,background .2s,box-shadow .2s}
-.category-toggle[aria-expanded="true"]{transform:rotate(180deg);background:#6049bd;box-shadow:0 0 16px #8b5cf688}
+.category-toggle{width:48px;height:48px;flex:0 0 48px;border-radius:50%;background:rgba(104,75,190,.28);border:1px solid #ffffff25;color:#d9c8ff;display:grid;place-items:center;padding:0;transition:background .2s,border-color .2s,box-shadow .2s,transform .2s}
+.category-toggle svg{width:25px;height:25px;display:block;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.category-toggle:hover{background:rgba(132,91,255,.42);border-color:#b99aff;box-shadow:0 0 18px #8b5cf688}
+.category-toggle[aria-expanded="true"]{background:#6049bd;border-color:#c4b5fd;box-shadow:0 0 16px #8b5cf688}
 .category-row-wrap{display:none;position:fixed;z-index:1104;top:88px;left:50%;transform:translateX(-50%);width:min(590px,calc(100vw - 28px));padding:10px;border:1px solid #ffffff25;border-radius:20px;background:rgba(10,14,30,.94);box-shadow:0 16px 38px #000b;backdrop-filter:blur(20px)}
 .category-row-wrap.expanded{display:block;animation:categoryDrop .18s ease-out}
 @keyframes categoryDrop{from{opacity:0;transform:translate(-50%,-7px)}to{opacity:1;transform:translate(-50%,0)}}
@@ -283,7 +317,7 @@ header{background:linear-gradient(135deg,#7657f6,#5146c8)}
 .theme-swatch.dark{background:linear-gradient(135deg,#202a35,#111820)}
 .theme-swatch.neon{background:linear-gradient(135deg,#160d2b,#5422a0 55%,#a33dff)}
 #map.theme-dark .leaflet-tile-pane{filter:brightness(.58) saturate(.78) contrast(1.08)}
-#map.theme-neon .leaflet-tile-pane{filter:brightness(.62) saturate(1.55) hue-rotate(235deg) contrast(1.12)}
+#map.theme-neon .leaflet-tile-pane{filter:brightness(.34) saturate(2.15) hue-rotate(238deg) contrast(1.38)}
 #map.theme-light .leaflet-tile-pane{filter:none}
 @media(max-width:700px){.map-topbar{top:12px;width:calc(100vw - 20px);gap:8px}.map-profile-button{width:46px;height:46px;flex-basis:46px}.map-search-wrap{height:46px;border-radius:15px;padding-left:13px}#mapSearch{font-size:13px}.category-filters{top:68px;width:calc(100vw - 16px);flex-wrap:wrap;gap:6px;padding:7px}.category-chip{font-size:11px;padding:7px 10px}#mapResults{top:68px;width:calc(100vw - 20px)}.theme-options{gap:6px}}
 
@@ -334,7 +368,7 @@ nav .nav-add-place.active{background:linear-gradient(145deg,#c4b5fd,#8b5cf6 55%,
   .map-search-wrap{height:44px;min-width:0;border-radius:15px;padding:0 8px 0 12px;gap:8px}
   .map-search-icon{font-size:23px}
   #mapSearch{font-size:13px;padding:0;margin:0}
-  .category-toggle{width:32px;height:32px;flex-basis:32px}
+  .category-toggle{width:42px;height:42px;flex-basis:42px}.category-toggle svg{width:23px;height:23px}
   .category-filters:not(.collapsed){top:64px;left:10px;right:10px;transform:none;width:auto;max-width:none;display:flex;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;overflow-y:hidden;gap:7px;padding:7px 2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch;white-space:nowrap}
   .category-filters:not(.collapsed)::-webkit-scrollbar{display:none}
   .category-chip{flex:0 0 auto;font-size:11px;padding:8px 12px}
@@ -398,7 +432,7 @@ nav .nav-add-place.active{background:linear-gradient(145deg,#c4b5fd,#8b5cf6 55%,
 #map{background:#080d22}
 .active-place-banner{display:none!important}
 .leaflet-popup-pane{display:none!important}
-#map.theme-neon .leaflet-tile-pane{filter:brightness(.48) saturate(1.65) hue-rotate(220deg) contrast(1.22)}
+#map.theme-neon .leaflet-tile-pane{filter:brightness(.34) saturate(2.15) hue-rotate(238deg) contrast(1.38)}
 #map.theme-dark .leaflet-tile-pane{filter:brightness(.52) saturate(.82) contrast(1.12)}
 #map.theme-light .leaflet-tile-pane{filter:brightness(1) saturate(.9) hue-rotate(0deg) contrast(1)}
 #map:after{content:"";position:absolute;inset:0;z-index:400;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 35%,rgba(4,8,27,.24) 100%),linear-gradient(135deg,rgba(65,35,135,.10),transparent 40%,rgba(20,80,150,.08));}
@@ -445,6 +479,479 @@ body:not(.map-view-active) .zoom-controls,body:not(.map-view-active) .locate-btn
 }
 @media(max-width:380px){.map-featured-card{bottom:94px}.map-featured-card>img,.map-featured-placeholder{width:92px;flex-basis:92px}.map-add-cta{bottom:18px}}
 
+
+/* Компактные карточки новых мест в боковых колонках профиля — как в референсе */
+.profile-side .profile-new-card{position:relative;overflow:visible;border:1px solid #a56be0;border-radius:20px;background:linear-gradient(145deg,#211b36,#121323);box-shadow:0 8px 26px #07051099,0 0 17px #a855f733;cursor:pointer;transform:rotate(-2.2deg);transition:transform .2s,box-shadow .2s}
+.profile-side.right .profile-new-card{transform:rotate(2.2deg)}
+.profile-side .profile-new-card:nth-child(even){transform:rotate(1.7deg)}
+.profile-side.right .profile-new-card:nth-child(even){transform:rotate(-1.7deg)}
+.profile-side .profile-new-card:hover{transform:translateY(-5px) rotate(0);box-shadow:0 13px 32px #9b5cff55}
+.profile-new-photo{height:142px;position:relative;overflow:hidden;border-radius:19px 19px 0 0}
+.profile-new-photo>img{width:100%;height:100%;object-fit:cover;display:block}
+.profile-new-controls{position:absolute;right:9px;top:9px;display:flex;gap:7px;align-items:center}
+.profile-new-icon{width:34px;height:34px;border:1px solid #ffffff35;border-radius:10px;background:#171426d9;color:#fff;font-size:18px;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(8px)}
+.profile-new-icon.saved{color:#d8a5ff;border-color:#c084fc;box-shadow:0 0 12px #a855f766}
+.profile-new-more-wrap{position:relative}
+.profile-new-menu{position:absolute;right:0;top:40px;z-index:20;min-width:160px;padding:6px;border:1px solid #8060ad;border-radius:12px;background:#19162a;box-shadow:0 12px 30px #0009}
+.profile-new-menu[hidden]{display:none}
+.profile-new-menu button{display:block;width:100%;padding:10px;border:0;border-radius:8px;background:transparent;color:#f5efff;text-align:left;cursor:pointer}
+.profile-new-menu button:hover{background:#7540c9}
+.profile-new-body{padding:11px 12px 13px}
+.profile-new-body h3{margin:0 0 6px;font-size:14px;line-height:1.3;color:#fff}
+.profile-new-location{margin:0 0 8px;color:#c7bddb;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.profile-new-category{display:inline-flex;padding:5px 10px;border-radius:999px;background:#56347a;color:#f4eaff;font-size:11px}
+@media(max-width:650px){.profile-new-photo{height:105px}.profile-side .profile-new-card,.profile-side.right .profile-new-card,.profile-side .profile-new-card:nth-child(even){transform:none}}
+
+
+/* Profile layout refined to match the supplied reference */
+#profilePage{background:radial-gradient(ellipse at 50% 42%,#17112f 0%,#0b0a1c 58%,#080817 100%)}
+.profile-showcase{width:min(1480px,100%);grid-template-columns:minmax(230px,1fr) minmax(470px,1.58fr) minmax(230px,1fr);gap:24px;padding:8px 18px 40px;align-items:center}
+.profile-side{justify-content:center;gap:22px}
+.profile-side .cards{gap:20px}
+.profile-side .side-title{display:none}
+.profile-side .profile-new-card{border-radius:19px;border:1px solid #9860d0;box-shadow:0 8px 24px #05040e99,0 0 16px #a855f744}
+.profile-new-photo{height:132px}
+.profile-new-body{padding:10px 12px 12px}
+.profile-new-body h3{font-size:14px;font-weight:750}
+.profile-new-location{margin-bottom:7px}
+.profile-center .profile-main-card{padding:22px 22px 18px;border-radius:20px}
+.profile-identity{display:flex;align-items:center;gap:18px;text-align:left}
+.profile-center .profile-identity .avatar{width:84px;height:84px;flex:0 0 84px;margin:0;border:2px solid #9c62e8}
+.profile-identity-text{min-width:0}
+.profile-center .profile-identity h2{text-align:left;margin:0 0 4px;font-size:23px}
+.profile-center .profile-identity p{text-align:left;margin:3px 0;font-size:13px}
+.profile-center .profile-identity .profile-bio{color:#d7cde9}
+.profile-center .stats{margin:18px 0 14px;gap:9px}
+.profile-center .stat{padding:11px 7px;background:#211e37;border:1px solid #302b4c}
+.profile-edit-button{width:100%;min-height:45px;border-radius:13px;font-weight:750}
+.profile-action-list{display:flex;flex-direction:column;gap:10px;margin:18px 4px 0}
+.profile-action-row{width:100%;min-height:62px;padding:10px 16px;display:flex;align-items:center;gap:14px;text-align:left;border:1px solid #302b4a;border-radius:16px;background:linear-gradient(110deg,#201d35,#19182c);color:#f5efff;cursor:pointer;box-shadow:0 5px 15px #05040e44}
+.profile-action-row:hover{border-color:#8551c9;background:linear-gradient(110deg,#2b2146,#201b38);box-shadow:0 0 18px #8b5cf633}
+.profile-action-icon{width:30px;flex:0 0 30px;text-align:center;font-size:25px;color:#e8ddff}
+.profile-action-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+.profile-action-copy strong{font-size:15px}
+.profile-action-copy small{font-size:11px;color:#aaa2bd}
+.profile-action-arrow{font-size:27px;color:#c9bddc;line-height:1}
+.profile-theme-row{cursor:default}
+.profile-theme-row:hover{cursor:default}
+.profile-theme-row .theme-options{display:flex;gap:10px;align-items:center}
+.profile-theme-row .theme-option{padding:0;border:0;background:transparent;min-width:36px;width:36px;height:36px}
+.profile-theme-row .theme-swatch{display:block;width:34px;height:34px;border-radius:9px;border:1px solid #6c6482}
+.profile-theme-row .theme-option.active .theme-swatch{outline:2px solid #b66cff;outline-offset:3px;box-shadow:0 0 15px #a855f7aa}
+.profile-account-actions{display:flex;justify-content:space-between;gap:10px;margin:14px 4px 0;opacity:.72}
+.profile-account-actions button{font-size:11px;padding:7px 10px;min-height:32px}
+@media(max-width:900px){.profile-showcase{grid-template-columns:minmax(170px,1fr) minmax(390px,1.5fr);gap:14px}.profile-side.right{display:none}.profile-side.left .profile-new-card:nth-child(n+3){display:none}}
+@media(max-width:650px){.profile-showcase{display:flex;flex-direction:column;gap:18px;padding:0 0 28px}.profile-center{width:100%;order:0}.profile-side{width:100%;order:1}.profile-side.right{display:flex}.profile-side .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.profile-side .profile-new-card,.profile-side.right .profile-new-card,.profile-side .profile-new-card:nth-child(even){transform:none}.profile-new-photo{height:105px}.profile-center .profile-main-card{padding:18px 14px}.profile-center .profile-identity .avatar{width:68px;height:68px;flex-basis:68px}.profile-center .profile-identity h2{font-size:19px}.profile-action-row{padding:10px;gap:9px}.profile-action-copy strong{font-size:13px}.profile-action-copy small{font-size:10px}.profile-theme-row .theme-options{gap:5px}.profile-theme-row .theme-option{width:27px;min-width:27px;height:30px}.profile-theme-row .theme-swatch{width:25px;height:25px}.profile-account-actions{opacity:1}}
+
+
+/* Profile polish: independent card angles, plain back button, no bottom dock */
+.profile-page-header{width:min(1480px,100%);margin:4px auto 16px;padding:0 18px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}
+.profile-page-header h1{margin:0!important;text-align:center}
+.profile-back-button{justify-self:start;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:9px 16px;border:1px solid #554477;border-radius:12px;background:#211d35;color:#f3eaff;font-weight:650;cursor:pointer;box-shadow:0 4px 14px #05040e55}
+.profile-back-button:hover{border-color:#a66bff;background:#30234a;box-shadow:0 0 16px #9b5cff44}
+.profile-header-spacer{display:block}
+.profile-side.left .profile-new-card:nth-child(1){transform:rotate(-5deg) translateX(-3px)}
+.profile-side.left .profile-new-card:nth-child(2){transform:rotate(3.5deg) translateX(8px)}
+.profile-side.left .profile-new-card:nth-child(3){transform:rotate(-2deg) translateX(-5px)}
+.profile-side.right .profile-new-card:nth-child(1){transform:rotate(4.5deg) translateX(4px)}
+.profile-side.right .profile-new-card:nth-child(2){transform:rotate(-3.5deg) translateX(-7px)}
+.profile-side.right .profile-new-card:nth-child(3){transform:rotate(2.5deg) translateX(5px)}
+.profile-side .profile-new-card:hover{transform:translateY(-6px) rotate(0deg) scale(1.015);z-index:3}
+@media(max-width:650px){.profile-page-header{grid-template-columns:1fr auto;padding:0 4px}.profile-page-header h1{font-size:22px}.profile-header-spacer{display:none}.profile-side.left .profile-new-card,.profile-side.right .profile-new-card{transform:none!important}}
+body:has(#profilePage.active) nav{display:none!important}
+
+
+/* Каталог и профиль: без нижней навигационной плашки, с обычной кнопкой возврата */
+body.catalog-view-active nav,body.profile-view-active nav{display:none!important}
+.catalog-page-header{margin-bottom:18px}
+.catalog-page-header h1{font-size:22px!important}
+.profile-admin-link{margin-top:12px;width:100%;text-align:left;cursor:pointer}
+.profile-admin-link:hover{border-color:#9c70ff;box-shadow:0 0 18px #8d55ff33}
+\n
+/* Авторизация: чистый экран выбора действия по центру */
+.auth-modal-content{max-width:390px!important}
+.auth-choice{min-height:210px;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:14px}
+.auth-choice-button{width:100%;min-height:48px;font-size:15px}
+#authFields[hidden],#authChoice[hidden]{display:none!important}
+#authSwitch{display:block;margin:12px auto 0;padding:5px 12px;border:0;background:transparent;color:#b9a2ff;font-size:12px;cursor:pointer}
+#authSwitch:hover{color:#fff}
+/* Особенности — аккуратные фиолетовые selectable chips без чекбоксов */
+.check-option{position:relative;justify-content:center;min-height:38px;padding:9px 13px;background:#19172b;border:1px solid #494064;border-radius:999px;color:#d9d1ed;cursor:pointer;transition:background .2s,border-color .2s,box-shadow .2s,transform .2s}
+.check-option input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+.check-option.selected,.check-option:has(input:checked){background:linear-gradient(135deg,#7650ff,#5428ce);border-color:#b69aff;color:#fff;box-shadow:0 0 14px #8955ff88, inset 0 0 10px #ffffff18}
+.check-option:hover{border-color:#b69aff;box-shadow:0 0 13px #8955ff77;transform:translateY(-1px)}
+/* Единый мягкий фиолетовый hover-glow для всех кнопок и интерактивных кнопок */
+button,.button{transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,filter .18s ease,transform .18s ease}
+button:hover:not(:disabled),.button:hover:not(:disabled){box-shadow:0 0 0 1px #a98aff88,0 0 16px #8955ff77,0 0 28px #8955ff33;filter:brightness(1.12)}
+button:focus-visible,.button:focus-visible{outline:2px solid #bba5ff;outline-offset:3px;box-shadow:0 0 0 3px #8b5cf655,0 0 18px #8955ff88}
+button:active:not(:disabled),.button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{cursor:not-allowed;opacity:.65}
+
+
+/* Финальные состояния интерактивных элементов */
+#mapSearch{transition:border-color .2s,box-shadow .2s,background .2s}
+#mapSearch:hover,#mapSearch:focus{border-color:#b69aff;box-shadow:0 0 0 1px #a78bfa88,0 0 18px #8b5cf688,0 0 30px #8b5cf633}
+.profile-account-actions .logout-button:hover,.logout-button:hover{background:#a51d42!important;border-color:#ff557d!important;color:#fff!important;box-shadow:0 0 0 1px #ff527b99,0 0 18px #ff245fbb,0 0 30px #ff245f66!important}
+.profile-action-row.profile-theme-row .profile-action-arrow{display:none!important}
+.place-modal-actions{display:flex;gap:10px;margin-top:12px}
+.place-modal-actions button{min-height:44px}
+
+
+/* Reference-inspired feature tags */
+.check-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0 16px}
+.check-option{display:flex;align-items:center;justify-content:flex-start;gap:10px;min-height:54px;padding:10px 13px;border:1px solid #55466f;border-radius:17px;background:linear-gradient(145deg,#211b38,#171528);color:#f0eaff;font-size:13px;font-weight:600;cursor:pointer;transition:.2s}
+.check-option input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+.feature-icon{display:inline-grid;place-items:center;flex:0 0 25px;width:25px;height:25px;font-size:21px;font-weight:800;text-shadow:0 0 12px currentColor}
+.feature-icon.blue{color:#55baff}.feature-icon.purple{color:#bd80ff}.feature-icon.gold{color:#ffc45b}.feature-icon.pink{color:#ff718f}.feature-icon.violet{color:#c38aff}.feature-icon.cyan{color:#50d9ef}.feature-icon.green{color:#55e58d}.feature-icon.lavender{color:#c6a0ff}
+.check-option.selected,.check-option:has(input:checked){background:linear-gradient(145deg,#38245e,#21183e);border-color:#a879ff;box-shadow:0 0 16px #9b5cff44;color:#fff}
+.check-option:hover{border-color:#d0aaff;box-shadow:0 0 18px #9b5cff66;transform:translateY(-2px)}
+@media(max-width:700px){.check-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Search halo is outside the input text area */
+.map-search-wrap{border-radius:999px;transition:box-shadow .22s,border-color .22s}
+.map-search-wrap:has(#mapSearch:hover),.map-search-wrap:has(#mapSearch:focus){box-shadow:0 0 0 2px #a879ff99,0 0 22px 8px #8b5cf677,0 0 42px 12px #682dcb44;border-color:#c49cff}
+#mapSearch:hover,#mapSearch:focus{box-shadow:none!important;border-color:transparent!important;outline:none}
+.auth-modal-content #authSwitch{display:block;width:max-content;margin:12px auto 0;padding:4px 8px;background:transparent;border:0;color:#c5a5ff;font-size:12px}
+.auth-modal-content #authSwitch:hover{text-decoration:underline;box-shadow:none}
+/* Single animated exit-door confirmation */
+.logout-dialog{max-width:620px!important;display:grid;grid-template-columns:190px 1fr;align-items:center;gap:22px;padding:28px!important;border:1px solid #ff476b!important;border-radius:26px!important;background:radial-gradient(ellipse at 18% 80%,#60112666,transparent 55%),linear-gradient(135deg,#170d1b,#100e1a)!important;box-shadow:0 0 0 1px #ff365c33,0 0 28px #ff244f55!important}
+.logout-door-scene{height:190px;position:relative;display:grid;place-items:end center;perspective:500px}
+.logout-door{position:relative;width:112px;height:166px;border:3px solid #ff365c;border-radius:55px 55px 5px 5px;background:linear-gradient(90deg,#090811,#28101d);box-shadow:0 0 18px #ff244f88,inset 0 0 18px #ff244f33;transform-origin:left center;transition:transform .65s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.logout-door:before{content:'';position:absolute;inset:12px;border:1px solid #ff536f66;border-radius:42px 42px 2px 2px}
+.logout-door span{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);display:grid;place-items:center;width:42px;height:42px;border:2px solid #ff365c;border-radius:9px;color:#ff526f;font-size:25px;text-shadow:0 0 12px #ff244f}
+.logout-door:after{content:'';position:absolute;right:9px;bottom:54px;width:7px;height:7px;border-radius:50%;background:#ff7990;box-shadow:0 0 8px #ff365c}
+.logout-floor{position:absolute;bottom:0;width:180px;height:18px;border-radius:50%;background:#ff244f55;filter:blur(10px)}
+.logout-dialog-copy h2{margin:0 0 10px;font-size:23px;line-height:1.15}
+.logout-dialog-copy p{color:#c6b8c7;line-height:1.45;font-size:14px;margin:0 0 22px}
+.logout-dialog-actions{display:flex;gap:12px}
+.logout-dialog-actions button{flex:1;min-height:46px;border-radius:999px}
+.logout-confirm{background:linear-gradient(100deg,#a91638,#f3224e)!important;border-color:#ff6683!important;color:#fff!important}
+.logout-confirm:hover{box-shadow:0 0 22px #ff174fbb!important}
+.logout-modal.door-open .logout-door{transform:rotateY(-68deg);box-shadow:0 0 45px #ff244fbb}
+.logout-modal.door-open .logout-door-scene:after{content:'';position:absolute;inset:5px 0 15px;background:radial-gradient(ellipse at 55% 60%,#ff315c66,transparent 60%);pointer-events:none}
+@media(max-width:600px){.logout-dialog{grid-template-columns:1fr;padding:22px!important;gap:10px}.logout-door-scene{height:130px}.logout-door{height:116px;width:82px}.logout-dialog-copy h2{font-size:20px}}
+
+
+/* Full-screen dim + one fixed deletion dialog; no carousel or internal scrolling */
+.delete-places-modal,.empty-places-modal{z-index:5000;background:rgba(3,3,14,.78);backdrop-filter:blur(9px);padding:18px}
+.delete-places-dialog,.empty-places-dialog{width:min(760px,calc(100vw - 36px));max-width:760px!important;max-height:none!important;overflow:hidden!important;display:grid;grid-template-columns:270px minmax(0,1fr);align-items:center;gap:26px;padding:26px 30px!important;border:1px solid transparent!important;border-radius:28px!important;background:radial-gradient(ellipse at 18% 82%,#6b24a744,transparent 58%),linear-gradient(125deg,#1b1429 0%,#11101d 62%,#1b1020 100%)!important;box-shadow:0 0 0 1px #a855f744,0 0 32px #9b55ff66,0 0 45px #ff315522!important;position:relative}
+.delete-places-dialog:before,.empty-places-dialog:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(120deg,#c084fc,#6e3bc4 55%,#ff557c);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;mask-composite:exclude;pointer-events:none}
+.delete-shredder-scene{height:250px;display:grid;place-items:center;position:relative;overflow:visible}
+.delete-shredder-art{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 16px #a855f777);transform-origin:50% 70%;transition:filter .25s}
+.shredder-flash{position:absolute;left:25%;right:25%;bottom:22%;height:3px;border-radius:50%;background:#ff326c;box-shadow:0 0 14px 5px #ff326c;opacity:0}
+.delete-places-copy{position:relative;z-index:1;min-width:0}
+.delete-places-copy h2{font-size:25px;line-height:1.2;font-weight:800;margin:0 0 14px;color:#f8f5ff}
+.delete-places-copy h2 em{font-style:normal;color:#ff6483;text-shadow:0 0 15px #ff315d55}
+.delete-places-copy p{font-size:14px;line-height:1.5;color:#c3b9cb;margin:0 0 24px}
+.delete-places-actions{display:flex;gap:13px}
+.delete-places-actions button{flex:1;min-width:0;min-height:50px;border-radius:999px;font-size:15px;font-weight:750;transition:box-shadow .2s,transform .2s,border-color .2s}
+.delete-places-actions .secondary{background:#211b2c!important;border:1px solid #6c5685!important;color:#f5edff!important}
+.delete-places-actions .secondary:hover{border-color:#c084fc!important;box-shadow:0 0 18px #a855f777!important;transform:translateY(-2px)}
+.delete-confirm-button{background:linear-gradient(105deg,#e91e4f,#ff315d)!important;border:1px solid #ff8299!important;color:#fff!important;box-shadow:0 0 18px #ff315d77,0 0 30px #ff315d33}
+.delete-confirm-button:hover{box-shadow:0 0 24px #ff315dcc,0 0 42px #ff315d66!important;transform:translateY(-2px)}
+.delete-bin-icon{font-size:19px;margin-right:5px}
+.delete-places-modal.shredding .delete-shredder-art{animation:shredderRun .18s linear 7;filter:drop-shadow(0 0 26px #ff315d) saturate(1.5)}
+.delete-places-modal.shredding .shredder-flash{opacity:1;animation:shredderLight .18s linear 7}
+.delete-places-modal.shredding .delete-confirm-button{opacity:.75;cursor:wait}
+@keyframes shredderRun{0%,100%{transform:translateY(0) scale(1)}25%{transform:translateY(5px) scale(.985) rotate(-.8deg)}75%{transform:translateY(3px) scale(.99) rotate(.8deg)}}
+@keyframes shredderLight{0%,100%{opacity:.25;transform:scaleX(.65)}50%{opacity:1;transform:scaleX(1.25)}}
+/* Empty state: separate single panel, matching the supplied sleepy-shredder reference */
+.empty-places-dialog{width:min(820px,calc(100vw - 36px));max-width:820px!important;grid-template-columns:330px minmax(0,1fr);padding:28px 34px!important;box-shadow:0 0 0 1px #a855f755,0 0 34px #9b55ff77!important}
+.sleepy-shredder{height:245px;position:relative;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.sleepy-machine{position:absolute;z-index:1;left:23%;right:15%;bottom:48px;height:118px;border:2px solid #9b62f5;border-radius:30px 30px 18px 18px;background:linear-gradient(145deg,#302052,#120f22 65%);box-shadow:0 0 22px #9b55ff99,inset 0 0 20px #a855f744;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.sleepy-eyes{font-size:27px;color:#d9b8ff;text-shadow:0 0 12px #bd78ff}
+.sleepy-bin{font-size:34px;color:#c084fc;text-shadow:0 0 14px #a855f7}
+.sleepy-paper{position:absolute;z-index:2;left:34%;top:60px;width:110px;height:60px;border:2px solid #b68bff;border-radius:14px 14px 4px 4px;background:linear-gradient(145deg,#9b6aff,#5934a2);transform:rotate(-8deg);box-shadow:0 0 18px #9b55ff88}
+.sleepy-blanket{position:absolute;z-index:3;left:5%;right:4%;bottom:0;height:100px;border-radius:55% 48% 18px 18px;background:radial-gradient(ellipse at 50% 0%,#8d55d9,#38205f 60%,#1b1230);border:1px solid #a56cff;box-shadow:0 -8px 24px #9b55ff66}
+.sleepy-z{position:absolute;right:13%;top:6px;color:#b78aff;font-size:39px;font-weight:900;text-shadow:0 0 14px #a855f7;transform:rotate(12deg)}
+.sleepy-z span{font-size:28px;position:absolute;top:24px;left:30px}.sleepy-z i{font-size:19px;position:absolute;top:48px;left:55px;font-style:normal}
+.empty-places-copy h2{font-size:31px;line-height:1.12;margin:0 0 18px;color:#f7f1ff}
+.empty-places-copy p{font-size:17px;line-height:1.45;color:#c4b8d5;margin:0 0 26px}
+.empty-ok-button{display:block;width:min(220px,100%);height:58px;margin:0 auto;border-radius:999px;background:linear-gradient(110deg,#c084fc,#a56af2)!important;color:#180d2c!important;font-size:20px;font-weight:800;box-shadow:0 0 22px #a855f788}
+.empty-ok-button:hover{box-shadow:0 0 30px #c084fcbb!important;transform:translateY(-2px)}
+@media(max-width:620px){.delete-places-dialog,.empty-places-dialog{grid-template-columns:1fr;gap:4px;padding:18px 20px!important;width:min(460px,calc(100vw - 24px))}.delete-shredder-scene{height:155px}.delete-places-copy h2{font-size:21px}.delete-places-copy p{font-size:13px;margin-bottom:16px}.delete-places-actions button{min-height:46px;font-size:13px}.sleepy-shredder{height:150px}.empty-places-copy h2{font-size:25px}.empty-places-copy p{font-size:14px;margin-bottom:16px}.empty-ok-button{height:48px;font-size:17px}}
+
+
+/* Add-place mode: close category dropdown and show two clear floating controls */
+.cancel-pick-banner{display:none;position:fixed;z-index:1300;top:calc(78px + 48px);left:50%;transform:translateX(-50%);width:min(330px,calc(100vw - 28px));min-height:44px;padding:10px 18px;border:1px solid #ff6b87;border-radius:999px;background:linear-gradient(110deg,#301321,#50172c);color:#fff;font-size:14px;font-weight:800;letter-spacing:.1px;box-shadow:0 0 0 1px #ff456d55,0 0 16px #ff315d88,0 0 30px #ff315d44;cursor:pointer;transition:box-shadow .2s,transform .2s,filter .2s}
+.cancel-pick-banner.visible{display:block;animation:pickBannerIn .22s ease-out}
+.cancel-pick-banner:hover{filter:brightness(1.15);box-shadow:0 0 0 2px #ff8ca3aa,0 0 22px #ff315dcc,0 0 42px #ff315d66;transform:translateX(-50%) translateY(-2px)}
+@keyframes pickBannerIn{from{opacity:0;transform:translate(-50%,-8px)}to{opacity:1;transform:translate(-50%,0)}}
+.map-hint-banner{top:78px;background:linear-gradient(110deg,#21183e,#34205f);border:1px solid #a77aff;box-shadow:0 0 14px #9b55ff77,0 0 28px #9b55ff33}
+.map-hint-banner.visible{display:flex}
+/* Compact add-place form: all controls fit in one panel without inner scrolling */
+#placeModal{padding:12px;align-items:center}
+#placeModal .modal-content{width:min(760px,calc(100vw - 24px));max-width:760px;max-height:calc(100dvh - 24px);overflow:hidden;padding:16px 19px;border-color:#9567e8;box-shadow:0 0 0 1px #9b55ff33,0 18px 60px #080611dd,0 0 24px #8b5cf644}
+#placeModal .topline{margin-bottom:8px}
+#placeModal .topline h2{font-size:20px}
+#placeModal label{display:block;margin:7px 0 4px;font-size:12px}
+#placeModal input:not([type=file]),#placeModal textarea,#placeModal select{padding:9px 12px;min-height:37px;font-size:13px;border-radius:11px}
+#placeModal textarea{height:52px;min-height:52px;max-height:52px;resize:none}
+#placeModal .check-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:6px 0 8px}
+#placeModal .check-option{min-height:39px;padding:6px 9px;gap:7px;font-size:11px;border-radius:12px}
+#placeModal .feature-icon{font-size:17px;flex-basis:20px;width:20px}
+#placeModal input[type=file]{width:100%;padding:7px;font-size:11px;min-height:35px}
+#placeModal .photo-add-hint{margin:2px 0 5px;font-size:10px;line-height:1.25}
+#placeModal .photo-gallery{max-height:54px;overflow:hidden;margin:4px 0 5px;gap:5px}
+#placeModal .photo-gallery img{width:54px;height:44px}
+#placeModal #placeCoords{font-size:10px;margin:2px 0}
+#placeModal .place-modal-actions{margin-top:7px;padding-top:6px;gap:8px}
+#placeModal .place-modal-actions button{min-height:40px;padding:9px 14px;font-size:13px}
+#placeModal #placeError{font-size:11px;margin-top:3px;min-height:0}
+@media(max-width:700px){
+ .map-hint-banner{top:calc(max(18px,env(safe-area-inset-top)) + 68px);font-size:11px;padding:8px 13px}
+ .cancel-pick-banner{top:calc(max(18px,env(safe-area-inset-top)) + 116px);min-height:40px;font-size:12px}
+ #placeModal{padding:8px}
+ #placeModal .modal-content{max-height:calc(100dvh - 16px);padding:13px 14px;overflow:hidden}
+ #placeModal .check-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ #placeModal .check-option{min-height:35px;font-size:10px}
+ #placeModal .topline h2{font-size:18px}
+}
+@media(max-height:720px){#placeModal .modal-content{padding-top:10px;padding-bottom:10px}#placeModal .check-option{min-height:34px}#placeModal .photo-add-hint{display:none}#placeModal .photo-gallery{max-height:42px}}
+
+
+/* Category icon system — consistent neon SVGs in filters, map markers and feature tags */
+.category-filters{align-items:stretch;gap:12px!important;overflow-x:auto!important;scrollbar-width:none;padding:3px 4px 10px!important}
+.category-filters::-webkit-scrollbar{display:none}
+.category-chip{--pin-color:#bd83ff;min-width:78px;max-width:112px;flex:1 0 78px;min-height:96px;padding:8px 5px 6px!important;border:1px solid transparent!important;border-radius:14px!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;color:#eee8ff!important;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;white-space:normal!important;transition:transform .2s,filter .2s,text-shadow .2s,background .2s,border-color .2s}
+.category-chip-icon{width:42px!important;height:42px!important;display:grid!important;place-items:center;color:var(--pin-color)!important;filter:drop-shadow(0 0 5px currentColor) drop-shadow(0 0 12px currentColor);transition:filter .2s,transform .2s}
+.category-chip-icon svg{width:36px!important;height:36px!important;stroke:currentColor!important;fill:none!important;stroke-width:2.1!important;stroke-linecap:round;stroke-linejoin:round}
+.category-chip-label{font-size:12px;font-weight:750;line-height:1.15;text-align:center}
+.category-chip-desc{font-size:10px;line-height:1.2;color:#aaa5c2;text-align:center;max-width:100%;white-space:normal}
+.category-chip:hover,.category-chip:focus-visible{transform:translateY(-3px);background:linear-gradient(180deg,color-mix(in srgb,var(--pin-color) 13%,transparent),transparent)!important;border-color:color-mix(in srgb,var(--pin-color) 60%,transparent)!important;box-shadow:0 0 18px color-mix(in srgb,var(--pin-color) 45%,transparent),inset 0 0 14px color-mix(in srgb,var(--pin-color) 12%,transparent)!important;outline:none}
+.category-chip:hover .category-chip-icon,.category-chip:focus-visible .category-chip-icon{transform:scale(1.13);filter:drop-shadow(0 0 7px currentColor) drop-shadow(0 0 16px currentColor) drop-shadow(0 0 25px currentColor)}
+.category-chip.active{background:linear-gradient(180deg,color-mix(in srgb,var(--pin-color) 19%,transparent),transparent)!important;border-color:color-mix(in srgb,var(--pin-color) 75%,transparent)!important;box-shadow:0 0 17px color-mix(in srgb,var(--pin-color) 45%,transparent)!important}
+.category-chip.active .category-chip-icon{filter:drop-shadow(0 0 8px currentColor) drop-shadow(0 0 17px currentColor)}
+.vibemap-pin{width:40px;height:40px;position:relative;display:grid;place-items:center;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;filter:none!important;transform:none!important;transition:transform .2s,filter .2s}
+.vibemap-pin:before{display:none!important}
+.vibemap-pin span{width:36px;height:36px;display:grid;place-items:center;color:var(--pin-color);filter:drop-shadow(0 0 5px currentColor) drop-shadow(0 0 12px currentColor);transition:filter .2s,transform .2s}
+.vibemap-pin svg{width:32px;height:32px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.leaflet-marker-icon:hover .vibemap-pin,.leaflet-marker-icon:focus .vibemap-pin{transform:scale(1.22)!important}
+.leaflet-marker-icon:hover .vibemap-pin span,.leaflet-marker-icon:focus .vibemap-pin span{filter:drop-shadow(0 0 8px currentColor) drop-shadow(0 0 18px currentColor) drop-shadow(0 0 30px currentColor)}
+.vibemap-pin.is-selected span{filter:drop-shadow(0 0 8px currentColor) drop-shadow(0 0 20px currentColor);transform:scale(1.18)}
+.feature-icon{width:27px!important;height:27px!important;flex:0 0 27px!important;display:inline-grid;place-items:center;transition:filter .2s,transform .2s}
+.feature-icon svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px currentColor)}
+.check-option:hover .feature-icon,.check-option:focus-within .feature-icon{transform:scale(1.14);filter:drop-shadow(0 0 8px currentColor) drop-shadow(0 0 15px currentColor)}
+@media(max-width:700px){.category-chip{min-width:68px;flex-basis:68px;min-height:82px}.category-chip-icon{width:34px!important;height:34px!important}.category-chip-icon svg{width:30px!important;height:30px!important}.category-chip-label{font-size:10px}.category-chip-desc{font-size:9px}}
+
+
+/* В режиме постановки точки оставляем только кнопку отмены */
+#pickHintBanner,.map-hint-banner{display:none!important}
+
+
+/* Категории сверху: только иконка и короткое название, без описаний */
+.category-chip-desc{display:none!important}
+.category-chip{flex-direction:column!important;justify-content:center!important;gap:6px!important;min-width:76px!important;min-height:84px!important;padding:7px 9px!important;border-radius:16px!important;background:rgba(15,12,31,.72)!important;border-color:transparent!important;box-shadow:none!important}
+.category-chip-label{font-size:11px!important;white-space:nowrap!important}
+.category-chip-icon{height:40px!important}
+/* Режим выбора точки — карта во весь экран с фиолетовым свечением по краям */
+#mapPage{isolation:isolate}
+#mapPage:after{content:'';position:fixed;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .28s;background:radial-gradient(ellipse at 50% 50%,transparent 55%,#7c2dff22 78%,#9b4dff88 100%);box-shadow:inset 0 0 70px 18px #7c2dff66,inset 0 0 145px 35px #6d28d955}
+body.is-picking-location #mapPage:after{opacity:1}
+body.is-picking-location #mapPage>h1,body.is-picking-location #mapPage>.muted{display:none!important}
+body.is-picking-location #categoryRowWrap{display:none!important}
+body.is-picking-location .cancel-pick-banner{top:82px!important;z-index:1305!important;width:min(245px,calc(100vw - 32px))!important;min-height:48px!important;border:1.5px solid #ff6383!important;border-radius:999px!important;background:linear-gradient(100deg,#260b1b,#54152e 55%,#260b1b)!important;color:#fff!important;box-shadow:0 0 0 1px #ff456d77,0 0 18px #ff315d99,0 0 38px #ff174f66!important;letter-spacing:.1px}
+body.is-picking-location .cancel-pick-banner:hover{box-shadow:0 0 0 2px #ff9aaf,0 0 24px #ff315ddd,0 0 48px #ff174f99!important}
+@media(max-width:700px){.category-chip{min-width:65px!important;min-height:74px!important;padding:6px!important}.category-chip-icon{height:34px!important}.category-chip-icon svg{width:30px!important;height:30px!important}}
+
+
+/* Исправленная кнопка отмены: фиксированный центр, красные боковые контуры и устойчивый клик */
+body.is-picking-location #cancelPickBanner,
+.cancel-pick-banner.visible{
+  position:fixed!important;left:50%!important;right:auto!important;
+  top:90px!important;bottom:auto!important;
+  width:min(330px,calc(100vw - 32px))!important;
+  transform:translateX(-50%)!important;
+  margin:0!important;z-index:25000!important;
+  border:1px solid #ff4168!important;
+  background:linear-gradient(90deg,#210b19 0%,#3a1025 50%,#210b19 100%)!important;
+  box-shadow:inset 22px 0 24px -24px #ff174f, inset -22px 0 24px -24px #ff174f,
+    0 0 0 1px #ff315d88,0 0 16px 3px #ff174f99,0 0 34px 7px #ff174f55!important;
+}
+body.is-picking-location #cancelPickBanner:hover,
+.cancel-pick-banner.visible:hover,
+body.is-picking-location #cancelPickBanner:focus-visible{
+  transform:translateX(-50%)!important;
+  border-color:#ff9aae!important;
+  box-shadow:inset 28px 0 28px -24px #ff174f,inset -28px 0 28px -24px #ff174f,
+    0 0 0 2px #ff8ca3,0 0 22px 6px #ff174fcc,0 0 42px 10px #ff174f88!important;
+}
+#cancelPickBanner{pointer-events:auto!important;touch-action:manipulation;cursor:pointer}
+/* Название раздела особенностей — по центру формы */
+#placeModal .check-grid{position:relative}
+#placeModal label[for="featureInputs"],#placeModal label:has(+ #featureInputs){display:block;text-align:center!important;width:100%;margin-left:auto;margin-right:auto}
+/* На двери и действиях выхода нет декоративных стрелок */
+.logout-door span{display:none!important}
+.logout-dialog-actions button{letter-spacing:0}
+
+
+/* Neon category icon hover states — same SVG artwork is used on the map markers. */
+.category-chip{--pin-color:#bd83ff;transition:background .22s,border-color .22s,box-shadow .22s,transform .22s;}
+.category-chip-icon{color:var(--pin-color)!important;filter:drop-shadow(0 0 5px currentColor) drop-shadow(0 0 11px currentColor);transition:filter .22s,transform .22s;}
+.category-chip-icon svg{overflow:visible;stroke:currentColor!important;fill:none!important;stroke-width:2.05!important;stroke-linecap:round;stroke-linejoin:round;}
+.category-chip:hover,.category-chip:focus-visible{border-color:var(--pin-color)!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--pin-color) 45%,transparent),0 0 18px color-mix(in srgb,var(--pin-color) 55%,transparent),inset 0 0 16px color-mix(in srgb,var(--pin-color) 14%,transparent)!important;transform:translateY(-3px);outline:none;}
+.category-chip:hover .category-chip-icon,.category-chip:focus-visible .category-chip-icon{transform:scale(1.13);filter:drop-shadow(0 0 7px currentColor) drop-shadow(0 0 15px currentColor) drop-shadow(0 0 25px currentColor);}
+.category-chip.active{border-color:var(--pin-color)!important;box-shadow:0 0 14px color-mix(in srgb,var(--pin-color) 42%,transparent),inset 0 0 13px color-mix(in srgb,var(--pin-color) 13%,transparent)!important;}
+.vibemap-pin{transition:filter .2s,transform .2s;}
+.vibemap-pin svg{overflow:visible;filter:drop-shadow(0 0 2px currentColor) drop-shadow(0 0 4px currentColor);}
+.leaflet-marker-icon:hover .vibemap-pin{transform:scale(1.12);filter:drop-shadow(0 0 4px var(--pin-color)) drop-shadow(0 0 8px var(--pin-color));}
+.vibemap-pin.is-selected{transform:scale(1.12);filter:drop-shadow(0 0 4px var(--pin-color)) drop-shadow(0 0 8px var(--pin-color));}
+/* Restored the original simple shredder animation: only the machine vibrates and glows. */
+.delete-shredder-scene{isolation:isolate;}
+.delete-places-modal.shredding .delete-shredder-art{animation:shredderRun .12s linear 8;filter:drop-shadow(0 0 18px #ff315d88) saturate(1.15);}
+
+
+/* Карточки-маркеры: спокойные цвета без чрезмерного свечения */
+.vibemap-pin span,
+.vibemap-pin svg,
+.vibemap-pin svg *{
+  filter:none!important;
+  text-shadow:none!important;
+}
+.vibemap-pin span{
+  color:var(--pin-color);
+  opacity:.94;
+  filter:drop-shadow(0 1px 2px #09061199)!important;
+}
+.vibemap-pin svg{stroke-width:2.1!important;}
+.leaflet-marker-icon:hover .vibemap-pin,
+.leaflet-marker-icon:focus .vibemap-pin{
+  transform:scale(1.08)!important;
+  filter:none!important;
+}
+.leaflet-marker-icon:hover .vibemap-pin span,
+.leaflet-marker-icon:focus .vibemap-pin span{
+  filter:drop-shadow(0 0 3px color-mix(in srgb,var(--pin-color) 45%,transparent))!important;
+}
+.vibemap-pin.is-selected,
+.vibemap-pin.is-selected span{
+  filter:drop-shadow(0 0 3px color-mix(in srgb,var(--pin-color) 45%,transparent))!important;
+  transform:scale(1.08)!important;
+}
+.vibemap-pin.is-selected:before{box-shadow:none!important;}
+
+
+/* Category selection in the add-place form, matching the reference tiles */
+#placeModal .place-category-heading{display:block;width:100%;margin-top:9px;text-align:center!important}
+#placeModal .visually-hidden-select{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;opacity:0!important;pointer-events:none!important}
+#placeModal .place-category-picker{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px;margin:7px 0 10px}
+#placeModal .place-category-option{min-width:0;min-height:78px;padding:8px 4px 7px;border:1px solid #55436f;border-radius:15px;background:linear-gradient(145deg,#171426,#11101e);color:#eee9ff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;transition:background .18s,border-color .18s,box-shadow .18s,transform .18s,filter .18s}
+#placeModal .place-category-icon{width:37px;height:37px;display:grid;place-items:center;color:var(--pin-color);filter:drop-shadow(0 0 4px color-mix(in srgb,var(--pin-color) 45%,transparent));transition:filter .18s,transform .18s}
+#placeModal .place-category-icon svg{width:34px;height:34px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+#placeModal .place-category-label{font-size:10px;font-weight:700;line-height:1.15;text-align:center;overflow-wrap:anywhere}
+#placeModal .place-category-option:hover,#placeModal .place-category-option:focus-visible{outline:none;border-color:color-mix(in srgb,var(--pin-color) 75%,white);background:linear-gradient(145deg,color-mix(in srgb,var(--pin-color) 15%,#171426),#11101e);box-shadow:0 0 12px color-mix(in srgb,var(--pin-color) 32%,transparent);transform:translateY(-2px)}
+#placeModal .place-category-option:hover .place-category-icon,#placeModal .place-category-option:focus-visible .place-category-icon{transform:scale(1.08);filter:drop-shadow(0 0 5px currentColor) drop-shadow(0 0 10px currentColor)}
+#placeModal .place-category-option.selected{border-color:color-mix(in srgb,var(--pin-color) 85%,white);background:linear-gradient(145deg,color-mix(in srgb,var(--pin-color) 20%,#171426),#151124);box-shadow:0 0 0 1px color-mix(in srgb,var(--pin-color) 28%,transparent),0 0 13px color-mix(in srgb,var(--pin-color) 35%,transparent)}
+#placeModal .place-category-option.selected .place-category-icon{filter:drop-shadow(0 0 5px currentColor) drop-shadow(0 0 11px color-mix(in srgb,var(--pin-color) 65%,transparent))}
+@media(max-width:700px){#placeModal .place-category-picker{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}#placeModal .place-category-option{min-height:67px;padding:6px 3px}#placeModal .place-category-icon{width:31px;height:31px}#placeModal .place-category-icon svg{width:29px;height:29px}#placeModal .place-category-label{font-size:9px}}
+
+
+/* Map category icons: match the compact neon pictograms in the reference, with restrained glow */
+.vibemap-pin{width:38px!important;height:38px!important;filter:none!important;overflow:visible}
+.vibemap-pin span{width:34px!important;height:34px!important;filter:drop-shadow(0 0 2px color-mix(in srgb,currentColor 42%,transparent))!important;transition:filter .18s ease,transform .18s ease}
+.vibemap-pin svg{width:29px!important;height:29px!important;stroke-width:2.25!important}
+.leaflet-marker-icon:hover .vibemap-pin span,.leaflet-marker-icon:focus .vibemap-pin span{filter:drop-shadow(0 0 4px color-mix(in srgb,currentColor 60%,transparent))!important}
+.vibemap-pin.is-selected span{filter:drop-shadow(0 0 4px color-mix(in srgb,currentColor 65%,transparent))!important;transform:scale(1.08)!important}
+/* Feature label and icon stay on one centered horizontal axis */
+#featureInputs .check-option{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;text-align:center!important;gap:9px!important;min-height:48px!important}
+#featureInputs .check-option>span:last-child{display:flex;align-items:center;justify-content:center;min-height:27px;line-height:1.2;text-align:center;white-space:normal}
+#featureInputs .feature-icon{align-self:center!important;flex-shrink:0!important;margin:0!important}
+
+
+/* Мобильное добавление места: форма прокручивается внутри окна */
+@media (max-width:700px){
+  #placeModal{
+    align-items:flex-start;
+    justify-content:center;
+    padding: max(10px, env(safe-area-inset-top)) 9px max(10px, env(safe-area-inset-bottom));
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  #placeModal .modal-content{
+    width:100%;
+    max-width:620px;
+    max-height:calc(100dvh - max(20px, env(safe-area-inset-top)) - max(10px, env(safe-area-inset-bottom)));
+    height:auto;
+    min-height:0;
+    overflow-x:hidden;
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;
+    touch-action:pan-y;
+    padding:16px 14px calc(18px + env(safe-area-inset-bottom));
+    scrollbar-width:thin;
+    scrollbar-color:#7657f6 #211d35;
+  }
+  #placeModal .place-modal-actions{
+    position:sticky;
+    bottom:-1px;
+    z-index:2;
+    padding:10px 0 2px;
+    margin-top:10px;
+    background:linear-gradient(180deg,rgba(27,27,44,0),#1b1b2c 24%);
+  }
+}
+
+
+/* Missing place name: fixed red call-to-action that jumps back to the title field */
+.place-name-prompt{display:block;width:100%;min-height:44px;margin:12px 0 2px;padding:11px 16px;border:1px solid #ff5878;border-radius:999px;background:linear-gradient(100deg,#321322,#421629);color:#ff8299;font-weight:800;letter-spacing:.1px;box-shadow:0 0 10px #ff315d55,inset 0 0 12px #ff315d18;cursor:pointer;transition:box-shadow .2s,border-color .2s,transform .2s}
+.place-name-prompt[hidden]{display:none}
+.place-name-prompt:hover{border-color:#ff8ba2;box-shadow:0 0 14px #ff315d99,0 0 28px #ff315d55;transform:translateY(-1px)}
+#placeName.place-name-missing{border-color:#ff5878;box-shadow:0 0 0 1px #ff587855,0 0 12px #ff315d33}
+#placeName.place-name-attention{animation:placeNamePulse .9s ease}
+@keyframes placeNamePulse{0%,100%{box-shadow:0 0 0 1px #ff587855,0 0 12px #ff315d33}45%{border-color:#ff8ba2;box-shadow:0 0 0 2px #ff5878aa,0 0 22px #ff315d88}}
+
+
+/* Missing place name: the publish button itself becomes the red validation prompt */
+#publishPlaceButton.place-name-required{background:linear-gradient(100deg,#321322,#421629)!important;border:1px solid #ff5878!important;color:#ff8299!important;box-shadow:0 0 10px #ff315d55,inset 0 0 12px #ff315d18!important}
+#publishPlaceButton.place-name-required:hover{border-color:#ff8ba2!important;box-shadow:0 0 14px #ff315d99,0 0 28px #ff315d55!important}
+#placeName.place-name-missing{border-color:#ff5878!important;box-shadow:0 0 0 1px #ff587855,0 0 12px #ff315d44!important}
+#placeName.place-name-attention{animation:placeNameNudge .32s ease 2}
+@keyframes placeNameNudge{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+
+
+
+
+/* Compact profile layout: action cards fit in the viewport without excessive scrolling */
+.profile-center{width:100%;max-width:560px;margin:0 auto}
+.profile-center .profile-main-card{padding:14px 16px 12px}
+.profile-action-list{display:flex;flex-direction:column;gap:7px;margin:10px 0 0}
+.profile-action-row{min-height:48px;padding:6px 11px;gap:10px;border-radius:14px}
+.profile-action-icon{width:32px;flex-basis:32px;font-size:25px}
+.profile-action-copy{min-width:0}
+.profile-action-copy strong{font-size:15px;line-height:1.15}
+.profile-action-copy small{font-size:11px;line-height:1.15}
+.profile-action-arrow{font-size:25px;line-height:1}
+.profile-theme-row{min-height:54px}
+.profile-theme-row .theme-options{gap:6px;flex-shrink:0}
+.profile-theme-row .theme-option{width:27px;min-width:27px;height:27px}
+.profile-theme-row .theme-swatch{width:24px;height:24px;border-radius:7px}
+.profile-account-actions{margin-top:9px}
+.profile-account-actions button{min-height:32px;padding:6px 10px;font-size:11px}
+@media(max-width:650px){
+ .profile-showcase{padding-left:12px;padding-right:12px;gap:10px}
+ .profile-center{width:100%;max-width:480px}
+ .profile-center .profile-main-card{padding:12px 12px 10px}
+ .profile-center .profile-identity{gap:10px}
+ .profile-center .profile-identity .avatar{width:52px;height:52px;flex-basis:52px}
+ .profile-center .profile-identity h2{font-size:16px}
+ .profile-center .profile-identity p{font-size:10px;margin:3px 0}
+ .profile-center .stats{margin:8px 0;gap:5px}
+ .profile-center .stat{padding:6px 3px}
+ .profile-edit-button{min-height:34px;font-size:12px;padding:7px 10px}
+ .profile-action-list{gap:6px;margin:9px 0 0}
+ .profile-action-row{min-height:44px;padding:5px 9px;gap:8px;border-radius:13px}
+ .profile-action-icon{width:29px;flex-basis:29px;font-size:23px}
+ .profile-action-copy strong{font-size:13px}
+ .profile-action-copy small{font-size:9px;line-height:1.1}
+ .profile-action-arrow{font-size:23px}
+ .profile-theme-row{min-height:49px}
+ .profile-theme-row .theme-options{gap:4px}
+ .profile-theme-row .theme-option{width:23px;min-width:23px;height:23px}
+ .profile-theme-row .theme-swatch{width:21px;height:21px;border-radius:6px}
+ .profile-account-actions{margin:8px 0 0}
+ .profile-account-actions button{min-height:28px;padding:5px 8px;font-size:9px}
+}
+
 </style>
 </head>
 <body class="map-view-active">
@@ -453,15 +960,12 @@ body:not(.map-view-active) .zoom-controls,body:not(.map-view-active) .locate-btn
   <h1>Найди своё место ✨</h1>
   <p class="muted">Открывай интересные места и делись находками.</p>
   <div class="map-topbar">
-    <div class="map-search-wrap"><span class="map-search-icon">⌕</span><input id="mapSearch" class="search" placeholder="Найти место или район" oninput="searchMap()"><button class="category-toggle" type="button" onclick="toggleCategoryList()" aria-expanded="false" aria-controls="categoryRowWrap" aria-label="Показать категории">⌄</button></div>
+    <div class="map-search-wrap"><span class="map-search-icon">⌕</span><input id="mapSearch" class="search" placeholder="Найти место или район" oninput="searchMap()"><button class="category-toggle" type="button" onclick="toggleCategoryList()" aria-expanded="false" aria-controls="categoryRowWrap" aria-label="Показать категории"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h8M16 7h4M4 17h3M11 17h9"/><circle cx="14" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button></div>
     <button class="map-profile-button" type="button" onclick="openProfileFromMap()" aria-label="Открыть профиль"><img id="mapProfileAvatar" src="https://placehold.co/96x96/30265b/e9ddff?text=U" alt=""></button>
   </div>
   <div class="category-row-wrap" id="categoryRowWrap"><div class="category-filters" id="categoryFilters" aria-label="Фильтр по категориям"></div></div>
   <div id="mapResults"></div>
-  <div class="map-hint-banner" id="pickHintBanner">
-    <span>Нажмите на карту, чтобы поставить метку</span>
-    <button type="button" onclick="cancelPickMode()">×</button>
-  </div>
+  <button type="button" class="cancel-pick-banner" id="cancelPickBanner" onclick="event.preventDefault();event.stopPropagation();cancelAddingPlace()">Отменить действие</button>
   <div class="active-place-banner" id="activePlaceBanner">
     <div class="banner-info">
       <strong id="bannerTitle">Название места</strong>
@@ -476,7 +980,7 @@ body:not(.map-view-active) .zoom-controls,body:not(.map-view-active) .locate-btn
 </section>
 
 <section id="catalogPage" class="page">
-  <h1>Каталог мест</h1>
+  <div class="profile-page-header catalog-page-header"><button type="button" class="profile-back-button" onclick="openPage('mapPage',document.querySelector('[data-page=mapPage]'))">← Назад к карте</button><h1>Каталог мест</h1><span class="profile-header-spacer"></span></div>
   <div class="catalog-discovery" id="catalogDiscovery">
     <div class="discovery-head"><div><h2>Рядом с тобой</h2><p>Интересные места неподалёку</p></div><button class="secondary discovery-action" onclick="locateCurrentUser()">Определить меня</button></div>
     <div id="catalogNearby" class="discovery-cards"></div>
@@ -486,7 +990,7 @@ body:not(.map-view-active) .zoom-controls,body:not(.map-view-active) .locate-btn
   <div id="catalog" class="cards"></div>
 </section>
 <section id="profilePage" class="page">
-  <h1>Мой профиль</h1>
+  <div class="profile-page-header"><button id="profileTopBack" type="button" class="profile-back-button" onclick="openPage('mapPage',document.querySelector('[data-page=mapPage]'))">← Назад к карте</button><h1>Мой профиль</h1><span class="profile-header-spacer"></span></div>
   <div id="profile"></div>
 </section>
 
@@ -543,23 +1047,25 @@ body:not(.map-view-active) .zoom-controls,body:not(.map-view-active) .locate-btn
   <button id="adminNavButton" data-page="adminPage" style="display:none" onclick="openPage('adminPage',this)">⚙ Админ</button>
 </nav>
 
+<div class="modal logout-modal" id="logoutModal" onclick="if(event.target===this)closeLogoutModal()">
+  <div class="modal-content logout-dialog">
+    <div class="logout-door-scene"><div class="logout-door"><span></span></div><div class="logout-floor"></div></div>
+    <div class="logout-dialog-copy"><h2>Вы уверены,<br>что хотите выйти?</h2><p>Вы выйдете из своего аккаунта. Чтобы вернуться, потребуется снова войти.</p>
+      <div class="logout-dialog-actions"><button type="button" class="secondary" onclick="closeLogoutModal()">Отмена</button><button type="button" class="danger logout-confirm" onclick="confirmLogout()">Выйти</button></div>
+    </div>
+  </div>
+</div>
 <div class="modal" id="authModal">
-<div class="modal-content">
-  <div class="topline">
-    <h2 id="authTitle">Вход</h2>
-    <button class="secondary" onclick="closeModal('authModal')">✕</button>
+<div class="modal-content auth-modal-content">
+  <div id="authFields">
+    <div class="topline"><h2 id="authTitle">Войти</h2><button class="secondary" onclick="closeModal('authModal')">✕</button></div>
+    <div id="nameField" style="display:none"><label>Имя</label><input id="authName" placeholder="Твоё имя"></div>
+    <label>Электронная почта</label><input id="authEmail" type="email" placeholder="example@mail.com">
+    <label>Пароль</label><input id="authPassword" type="password" placeholder="Пароль">
+    <button class="primary" style="width:100%" onclick="submitAuth()">Войти</button>
+    <button type="button" id="authSwitch" onclick="switchAuth()">Нет аккаунта? Зарегистрироваться</button>
+    <p id="authError" style="color:#ff7890"></p>
   </div>
-  <div id="nameField" style="display:none">
-    <label>Имя</label>
-    <input id="authName" placeholder="Твоё имя">
-  </div>
-  <label>Электронная почта</label>
-  <input id="authEmail" type="email" placeholder="example@mail.com">
-  <label>Пароль</label>
-  <input id="authPassword" type="password" placeholder="Пароль">
-  <button class="primary" style="width:100%" onclick="submitAuth()">Продолжить</button>
-  <button type="button" id="authSwitch" onclick="switchAuth()">Нет аккаунта? Зарегистрироваться</button>
-  <p id="authError" style="color:#ff7890"></p>
 </div>
 </div>
 
@@ -575,11 +1081,12 @@ body:not(.map-view-active) .zoom-controls,body:not(.map-view-active) .locate-btn
   <input id="placeAddress" placeholder="Определяем адрес по точке на карте…">
   <label>Описание</label>
   <textarea id="placeDescription" placeholder="Расскажи об этом месте"></textarea>
-  <label>Категория</label>
-  <select id="placeCategory">
+  <label class="place-category-heading">Категория</label>
+  <div class="place-category-picker" id="placeCategoryPicker" role="group" aria-label="Выбери категорию"></div>
+  <select id="placeCategory" class="visually-hidden-select" aria-hidden="true" tabindex="-1">
     <option>Кафе</option><option>Ресторан</option><option>Прогулки и парки</option>
     <option>Достопримечательности</option><option>Развлечения</option>
-    <option>Магазины</option><option>Другое</option>
+    <option>Магазины</option><option>Красивые фото</option><option>Тихие места</option><option>Другое</option>
   </select>
   <label>Особенности</label>
   <div class="check-grid" id="featureInputs"></div>
@@ -588,7 +1095,7 @@ body:not(.map-view-active) .zoom-controls,body:not(.map-view-active) .locate-btn
   <p class="photo-add-hint">Можно добавить до 8 фотографий. Выбирай их по одной или сразу несколько — каждое фото до 5 МБ.</p>
   <div id="placeImagePreview" class="photo-gallery"></div>
   <p id="placeCoords" class="muted"></p>
-  <button class="primary" id="publishPlaceButton" style="width:100%" onclick="savePlace()">Опубликовать</button>
+  <div class="place-modal-actions"><button type="button" class="secondary" onclick="cancelAddingPlace()">Отмена</button><button class="primary" id="publishPlaceButton" style="flex:1" onclick="savePlace()">Опубликовать</button></div>
   <p id="placeError" style="color:#ff7890"></p>
 </div>
 </div>
@@ -659,14 +1166,14 @@ const SUPABASE_KEY='sb_publishable_x1so_iGygUgjHvRI8_JFlQ_tafOszy-';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 const FEATURES=[
-{id:'quiet',label:'☁️ Спокойное место'},
-{id:'wifi',label:'📶 Есть Wi-Fi'},
-{id:'sockets',label:'🔌 Есть розетки'},
-{id:'nature',label:'🌳 На природе'},
-{id:'cheap',label:'💸 Недорого'},
-{id:'date',label:'💕 Для свиданий'},
-{id:'friends',label:'🎉 Для компании'},
-{id:'photo',label:'📸 Красивые фото'}
+{id:'wifi',label:'Есть Wi-Fi',icon:'⌁',tone:'blue'},
+{id:'sockets',label:'Есть розетки',icon:'ϟ',tone:'purple'},
+{id:'cheap',label:'Недорого',icon:'◆',tone:'gold'},
+{id:'date',label:'Для свиданий',icon:'♥',tone:'pink'},
+{id:'friends',label:'Для компании',icon:'♟',tone:'violet'},
+{id:'photo',label:'Красивые фото',icon:'▣',tone:'cyan'},
+{id:'nature',label:'На природе',icon:'❧',tone:'green'},
+{id:'quiet',label:'Спокойное место',icon:'☾',tone:'lavender'}
 ];
 
 let currentUser=null,profile=null,places=[],comments=[],favorites=[];
@@ -703,7 +1210,9 @@ document.addEventListener('DOMContentLoaded',()=>{
 let map,markers=new Map(),selectedPoint=null,authMode='login',isAdmin=false;
 let activeCategoryFilter='Все';
 let mapQuietOnly=false;
+let selectedMapCategories=new Set();
 let catalogCategoryFilter='Все';
+let selectedCatalogCategories=new Set();
 let catalogFeatureFilters=new Set();
 const PLACE_CATEGORIES=['Кафе','Ресторан','Прогулки и парки','Достопримечательности','Развлечения','Магазины','Другое'];
 let isPickingLocation=false,draftMarker=null,userLocationMarker=null,userAccuracyCircle=null,activePlaceId=null;
@@ -733,6 +1242,8 @@ function openPage(id,button){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   document.body.classList.toggle('map-view-active',id==='mapPage');
+  document.body.classList.toggle('catalog-view-active',id==='catalogPage');
+  document.body.classList.toggle('profile-view-active',id==='profilePage');
   if(id!=='mapPage')hideBanner();
   document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
   if(button)button.classList.add('active');
@@ -748,13 +1259,16 @@ function openAuth(){
   updateAuthForm();
   document.getElementById('authModal').classList.add('show');
 }
+function chooseAuth(mode){authMode=mode;updateAuthForm()}
 function switchAuth(){
   authMode=authMode==='login'?'register':'login';
   updateAuthForm();
 }
 function updateAuthForm(){
-  document.getElementById('authTitle').textContent=authMode==='login'?'Вход':'Регистрация';
+  document.getElementById('authTitle').textContent=authMode==='login'?'Войти':'Зарегистрироваться';
   document.getElementById('nameField').style.display=authMode==='register'?'block':'none';
+  const submit=document.querySelector('#authFields .primary');
+  submit.textContent=authMode==='login'?'Войти':'Зарегистрироваться';
   document.getElementById('authSwitch').textContent=authMode==='login'?'Нет аккаунта? Зарегистрироваться':'Уже есть аккаунт? Войти';
   showError('authError','');
 }
@@ -788,7 +1302,7 @@ async function submitAuth(){
       await loadEverything();
     }
   }catch(error){showError('authError',error.message||'Ошибка авторизации.')}
-  finally{setBusy(button,false,'Продолжить')}
+  finally{setBusy(button,false,authMode==='login'?'Войти':'Зарегистрироваться')}
 }
 
 async function saveInitialProfile(name){
@@ -797,9 +1311,19 @@ async function saveInitialProfile(name){
   if(error)console.error(error.message);
 }
 
-async function logout(){
+async function logout(){document.getElementById('logoutModal')?.classList.add('show')}
+function closeLogoutModal(){
+  const modal=document.getElementById('logoutModal');
+  modal?.classList.remove('door-open');
+  setTimeout(()=>modal?.classList.remove('show'),220);
+}
+async function confirmLogout(){
+  const modal=document.getElementById('logoutModal');
+  modal?.classList.add('door-open');
+  await new Promise(resolve=>setTimeout(resolve,420));
   const {error}=await db.auth.signOut();
-  if(error){alert(error.message);return}
+  if(error){alert(error.message);modal?.classList.remove('door-open');return}
+  modal?.classList.remove('show','door-open');
   currentUser=null;profile=null;favorites=[];visitedPlaces=[];comments=[];isAdmin=false;
   await loadEverything();
   openPage('mapPage',document.querySelector('[data-page="mapPage"]'));
@@ -819,7 +1343,7 @@ function toggleCategoryList(){
   const expanded=panel.classList.toggle('expanded');
   button.setAttribute('aria-expanded',String(expanded));
   button.setAttribute('aria-label',expanded?'Скрыть категории':'Показать категории');
-  button.textContent=expanded?'⌃':'⌄';
+  button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h8M16 7h4M4 17h3M11 17h9"/><circle cx="14" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>'; 
 }
 // ПРОВЕРКА АДМИНИСТРАТОРА
 async function checkAdmin(){
@@ -888,45 +1412,101 @@ function editProfile(){
   document.getElementById('profileModal').classList.add('show');
 }
 
+function setProfileSubpageNavigation(isSubpage){
+  const topBack=document.getElementById('profileTopBack');
+  if(topBack){
+    topBack.textContent=isSubpage?'← Назад к профилю':'← Назад к карте';
+    topBack.onclick=isSubpage?()=>renderProfile():()=>openPage('mapPage',document.querySelector('[data-page=mapPage]'));
+  }
+}
+
 function renderProfile(){
+  setProfileSubpageNavigation(false);
   const box=document.getElementById('profile');
   if(!box)return;
   if(!currentUser){
     box.innerHTML='<div class="empty">Войди или зарегистрируйся, чтобы открыть профиль.<br><br><button class="primary" onclick="openAuth()">Войти</button></div>';
     return;
   }
-  const own=places.filter(p=>p.user_id===currentUser.id);
+  // Сравниваем ID как строки, чтобы не терять собственные места из-за разного типа ID.
+  const own=places.filter(p=>String(p.user_id)===String(currentUser.id));
   const avatar=profile?.avatar_url||'https://placehold.co/300x300/382951/c5a5ff?text=USER';
+  // В боковых колонках показываем последние места именно этого пользователя.
+  const newest=own.slice().sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0)).slice(0,6);
+  const leftNewest=newest.slice(0,3),rightNewest=newest.slice(3,6);
   box.innerHTML=`
-    <div class="profile-card">
-      <img class="avatar" src="${avatar}" alt="Аватар">
-      <h2>${escapeHTML(profile?.name||'Пользователь')}</h2>
-      <p class="muted">${escapeHTML(profile?.nickname||'')}</p>
-      <p class="muted">${escapeHTML(currentUser.email)}</p>
-      <p>${escapeHTML(profile?.bio||'Расскажи немного о себе ✨')}</p>
-      <div class="stats">
-        <div class="stat"><strong>${own.length}</strong><span>Мои места</span></div>
-        <div class="stat"><strong>${favorites.length}</strong><span>Избранное</span></div>
-        <div class="stat"><strong>${visitedPlaces.length}</strong><span>Посещено</span></div>
+    <div class="profile-showcase">
+      <aside class="profile-side left"><div id="profileNewLeft" class="cards"></div></aside>
+      <div class="profile-center">
+        <div class="profile-card profile-main-card">
+          <div class="profile-identity">
+            <img class="avatar" src="${avatar}" alt="Аватар">
+            <div class="profile-identity-text">
+              <h2>${escapeHTML(profile?.name||'Пользователь')}</h2>
+              <p class="muted">${escapeHTML(currentUser.email)}</p>
+              <p class="profile-bio">${escapeHTML(profile?.bio||'Расскажи немного о себе ✨')}</p>
+            </div>
+          </div>
+          <div class="stats">
+            <div class="stat"><strong>${own.length}</strong><span>Мои места</span></div>
+            <div class="stat"><strong>${favorites.length}</strong><span>Избранное</span></div>
+            <div class="stat"><strong>${visitedPlaces.length}</strong><span>Посещено</span></div>
+          </div>
+          <button class="primary profile-edit-button" onclick="editProfile()">✎ Редактировать профиль</button>
+        </div>
+        <div class="profile-action-list">
+          <button class="profile-action-row" onclick="showFavorites()"><span class="profile-action-icon icon-favorites">♡</span><span class="profile-action-copy"><strong>Избранное</strong><small>Сохранённые места и коллекции</small></span><span class="profile-action-arrow">›</span></button>
+          <button class="profile-action-row" onclick="showMyPlaces()"><span class="profile-action-icon icon-myplaces">♧</span><span class="profile-action-copy"><strong>Мои места</strong><small>Места, которые я добавил</small></span><span class="profile-action-arrow">›</span></button>
+          <button class="profile-action-row" onclick="showVisitedPlaces()"><span class="profile-action-icon icon-visited">▣</span><span class="profile-action-copy"><strong>Уже посетил</strong><small>Места, в которых я уже побывал</small></span><span class="profile-action-arrow">›</span></button>
+          <div class="profile-action-row profile-theme-row"><span class="profile-action-icon icon-theme">☷</span><span class="profile-action-copy"><strong>Оформление карты</strong><small>Тема, стиль и отображение</small></span><span class="theme-options">
+            <button type="button" class="theme-option" data-theme-option="light" aria-label="Светлая тема" onclick="setMapTheme('light')"><span class="theme-swatch light"></span></button>
+            <button type="button" class="theme-option" data-theme-option="dark" aria-label="Тёмная тема" onclick="setMapTheme('dark')"><span class="theme-swatch dark"></span></button>
+            <button type="button" class="theme-option" data-theme-option="neon" aria-label="Неоновая тема" onclick="setMapTheme('neon')"><span class="theme-swatch neon"></span></button>
+          </span></div>
+        </div>
+        ${isAdmin?'<button class="profile-action-row profile-admin-link" onclick="openPage(\'adminPage\')"><span class="profile-action-icon">⚙</span><span class="profile-action-copy"><strong>Панель администратора</strong><small>Управление местами и пользователями</small></span><span class="profile-action-arrow">›</span></button>':''}
+        <div class="profile-account-actions"><button class="secondary" onclick="deleteAllMyPlaces()">Удалить все мои места</button><button class="danger logout-button" onclick="logout()">Выйти</button></div>
       </div>
-      <button class="primary" style="width:100%" onclick="editProfile()">Редактировать профиль</button>
-      <div class="profile-favorites-panel"><h3>♡ Избранное</h3><p>Все места, которые ты сохранил.</p><button type="button" onclick="showFavorites()">Открыть избранное · ${favorites.length}</button></div>
-      <div class="theme-panel"><h3>Оформление карты</h3><p>Выбери стиль карты. Настройка сохранится на этом устройстве.</p><div class="theme-options">
-        <button type="button" class="theme-option" data-theme-option="light" onclick="setMapTheme('light')"><span class="theme-swatch light"></span>Светлая</button>
-        <button type="button" class="theme-option" data-theme-option="dark" onclick="setMapTheme('dark')"><span class="theme-swatch dark"></span>Тёмная</button>
-        <button type="button" class="theme-option" data-theme-option="neon" onclick="setMapTheme('neon')"><span class="theme-swatch neon"></span>Фиолетовый неон</button>
-      </div></div>
-      <button class="secondary" style="width:100%;margin-top:10px" onclick="showMyPlaces()">Мои места</button>
-      <button class="secondary" style="width:100%;margin-top:10px" onclick="showVisitedPlaces()">✦ Мои путешествия · Посещённые места</button>
-      <button class="danger" style="width:100%;margin-top:10px" onclick="deleteAllMyPlaces()">Удалить все мои места</button>
-      <button class="danger logout-button" style="width:100%;margin-top:10px" onclick="logout()">Выйти</button>
-    </div>
-    <h2>Мои последние места</h2>
-    <div id="myPlaces" class="cards"></div>`;
-  renderCards('myPlaces',own.slice().reverse().slice(0,3));
+      <aside class="profile-side right"><div id="profileNewRight" class="cards"></div></aside>
+    </div>`;
+  renderProfileSideCards('profileNewLeft',leftNewest);
+  renderProfileSideCards('profileNewRight',rightNewest);
   let selectedTheme='dark';try{selectedTheme=localStorage.getItem('vibemap-map-theme')||'dark'}catch(e){}
   document.querySelectorAll('[data-theme-option]').forEach(button=>button.classList.toggle('active',button.dataset.themeOption===selectedTheme));
 }
+
+function renderProfileSideCards(containerId,list){
+  const box=document.getElementById(containerId);
+  if(!box)return;
+  box.innerHTML='';
+  list.forEach(place=>{
+    const card=document.createElement('article');
+    card.className='profile-new-card';
+    const photoUrls=Array.isArray(place.image_urls)&&place.image_urls.length?place.image_urls:(place.image_url?[place.image_url]:[]);
+    const photo=document.createElement('div');photo.className='profile-new-photo';
+    const img=document.createElement('img');img.src=photoUrls[0]||'https://placehold.co/600x400/30264b/ffffff?text=VibeMap';img.alt=place.name||'Фото места';
+    photo.appendChild(img);
+    const controls=document.createElement('div');controls.className='profile-new-controls';
+    const save=document.createElement('button');save.type='button';save.className='profile-new-icon'+(favorites.includes(place.id)?' saved':'');save.textContent=favorites.includes(place.id)?'♥':'♡';save.title='В избранное';
+    save.onclick=async e=>{e.stopPropagation();await toggleFavorite(place.id);save.classList.toggle('saved',favorites.includes(place.id));save.textContent=favorites.includes(place.id)?'♥':'♡'};
+    const moreWrap=document.createElement('div');moreWrap.className='profile-new-more-wrap';
+    const more=document.createElement('button');more.type='button';more.className='profile-new-icon';more.textContent='•••';more.setAttribute('aria-label','Дополнительные действия');
+    const menu=document.createElement('div');menu.className='profile-new-menu';menu.hidden=true;
+    const open=document.createElement('button');open.type='button';open.textContent='Подробнее';open.onclick=()=>openPlaceDetails(place.id);
+    const fav=document.createElement('button');fav.type='button';fav.textContent=favorites.includes(place.id)?'Убрать из избранного':'В избранное';fav.onclick=async()=>{await toggleFavorite(place.id);menu.hidden=true;renderProfile()};
+    menu.append(open,fav);more.onclick=e=>{e.stopPropagation();document.querySelectorAll('.profile-new-menu').forEach(m=>{if(m!==menu)m.hidden=true});menu.hidden=!menu.hidden};
+    moreWrap.append(more,menu);controls.append(save,moreWrap);photo.appendChild(controls);
+    const body=document.createElement('div');body.className='profile-new-body';
+    const title=document.createElement('h3');title.textContent=place.name||'Без названия';
+    const location=document.createElement('p');location.className='profile-new-location';location.textContent='⌖ '+placeAddress(place);
+    const category=document.createElement('span');category.className='profile-new-category';category.textContent=place.category||'Место';
+    body.append(title,location,category);card.append(photo,body);
+    card.addEventListener('click',e=>{if(!e.target.closest('button'))openPlaceDetails(place.id)});
+    box.appendChild(card);
+  });
+}
+
+document.addEventListener('click',e=>{if(!e.target.closest('.profile-new-more-wrap'))document.querySelectorAll('.profile-new-menu').forEach(m=>m.hidden=true)});
 
 function setMapTheme(theme){
   if(!['light','dark','neon'].includes(theme))theme='dark';
@@ -943,9 +1523,10 @@ function loadMapTheme(){
   applyMapTheme(theme);
 }
 function showFavorites(){
+  setProfileSubpageNavigation(true);
   const box=document.getElementById('profile');
   const saved=places.filter(place=>favorites.some(id=>String(id)===String(place.id)));
-  box.innerHTML=`<div class="topline"><h2>♡ Избранное</h2><button class="secondary" onclick="renderProfile()">Назад в профиль</button></div><p class="muted">Места, которые ты сохранил.</p><div id="profileFavorites" class="cards"></div>`;
+  box.innerHTML=`<div class="topline"><h2>♡ Избранное</h2><button class="secondary" onclick="openPage('mapPage',document.querySelector('[data-page=mapPage]'))">← Назад к карте</button></div><p class="muted">Места, которые ты сохранил.</p><div id="profileFavorites" class="cards"></div>`;
   if(saved.length)renderCards('profileFavorites',saved);
   else document.getElementById('profileFavorites').innerHTML='<div class="empty">Пока ничего нет. Сохрани понравившееся место на карте.</div>';
 }
@@ -964,9 +1545,10 @@ async function toggleVisited(placeId){
 
 function showVisitedPlaces(){
   if(!currentUser)return;
+  setProfileSubpageNavigation(true);
   const visited=places.filter(p=>visitedPlaces.some(id=>String(id)===String(p.id)));
   document.getElementById('profile').innerHTML=`
-    <div class="topline"><h2>✦ Мои путешествия</h2><button class="secondary" onclick="renderProfile()">Назад</button></div>
+    <div class="topline"><h2>✦ Мои путешествия</h2><button class="secondary" onclick="openPage('mapPage',document.querySelector('[data-page=mapPage]'))">← Назад к карте</button></div>
     <p class="muted">Места, которые ты уже открыл. Собирай свою карту впечатлений.</p>
     <div class="stats"><div class="stat"><strong>${visited.length}</strong><span>Посещено</span></div></div>
     <div id="visitedPlaces" class="cards"></div>`;
@@ -976,9 +1558,10 @@ function showVisitedPlaces(){
 
 function showMyPlaces(){
   if(!currentUser)return;
-  const own=places.filter(p=>p.user_id===currentUser.id);
+  setProfileSubpageNavigation(true);
+  const own=places.filter(p=>String(p.user_id)===String(currentUser.id));
   document.getElementById('profile').innerHTML=`
-    <div class="topline"><h2>Мои места</h2><button class="secondary" onclick="renderProfile()">Назад</button></div>
+    <div class="topline"><h2>Мои места</h2><button class="secondary" onclick="openPage('mapPage',document.querySelector('[data-page=mapPage]'))">← Назад к карте</button></div>
     <div id="myPlaces" class="cards"></div>`;
   renderCards('myPlaces',own);
 }
@@ -1059,7 +1642,17 @@ function initMap(){
   });
 
   map.on('click',event=>{
-    if(!isPickingLocation)return;
+    // Клик по пустому месту карты возвращает обычный режим и скрывает выбранную карточку.
+    if(!isPickingLocation){
+      activePlaceId=null;
+      document.getElementById('activePlaceBanner')?.classList.remove('visible');
+      renderMapFeaturedPlace(null);
+      markers.forEach(marker=>{
+        const pin=marker.getElement()?.querySelector('.vibemap-pin');
+        if(pin)pin.classList.remove('is-selected');
+      });
+      return;
+    }
     if(!currentUser){cancelPickMode();openAuth();return}
 
     selectedPoint={lat:event.latlng.lat,lng:event.latlng.lng};
@@ -1078,6 +1671,7 @@ function initMap(){
       if(addressInput.value==='Определяем адрес…')addressInput.value=address||'';
     });
     showError('placeError','');
+    cancelPickMode();
     document.getElementById('placeModal').classList.add('show');
   });
 }
@@ -1109,24 +1703,47 @@ async function ensurePlaceAddress(place){
 }
 
 function categoryIconSvg(category){
-  const value=String(category||'').toLowerCase();
-  const common='fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"';
-  if(value.includes('кафе')||value.includes('ресторан')) return `<svg viewBox="0 0 24 24" ${common}><path d="M5 3v7M8 3v7M5 6h3M6.5 10v11M16 3v18M16 3c3 2 4 5 4 8h-4"/></svg>`;
-  if(value.includes('прогул')||value.includes('парк')) return `<svg viewBox="0 0 24 24" ${common}><path d="M12 21v-5"/><path d="M12 2 6.5 9h3L5 14h14l-4.5-5h3z"/><path d="M12 12v4"/></svg>`;
-  if(value.includes('достопримеч')) return `<svg viewBox="0 0 24 24" ${common}><path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6M3 9h18"/><path d="M10 9h4M12 4v5"/></svg>`;
-  if(value.includes('развлеч')) return `<svg viewBox="0 0 24 24" ${common}><path d="M4 7.5 20 4l1 12-16 4z"/><path d="M8 7l1 11M16 5l1 11"/><path d="M10 11h4"/></svg>`;
-  if(value.includes('магаз')) return `<svg viewBox="0 0 24 24" ${common}><path d="M4 9h16v11H4zM3 9l2-5h14l2 5"/><path d="M9 20v-6h6v6M4 9c0 3 4 3 4 0 0 3 4 3 4 0 0 3 4 3 4 0 0 3 4 3 4 0"/></svg>`;
-  return `<svg viewBox="0 0 24 24" ${common}><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>`;
+  const v=String(category||'').toLowerCase();
+  const a='fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round"';
+  // Icons are shared by category chips and map markers, so the visual language stays identical.
+  if(v.includes('ресторан'))return `<svg viewBox="0 0 32 32" ${a}><path d="M5 22h22v3H5zM7 22c1-7 5-11 9-11s8 4 9 11M11 8c-2-2 2-3 0-6m6 6c-2-2 2-3 0-6m6 6c-2-2 2-3 0-6"/><path d="M9 18h14"/></svg>`;
+  if(v.includes('кафе'))return `<svg viewBox="0 0 32 32" ${a}><path d="M5 13h19v7a8 8 0 0 1-8 8h-3a8 8 0 0 1-8-8v-7Zm19 2h2a4 4 0 0 1 0 8h-3M9 9c-3-3 3-3 0-6m7 6c-3-3 3-3 0-6m7 6c-3-3 3-3 0-6"/><path d="M8 17h13"/></svg>`;
+  if(v.includes('прогул')||v.includes('парк')||v.includes('природ'))return `<svg viewBox="0 0 32 32" ${a}><path d="M16 3 8 13h5L6 21h8l-1 6h6l-1-6h8l-7-8h5L16 3Z"/><path d="M16 27v3"/></svg>`;
+  if(v.includes('достопримеч')||v.includes('культур')||v.includes('музей')||v.includes('галере'))return `<svg viewBox="0 0 32 32" ${a}><path d="M4 9 16 3l12 6H4Zm3 2v13m5-13v13m8-13v13m5-13v13M4 27h24M3 9h26"/><path d="M7 24h18"/></svg>`;
+  if(v.includes('развлеч'))return `<svg viewBox="0 0 32 32" ${a}><path d="M8 7h16a5 5 0 0 1 5 5v9a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5v-9a5 5 0 0 1 5-5Z"/><path d="M11 12v8m-4-4h8m8-3h.1m-3 6h.1"/><circle cx="23" cy="12" r="1.7"/><circle cx="20" cy="19" r="1.7"/><path d="M16 3v4"/></svg>`;
+  if(v.includes('магаз'))return `<svg viewBox="0 0 32 32" ${a}><path d="M4 6h3l3 17h15l4-12H9M12 27h.1m12 0h.1"/><circle cx="12" cy="27" r="1.7"/><circle cx="24" cy="27" r="1.7"/><path d="M11 15h15m-14 4h13"/></svg>`;
+  if(v.includes('фото')||v.includes('камер'))return `<svg viewBox="0 0 32 32" ${a}><path d="M4 10h6l3-4h7l3 4h5v17H4V10Z"/><circle cx="16" cy="18" r="6"/><circle cx="16" cy="18" r="2.4"/></svg>`;
+  if(v.includes('тих')||v.includes('спокой'))return `<svg viewBox="0 0 32 32" ${a}><path d="M22 4a12 12 0 1 0 7 21A13 13 0 0 1 22 4Z"/><path d="m25 3 1-2m4 8h2m-8 2 1-2"/></svg>`;
+  if(v.includes('все'))return `<svg viewBox="0 0 32 32" ${a}><circle cx="8" cy="8" r="2.3" fill="currentColor"/><circle cx="16" cy="8" r="2.3" fill="currentColor"/><circle cx="24" cy="8" r="2.3" fill="currentColor"/><circle cx="8" cy="16" r="2.3" fill="currentColor"/><circle cx="16" cy="16" r="2.3" fill="currentColor"/><circle cx="24" cy="16" r="2.3" fill="currentColor"/><circle cx="8" cy="24" r="2.3" fill="currentColor"/><circle cx="16" cy="24" r="2.3" fill="currentColor"/><circle cx="24" cy="24" r="2.3" fill="currentColor"/></svg>`;
+  if(v.includes('другое'))return `<svg viewBox="0 0 32 32" ${a}><path d="m16 2.5 4.1 8.3 9.1 1.3-6.6 6.4 1.6 9.1-8.2-4.3-8.2 4.3 1.6-9.1-6.6-6.4 9.1-1.3L16 2.5Z"/></svg>`;
+  return `<svg viewBox="0 0 32 32" ${a}><path d="m16 2.5 4.1 8.3 9.1 1.3-6.6 6.4 1.6 9.1-8.2-4.3-8.2 4.3 1.6-9.1-6.6-6.4 9.1-1.3L16 2.5Z"/></svg>`;
 }
 
+function featureIconSvg(id){
+  const a='fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"';
+  const icons={
+    wifi:`<svg viewBox="0 0 24 24" ${a}><path d="M2 8a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0m-11 4a5 5 0 0 1 8 0M12 20h.01"/></svg>`,
+    sockets:`<svg viewBox="0 0 24 24" ${a}><path d="M7 3v6m10-6v6M5 9h14v3a7 7 0 0 1-14 0V9Zm7 10v2"/></svg>`,
+    cheap:`<svg viewBox="0 0 24 24" ${a}><path d="m3 12 9-9h8v8l-9 10-8-9Z"/><circle cx="16" cy="8" r="1.5"/></svg>`,
+    date:`<svg viewBox="0 0 24 24" ${a}><path d="M20.8 8.8c0 5-8.8 11-8.8 11s-8.8-6-8.8-11A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 8.8 2.8Z"/></svg>`,
+    friends:`<svg viewBox="0 0 24 24" ${a}><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20v-2a6 6 0 0 1 12 0v2H3Zm13-5a5 5 0 0 1 5 5h-4"/></svg>`,
+    photo:`<svg viewBox="0 0 24 24" ${a}><rect x="3" y="5" width="18" height="16" rx="2"/><circle cx="12" cy="13" r="3"/><path d="m7 5 2-3h6l2 3"/></svg>`,
+    nature:`<svg viewBox="0 0 24 24" ${a}><path d="M20 4C10 4 5 8 5 15c0 3 2 5 5 5 7 0 10-7 10-16Z"/><path d="M4 21c3-5 7-8 12-11"/></svg>`,
+    quiet:`<svg viewBox="0 0 24 24" ${a}><path d="M20 4a9 9 0 1 0 0 16 10 10 0 0 1 0-16Z"/></svg>`
+  };
+  return icons[id]||categoryIconSvg('Другое');
+}
 function categoryColor(category){
-  const value=String(category||'').toLowerCase();
-  if(value.includes('кафе')||value.includes('ресторан'))return '#ef4444';
-  if(value.includes('прогул')||value.includes('парк'))return '#22c55e';
-  if(value.includes('достопримеч'))return '#a855f7';
-  if(value.includes('развлеч'))return '#3b82f6';
-  if(value.includes('магаз'))return '#f59e0b';
-  return '#8b5cf6';
+  const v=String(category||'').toLowerCase();
+  if(v.includes('ресторан'))return '#ff667b';
+  if(v.includes('кафе'))return '#ffb454';
+  if(v.includes('прогул')||v.includes('парк'))return '#4ade80';
+  if(v.includes('достопримеч')||v.includes('культур'))return '#bd83ff';
+  if(v.includes('развлеч'))return '#60a5fa';
+  if(v.includes('магаз'))return '#fbbf24';
+  if(v.includes('тих')||v.includes('спокой'))return '#c084fc';
+  if(v.includes('фото'))return '#22d3ee';
+  return '#c084fc';
 }
 
 function renderCategoryFilters(){
@@ -1134,29 +1751,27 @@ function renderCategoryFilters(){
   if(!box)return;
   box.innerHTML='';
   const categories=[
-    {value:'Все',label:'Все',icon:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>'},
-    {value:'Тихие места',label:'Тихие места',icon:'<svg viewBox="0 0 24 24"><path d="M20 4C10 4 5 8 5 15c0 3 2 5 5 5 7 0 10-7 10-16Z"/><path d="M4 21c3-5 7-8 12-11"/></svg>'},
-    {value:'Кафе',label:'Кафе',icon:'<svg viewBox="0 0 24 24"><path d="M4 8h13v7a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8ZM17 10h2a2 2 0 1 1 0 4h-2M7 3v2M12 3v2"/></svg>'},
-    {value:'Прогулки и парки',label:'Прогулки',icon:'<svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="m10 9-3 4 3 2-1 6m5-12 3 4-3 2 1 6m-7-8h8"/></svg>'},
-    {value:'Достопримечательности',label:'Культура',icon:'<svg viewBox="0 0 24 24"><path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6M3 9h18"/></svg>'},
-    {value:'Развлечения',label:'Развлечения',icon:'<svg viewBox="0 0 24 24"><path d="M4 7.5 20 4l1 12-16 4zM8 7l1 11M16 5l1 11"/></svg>'},
-    {value:'Магазины',label:'Магазины',icon:'<svg viewBox="0 0 24 24"><path d="M4 9h16v11H4zM3 9l2-5h14l2 5M9 20v-6h6v6"/></svg>'},
-    {value:'Ресторан',label:'Рестораны',icon:'<svg viewBox="0 0 24 24"><path d="M5 3v7M8 3v7M5 6h3M6.5 10v11M16 3v18M16 3c3 2 4 5 4 8h-4"/></svg>'},
-    {value:'Другое',label:'Другое',icon:'<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>'}
+    {value:'Ресторан',label:'Рестораны',icon:categoryIconSvg('Ресторан')},
+    {value:'Кафе',label:'Кафе',icon:categoryIconSvg('Кафе')},
+    {value:'Прогулки и парки',label:'Природа',icon:categoryIconSvg('Природа')},
+    {value:'Достопримечательности',label:'Культура',icon:categoryIconSvg('Культура')},
+    {value:'Развлечения',label:'Развлечения',icon:categoryIconSvg('Развлечения')},
+    {value:'Магазины',label:'Магазины',icon:categoryIconSvg('Магазины')},
+    {value:'Другое',label:'Другое',icon:categoryIconSvg('Другое')}
   ];
   categories.forEach(item=>{
     const button=document.createElement('button');
-    button.type='button';button.className='category-chip'+(activeCategoryFilter===item.value?' active':'');
+    button.type='button';button.className='category-chip'+((item.value==='Все'&&selectedMapCategories.size===0)||selectedMapCategories.has(item.value)?' active':'');
+    button.style.setProperty('--pin-color',categoryColor(item.value));
     const icon=document.createElement('span');icon.className='category-chip-icon';icon.innerHTML=item.icon;
-    const label=document.createElement('span');label.textContent=item.label;
+    const label=document.createElement('span');label.className='category-chip-label';label.textContent=item.label;
     button.append(icon,label);
     button.onclick=()=>{
-      if(item.value==='Тихие места'){
-        mapQuietOnly=true;activeCategoryFilter='Все';
-      }else{
-        mapQuietOnly=false;
-        activeCategoryFilter=item.value==='Культура'?'Достопримечательности':item.value;
-      }
+      if(item.value==='Все')selectedMapCategories.clear();
+      else if(selectedMapCategories.has(item.value))selectedMapCategories.delete(item.value);
+      else selectedMapCategories.add(item.value);
+      mapQuietOnly=selectedMapCategories.has('Тихие места');
+      activeCategoryFilter=selectedMapCategories.size===1?[...selectedMapCategories][0]:'Все';
       refreshMarkers();
       renderCategoryFilters();
     };
@@ -1170,7 +1785,7 @@ function renderMapFeaturedPlace(place){
   if(!place){card.hidden=true;card.innerHTML='';return;}
   const photo=(Array.isArray(place.photos)?place.photos[0]:place.image_url)||'';
   const meta=(Array.isArray(place.features)?place.features.slice(0,2).join(' · '):'')||place.category||'Место рядом';
-  card.innerHTML=`${photo?`<img src="${escapeHTML(photo)}" alt="">`:'<div class="map-featured-placeholder">✦</div>'}<div class="map-featured-copy"><strong>${escapeHTML(place.name||'Интересное место')}</strong><span>${escapeHTML(meta)}</span></div><button type="button" class="map-featured-save" aria-label="Открыть место">♧</button>`;
+  card.innerHTML=`${photo?`<img src="${escapeHTML(photo)}" alt="">`:'<div class="map-featured-placeholder">✦</div>'}<div class="map-featured-copy"><strong>${escapeHTML(place.name||'Интересное место')}</strong><span>${escapeHTML(meta)}</span></div><button type="button" class="map-featured-save" aria-label="Добавить в избранное">♡</button>`;
   card.hidden=false;
   card.onclick=event=>{if(event.target.closest('.map-featured-save')){event.stopPropagation();toggleFavorite(place.id);return;}openPlaceDetails(place.id);};
 }
@@ -1180,7 +1795,19 @@ function refreshMarkers(){
   markers.forEach(marker=>map.removeLayer(marker));
   markers.clear();
 
-  places.filter(place=>mapQuietOnly ? (Array.isArray(place.features)&&place.features.includes('quiet')) : (activeCategoryFilter==='Все'||place.category===activeCategoryFilter)).forEach(place=>{
+  places.filter(place=>{
+    if(selectedMapCategories.size===0)return true;
+    const category=String(place.category||'').toLowerCase().trim();
+    const features=Array.isArray(place.features)?place.features.map(value=>String(value).toLowerCase().trim()):[];
+    const description=String(place.description||'').toLowerCase();
+    const matchesQuiet=features.some(value=>value==='quiet'||value.includes('quiet')||value.includes('тих')||value.includes('спокой'))||category.includes('тих')||category.includes('спокой')||description.includes('#тихое')||description.includes('#спокойное');
+    const aliases={'кафе':['кафе','кофейня','кофейни'],'ресторан':['ресторан','рестораны','ресторанчик'],'прогулки и парки':['парк','парки','прогулки','сквер'],'достопримечательности':['достопримечательность','музей','галерея','культура'],'развлечения':['развлечения','кино','клуб','боулинг'],'магазины':['магазин','торговый центр'],'другое':['другое']};
+    return [...selectedMapCategories].some(selected=>{
+      if(selected==='Тихие места')return matchesQuiet;
+      const wanted=selected.toLowerCase();
+      return category===wanted||(aliases[wanted]||[]).some(alias=>category.includes(alias));
+    });
+  }).forEach(place=>{
     const markerIcon=L.divIcon({
       className:'',
       html:`<div class="vibemap-pin" style="--pin-color:${categoryColor(place.category)}"><span>${categoryIconSvg(place.category)}</span></div>`,
@@ -1224,19 +1851,56 @@ function searchMap(){
 function startAdding(){
   if(!currentUser){openAuth();return}
   openPage('mapPage',document.querySelector('[data-page="mapPage"]'));
+  // При переходе к выбору точки закрываем раскрытые категории, не сбрасывая выбранные фильтры.
+  const categoryPanel=document.getElementById('categoryRowWrap');
+  const categoryToggle=document.querySelector('.category-toggle');
+  categoryPanel?.classList.remove('expanded');
+  categoryToggle?.setAttribute('aria-expanded','false');
+  if(categoryToggle){categoryToggle.setAttribute('aria-label','Показать категории');categoryToggle.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h8M16 7h4M4 17h3M11 17h9"/><circle cx="14" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>'}
   hideBanner();
   isPickingLocation=true;
-  document.getElementById('map').style.cursor='crosshair';
-  document.getElementById('pickHintBanner').classList.add('visible');
+  document.body.classList.add('is-picking-location');
+  const mapElement=document.getElementById('map');
+  if(mapElement)mapElement.style.cursor='crosshair';
+  document.getElementById('cancelPickBanner')?.classList.add('visible');
   document.querySelectorAll('nav button').forEach(button=>button.classList.remove('active'));
   document.querySelector('.nav-add-place')?.classList.add('active');
 }
 
 function cancelPickMode(){
   isPickingLocation=false;
+  document.body.classList.remove('is-picking-location');
   const mapElement=document.getElementById('map');
   if(mapElement)mapElement.style.cursor='';
-  document.getElementById('pickHintBanner')?.classList.remove('visible');
+  document.getElementById('cancelPickBanner')?.classList.remove('visible');
+}
+
+function cancelAddingPlace(){
+  // Жёстко завершаем режим выбора точки; обработчик кнопки не должен доходить до карты.
+  isPickingLocation=false;
+  document.body.classList.remove('is-picking-location');
+  const mapElement=document.getElementById('map');
+  if(mapElement)mapElement.style.cursor='';
+  const cancelButton=document.getElementById('cancelPickBanner');
+  cancelButton?.classList.remove('visible');
+  const categoryPanel=document.getElementById('categoryRowWrap');
+  categoryPanel?.classList.remove('expanded');
+  document.querySelector('.category-toggle')?.setAttribute('aria-expanded','false');
+  const modal=document.getElementById('placeModal');
+  modal?.classList.remove('show');
+  selectedPoint=null;
+  if(draftMarker&&map){map.removeLayer(draftMarker);draftMarker=null}
+  ['placeName','placeAddress','placeDescription','placeCoords'].forEach(id=>{const el=document.getElementById(id);if(el)el.value!==undefined?el.value='':el.textContent=''});
+  updatePlaceNamePrompt();
+  const fileInput=document.getElementById('placeImage');if(fileInput)fileInput.value='';
+  selectedPlacePhotos=[];
+  const preview=document.getElementById('placeImagePreview');if(preview)preview.innerHTML='';
+  document.querySelectorAll('#featureInputs input').forEach(input=>{input.checked=false;input.closest('.check-option')?.classList.remove('selected')});
+  showError('placeError','');
+  document.querySelectorAll('nav button').forEach(button=>button.classList.remove('active'));
+  document.getElementById('mapPage')?.classList.add('active');
+  document.body.classList.add('map-view-active');
+  if(map)setTimeout(()=>map.invalidateSize(),120);
 }
 
 function showPlaceBanner(place){
@@ -1252,6 +1916,41 @@ function hideBanner(){
   activePlaceId=null;
 }
 
+function cancelPlaceAndPickAgain(){cancelAddingPlace()}
+
+function renderPlaceCategoryPicker(){
+  const box=document.getElementById('placeCategoryPicker');
+  const select=document.getElementById('placeCategory');
+  if(!box||!select)return;
+  const categories=[
+    {value:'Ресторан',label:'Рестораны',icon:'Ресторан'},
+    {value:'Кафе',label:'Кафе',icon:'Кафе'},
+    {value:'Прогулки и парки',label:'Природа',icon:'Природа'},
+    {value:'Достопримечательности',label:'Культура',icon:'Культура'},
+    {value:'Развлечения',label:'Развлечения',icon:'Развлечения'},
+    {value:'Магазины',label:'Магазины',icon:'Магазины'},
+    {value:'Другое',label:'Другое',icon:'Другое'}
+  ];
+  box.innerHTML='';
+  categories.forEach(item=>{
+    const button=document.createElement('button');
+    button.type='button';
+    button.className='place-category-option'+(select.value===item.value?' selected':'');
+    button.style.setProperty('--pin-color',categoryColor(item.value));
+    button.setAttribute('aria-pressed',select.value===item.value?'true':'false');
+    button.innerHTML=`<span class="place-category-icon">${categoryIconSvg(item.icon)}</span><span class="place-category-label">${item.label}</span>`;
+    button.addEventListener('click',()=>{
+      select.value=item.value;
+      box.querySelectorAll('.place-category-option').forEach(option=>{
+        const active=option===button;
+        option.classList.toggle('selected',active);
+        option.setAttribute('aria-pressed',active?'true':'false');
+      });
+    });
+    box.appendChild(button);
+  });
+}
+
 function renderFeatureInputs(){
   const box=document.getElementById('featureInputs');
   box.innerHTML='';
@@ -1261,9 +1960,10 @@ function renderFeatureInputs(){
     const input=document.createElement('input');
     input.type='checkbox';
     input.value=feature.id;
-    const span=document.createElement('span');
-    span.textContent=feature.label;
-    label.append(input,span);
+    const icon=document.createElement('span');icon.className='feature-icon '+feature.tone;icon.innerHTML=featureIconSvg(feature.id);
+    const span=document.createElement('span');span.textContent=feature.label;
+    label.append(input,icon,span);
+    input.addEventListener('change',()=>label.classList.toggle('selected',input.checked));
     box.appendChild(label);
   });
 }
@@ -1279,6 +1979,26 @@ async function uploadImage(file){
   return db.storage.from('place-images').getPublicUrl(path).data.publicUrl;
 }
 
+function updatePlaceNamePrompt(){
+  const field=document.getElementById('placeName');
+  const button=document.getElementById('publishPlaceButton');
+  if(!field||!button)return;
+  const missing=!field.value.trim();
+  button.textContent=missing?'Введите название места':'Опубликовать';
+  button.classList.toggle('place-name-required',missing);
+  field.classList.toggle('place-name-missing',missing);
+}
+
+function focusPlaceName(){
+  const field=document.getElementById('placeName');
+  if(!field)return;
+  field.focus({preventScroll:true});
+  field.scrollIntoView({behavior:'smooth',block:'center'});
+  field.classList.add('place-name-attention');
+  setTimeout(()=>field.classList.remove('place-name-attention'),950);
+}
+document.getElementById('placeName')?.addEventListener('input',updatePlaceNamePrompt);
+
 async function savePlace(){
   if(!currentUser){openAuth();return}
   if(!selectedPoint){showError('placeError','Сначала выбери точку на карте.');return}
@@ -1292,7 +2012,7 @@ async function savePlace(){
   const features=Array.from(document.querySelectorAll('#featureInputs input:checked')).map(i=>i.value);
   const button=document.querySelector('#placeModal .primary');
 
-  if(!name){showError('placeError','Введи название места.');return}
+  if(!name){updatePlaceNamePrompt();focusPlaceName();return}
 
   setBusy(button,true,'Опубликовать');
   try{
@@ -1309,6 +2029,7 @@ async function savePlace(){
 
     closeModal('placeModal');
     document.getElementById('placeName').value='';
+    updatePlaceNamePrompt();
     document.getElementById('placeDescription').value='';
     document.getElementById('placeAddress').value='';
     document.getElementById('placeImage').value='';
@@ -1320,7 +2041,7 @@ async function savePlace(){
     if(draftMarker){map.removeLayer(draftMarker);draftMarker=null}
 
     await loadEverything();
-    openPage('catalogPage',document.querySelector('[data-page="catalogPage"]'));
+    openPage('mapPage',document.querySelector('[data-page="mapPage"]'));
   }catch(error){showError('placeError',error.message)}
   finally{setBusy(button,false,'Опубликовать')}
 }
@@ -1333,8 +2054,8 @@ function renderCatalogFilters(){
   const categoryGroup=document.createElement('div');categoryGroup.className='catalog-filter-group';
   const categoryTitle=document.createElement('div');categoryTitle.className='catalog-filter-title';categoryTitle.textContent='Категория места';categoryGroup.appendChild(categoryTitle);
   ['Все',...PLACE_CATEGORIES].forEach(category=>{
-    const chip=document.createElement('button');chip.type='button';chip.className='catalog-filter-chip'+(catalogCategoryFilter===category?' active':'');chip.textContent=category;
-    chip.onclick=()=>{catalogCategoryFilter=category;renderCatalogFilters();renderCatalog()};categoryGroup.appendChild(chip);
+    const chip=document.createElement('button');chip.type='button';chip.className='catalog-filter-chip'+((category==='Все'&&selectedCatalogCategories.size===0)||selectedCatalogCategories.has(category)?' active':'');chip.textContent=category;
+    chip.onclick=()=>{if(category==='Все')selectedCatalogCategories.clear();else if(selectedCatalogCategories.has(category))selectedCatalogCategories.delete(category);else selectedCatalogCategories.add(category);catalogCategoryFilter=selectedCatalogCategories.size===1?[...selectedCatalogCategories][0]:'Все';renderCatalogFilters();renderCatalog()};categoryGroup.appendChild(chip);
   });
   box.appendChild(categoryGroup);
   const featureGroup=document.createElement('div');featureGroup.className='catalog-filter-group';
@@ -1779,32 +2500,53 @@ function renderFavorites(){
   renderCards('favorites',places.filter(p=>favorites.some(id=>String(id)===String(p.id))));
 }
 
-// УДАЛЕНИЕ СВОИХ МЕСТ
+// УДАЛЕНИЕ СВОИХ МЕСТ — неоновое окно с анимацией шредера
 async function deletePlace(id){
   const place=places.find(p=>String(p.id)===String(id));
   if(!place||place.user_id!==currentUser?.id)return;
   if(!confirm('Удалить это место?'))return;
-
   const {error}=await db.from('places').delete().eq('id',id);
-  if(error){
-    alert('Не удалось удалить место: '+error.message);
-    return;
-  }
+  if(error){alert('Не удалось удалить место: '+error.message);return;}
   await loadEverything();
 }
-
-async function deleteAllMyPlaces(){
+function deleteAllMyPlaces(){
   if(!currentUser)return;
-  const own=places.filter(p=>p.user_id===currentUser.id);
-  if(!own.length){alert('У тебя пока нет своих мест.');return}
-  if(!confirm('Удалить все свои места?'))return;
-
+  const own=places.filter(p=>String(p.user_id)===String(currentUser.id));
+  if(!own.length)return;
+  const modal=document.getElementById('deletePlacesModal');
+  modal?.classList.remove('shredding');
+  modal?.classList.add('show');
+  modal?.setAttribute('aria-hidden','false');
+}
+function closeDeletePlacesModal(){
+  const modal=document.getElementById('deletePlacesModal');
+  modal?.classList.remove('show','shredding');
+  modal?.setAttribute('aria-hidden','true');
+}
+function closeEmptyPlacesModal(){
+  const modal=document.getElementById('emptyPlacesModal');
+  modal?.classList.remove('show');
+  modal?.setAttribute('aria-hidden','true');
+}
+async function confirmDeleteAllMyPlaces(){
+  if(!currentUser)return;
+  const modal=document.getElementById('deletePlacesModal');
+  const button=modal?.querySelector('.delete-confirm-button');
+  if(button)button.disabled=true;
+  modal?.classList.add('shredding');
+  await new Promise(resolve=>setTimeout(resolve,1100));
   const {error}=await db.from('places').delete().eq('user_id',currentUser.id);
   if(error){
+    modal?.classList.remove('shredding');
+    if(button)button.disabled=false;
     alert('Ошибка удаления: '+error.message);
     return;
   }
+  modal?.classList.remove('show','shredding');
+  modal?.setAttribute('aria-hidden','true');
+  if(button)button.disabled=false;
   await loadEverything();
+  renderProfile();
 }
 
 // АДМИН-ПАНЕЛЬ
@@ -2224,6 +2966,7 @@ function scheduleLiveRefresh(){
 async function startApp(){
   loadMapTheme();
   renderFeatureInputs();
+  renderPlaceCategoryPicker();
   initMap();
   if(!map)return;
 
@@ -2244,5 +2987,257 @@ async function startApp(){
 
 startApp();
 </script>
+
+<div class="modal delete-places-modal" id="deletePlacesModal" aria-hidden="true" onclick="if(event.target===this)closeDeletePlacesModal()">
+  <div class="modal-content delete-places-dialog" role="dialog" aria-modal="true" aria-labelledby="deletePlacesTitle">
+    <div class="delete-shredder-scene"><img class="delete-shredder-art" src="data:image/webp;base64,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" alt="Неоновый шредер измельчает карточку места">
+      <span class="shredder-flash"></span></div>
+    <div class="delete-places-copy">
+      <h2 id="deletePlacesTitle">Вы уверены, что хотите удалить <em>все свои места?</em></h2>
+      <p>Это действие необратимо. Все добавленные вами места будут безвозвратно удалены.</p>
+      <div class="delete-places-actions"><button type="button" class="secondary" onclick="closeDeletePlacesModal()">Отмена</button><button type="button" class="danger delete-confirm-button" onclick="confirmDeleteAllMyPlaces()">Удалить</button></div>
+    </div>
+  </div>
+</div>
+
 </body>
 </html>
+<style>
+/* Центрируем категории во всех интерфейсах: фильтры карты и выбор при добавлении */
+.category-row-wrap{display:none;}
+.category-row-wrap.expanded{display:block;}
+.category-filters{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-items:center!important;}
+#placeModal .place-category-picker{justify-items:stretch;justify-content:center;}
+#placeModal .place-category-option{align-items:center;text-align:center;}
+@media(max-width:700px){
+  .category-row-wrap{max-height:48dvh!important;overflow-y:auto!important;}
+  .category-filters{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(66px,1fr))!important;justify-content:center!important;justify-items:center!important;align-items:center!important;gap:6px!important;overflow:visible!important;}
+  .category-chip{width:100%;max-width:100%;min-width:0!important;}
+  #placeModal .place-category-picker{grid-template-columns:repeat(5,minmax(0,1fr))!important;justify-items:stretch!important;}
+}
+
+/* Особенности подсвечиваются собственным цветом каждой иконки */
+#featureInputs .check-option{--feature-glow:#bd80ff;--feature-rgb:189,128,255;border-color:color-mix(in srgb,var(--feature-glow) 34%,#55466f);}
+#featureInputs .check-option:has(.feature-icon.blue){--feature-glow:#55baff;--feature-rgb:85,186,255;}
+#featureInputs .check-option:has(.feature-icon.purple){--feature-glow:#bd80ff;--feature-rgb:189,128,255;}
+#featureInputs .check-option:has(.feature-icon.gold){--feature-glow:#ffc45b;--feature-rgb:255,196,91;}
+#featureInputs .check-option:has(.feature-icon.pink){--feature-glow:#ff718f;--feature-rgb:255,113,143;}
+#featureInputs .check-option:has(.feature-icon.violet){--feature-glow:#c38aff;--feature-rgb:195,138,255;}
+#featureInputs .check-option:has(.feature-icon.cyan){--feature-glow:#50d9ef;--feature-rgb:80,217,239;}
+#featureInputs .check-option:has(.feature-icon.green){--feature-glow:#55e58d;--feature-rgb:85,229,141;}
+#featureInputs .check-option:has(.feature-icon.lavender){--feature-glow:#c6a0ff;--feature-rgb:198,160,255;}
+#featureInputs .check-option:hover,
+#featureInputs .check-option:focus-within{border-color:var(--feature-glow)!important;box-shadow:0 0 0 1px rgba(var(--feature-rgb),.28),0 0 13px rgba(var(--feature-rgb),.38)!important;}
+#featureInputs .check-option.selected,
+#featureInputs .check-option:has(input:checked){background:linear-gradient(145deg,rgba(var(--feature-rgb),.22),rgba(var(--feature-rgb),.08))!important;border-color:var(--feature-glow)!important;box-shadow:0 0 0 1px rgba(var(--feature-rgb),.35),0 0 16px rgba(var(--feature-rgb),.48),inset 0 0 12px rgba(var(--feature-rgb),.12)!important;color:#fff!important;}
+#featureInputs .check-option.selected .feature-icon,
+#featureInputs .check-option:has(input:checked) .feature-icon{color:var(--feature-glow)!important;filter:drop-shadow(0 0 5px var(--feature-glow)) drop-shadow(0 0 11px var(--feature-glow))!important;}
+
+
+/* Profile action cards — reference-inspired neon styling */
+.profile-action-list{gap:14px;margin:20px 0 0}
+.profile-action-row{min-height:94px;padding:15px 22px;gap:22px;border:1px solid #39334f;border-radius:24px;background:linear-gradient(112deg,rgba(23,19,39,.98),rgba(17,15,30,.98));box-shadow:0 7px 22px #03020b66;transition:background .22s,border-color .22s,box-shadow .22s,transform .22s}
+.profile-action-row:not(.profile-theme-row):hover{transform:translateY(-2px);background:linear-gradient(112deg,#211a36,#171329);border-color:#a477d9;box-shadow:0 0 0 1px #a477d955,0 0 22px #9b5cff55,0 0 38px #9b5cff22}
+.profile-action-icon{width:78px;flex:0 0 78px;font-size:53px;line-height:1;text-align:center;filter:drop-shadow(0 0 10px currentColor)}
+.profile-action-icon.icon-favorites{color:#ff527b;text-shadow:0 0 16px #ff315d99}
+.profile-action-icon.icon-myplaces{color:#b46aff;text-shadow:0 0 17px #9b4dffbb}
+.profile-action-icon.icon-visited{color:#42ed82;text-shadow:0 0 17px #20e96caa}
+.profile-action-icon.icon-theme{color:#ffc94f;text-shadow:0 0 17px #ffb52eaa}
+.profile-action-copy{gap:6px}
+.profile-action-copy strong{font-size:21px;font-weight:800;color:#faf8ff}
+.profile-action-copy small{font-size:15px;color:#c5badc}
+.profile-action-arrow{font-size:37px;color:#c9a7ff;font-weight:400}
+.profile-theme-row{min-height:112px;cursor:default}
+.profile-theme-row:hover{border-color:#39334f;background:linear-gradient(112deg,rgba(23,19,39,.98),rgba(17,15,30,.98));box-shadow:0 7px 22px #03020b66}
+.profile-theme-row .theme-options{gap:16px;margin-left:auto}
+.profile-theme-row .theme-option{width:74px;min-width:74px;height:74px}
+.profile-theme-row .theme-swatch{width:68px;height:68px;border-radius:19px;border:1px solid #746987}
+.profile-theme-row .theme-option.active .theme-swatch{outline:3px solid #b65cff;outline-offset:5px;box-shadow:0 0 17px #a855f7bb,0 0 30px #a855f755}
+.profile-account-actions{opacity:1;margin:18px 0 0;gap:12px}
+.profile-account-actions button{font-size:12px;padding:10px 15px;min-height:38px;border-radius:12px}
+.profile-account-actions button:first-child:hover{background:#491b2a!important;border-color:#ff4268!important;color:#fff!important;box-shadow:0 0 0 1px #ff426888,0 0 18px #ff315d99,0 0 30px #ff315d44!important;filter:none}
+.profile-account-actions .logout-button:hover,.logout-button:hover{background:#a51d42!important;border-color:#ff557d!important;color:#fff!important;box-shadow:0 0 0 1px #ff527b99,0 0 18px #ff245fbb,0 0 30px #ff245f66!important}
+@media(max-width:650px){
+ .profile-action-list{gap:10px;margin-top:16px}
+ .profile-action-row{min-height:76px;padding:11px 13px;gap:12px;border-radius:18px}
+ .profile-action-icon{width:48px;flex-basis:48px;font-size:36px}
+ .profile-action-copy strong{font-size:15px}
+ .profile-action-copy small{font-size:11px}
+ .profile-action-arrow{font-size:29px}
+ .profile-theme-row{min-height:84px}
+ .profile-theme-row .theme-options{gap:9px}
+ .profile-theme-row .theme-option{width:39px;min-width:39px;height:39px}
+ .profile-theme-row .theme-swatch{width:35px;height:35px;border-radius:10px}
+ .profile-theme-row .theme-option.active .theme-swatch{outline-width:2px;outline-offset:3px}
+ .profile-account-actions button{font-size:11px;padding:8px 10px}
+}
+
+
+
+/* Profile rebuilt to match the supplied clean, centered reference */
+#profilePage{background:radial-gradient(ellipse at 50% 35%,#171326 0%,#10101d 62%,#0b0b16 100%)}
+#profilePage>.profile-page-header{width:min(860px,100%);margin:4px auto 28px;padding:0 10px;grid-template-columns:1fr auto 1fr}
+#profilePage>.profile-page-header h1{font-size:28px!important;font-weight:800;letter-spacing:-.4px}
+#profilePage #profile{width:100%;}
+#profilePage .profile-showcase{display:block;width:min(860px,100%);margin:0 auto;padding:0 10px 38px}
+#profilePage .profile-side{display:none!important}
+#profilePage .profile-center{width:100%;max-width:none;margin:0 auto}
+#profilePage .profile-main-card{padding:30px 38px 28px;border-radius:26px;background:linear-gradient(145deg,#1d1a31,#151422);border:1px solid #66518d;box-shadow:0 12px 38px #05040e77}
+#profilePage .profile-identity{gap:26px}
+#profilePage .profile-identity .avatar{width:112px;height:112px;flex-basis:112px;border-radius:50%;border:2px solid #a56af2;background:#2c2342}
+#profilePage .profile-identity h2{font-size:29px!important;font-weight:800;margin-bottom:8px!important}
+#profilePage .profile-identity p{font-size:17px!important;margin:6px 0!important}
+#profilePage .profile-identity .profile-bio{font-size:17px!important}
+#profilePage .stats{gap:12px;margin:28px 0 22px!important}
+#profilePage .stat{padding:18px 8px!important;border-radius:18px;background:#211e35;border:1px solid #38324e}
+#profilePage .stat strong{font-size:30px!important}
+#profilePage .stat span{font-size:15px!important}
+#profilePage .profile-edit-button{min-height:68px;border-radius:19px;font-size:21px;font-weight:800;box-shadow:0 8px 24px #6255f566}
+#profilePage .profile-action-list{gap:14px;margin:26px 6px 0}
+#profilePage .profile-action-row{min-height:96px;padding:15px 25px;gap:22px;border-radius:23px;background:linear-gradient(110deg,#191727,#151421);border:1px solid #39334e;box-shadow:none;transition:border-color .2s,box-shadow .2s,background .2s,transform .2s}
+#profilePage .profile-action-row:not(.profile-theme-row):hover{transform:translateY(-2px);border-color:#9b63d9;background:linear-gradient(110deg,#241b38,#1a172b);box-shadow:0 0 20px #9b5cff33}
+#profilePage .profile-action-icon{width:66px;flex-basis:66px;font-size:43px;filter:drop-shadow(0 0 10px currentColor)}
+#profilePage .icon-favorites{color:#ff527d}
+#profilePage .icon-myplaces{color:#b46bff}
+#profilePage .icon-visited{color:#42e985}
+#profilePage .icon-theme{color:#ffc94f}
+#profilePage .profile-action-copy{gap:7px}
+#profilePage .profile-action-copy strong{font-size:23px;line-height:1.15}
+#profilePage .profile-action-copy small{font-size:16px;line-height:1.25;color:#bdb5ce}
+#profilePage .profile-action-arrow{font-size:36px;color:#cdb4f5}
+#profilePage .profile-theme-row{min-height:104px;cursor:default}
+#profilePage .profile-theme-row:hover{border-color:#514477;box-shadow:none;background:linear-gradient(110deg,#191727,#151421)}
+#profilePage .profile-theme-row .theme-options{gap:16px}
+#profilePage .profile-theme-row .theme-option{width:68px;min-width:68px;height:68px}
+#profilePage .profile-theme-row .theme-swatch{width:64px;height:64px;border-radius:17px}
+#profilePage .profile-theme-row .theme-option.active .theme-swatch{outline:3px solid #b66cff;outline-offset:4px;box-shadow:0 0 18px #a855f7aa}
+#profilePage .profile-account-actions{margin:22px 6px 0;opacity:1}
+#profilePage .profile-account-actions button{min-height:46px;padding:10px 18px;border-radius:24px;font-size:14px}
+#profilePage .profile-account-actions button:first-child:hover{border-color:#ff536d!important;color:#ff8297!important;box-shadow:0 0 16px #ff315d66!important}
+#profilePage .profile-account-actions .logout-button{min-width:100px}
+@media(max-width:650px){
+ #profilePage>.profile-page-header{margin:0 auto 16px;padding:0 8px}
+ #profilePage>.profile-page-header h1{font-size:22px!important}
+ #profilePage .profile-showcase{padding:0 8px 28px}
+ #profilePage .profile-main-card{padding:18px 16px 16px;border-radius:20px}
+ #profilePage .profile-identity{gap:13px}
+ #profilePage .profile-identity .avatar{width:70px;height:70px;flex-basis:70px}
+ #profilePage .profile-identity h2{font-size:19px!important;margin-bottom:4px!important}
+ #profilePage .profile-identity p,#profilePage .profile-identity .profile-bio{font-size:11px!important;margin:3px 0!important}
+ #profilePage .stats{gap:7px;margin:15px 0 13px!important}
+ #profilePage .stat{padding:10px 4px!important;border-radius:13px}
+ #profilePage .stat strong{font-size:22px!important}
+ #profilePage .stat span{font-size:10px!important}
+ #profilePage .profile-edit-button{min-height:45px;font-size:14px;border-radius:13px}
+ #profilePage .profile-action-list{gap:9px;margin:16px 2px 0}
+ #profilePage .profile-action-row{min-height:68px;padding:9px 12px;gap:11px;border-radius:16px}
+ #profilePage .profile-action-icon{width:38px;flex-basis:38px;font-size:29px}
+ #profilePage .profile-action-copy{gap:4px}
+ #profilePage .profile-action-copy strong{font-size:15px}
+ #profilePage .profile-action-copy small{font-size:10px}
+ #profilePage .profile-action-arrow{font-size:27px}
+ #profilePage .profile-theme-row{min-height:72px}
+ #profilePage .profile-theme-row .theme-options{gap:7px}
+ #profilePage .profile-theme-row .theme-option{width:34px;min-width:34px;height:34px}
+ #profilePage .profile-theme-row .theme-swatch{width:31px;height:31px;border-radius:9px}
+ #profilePage .profile-theme-row .theme-option.active .theme-swatch{outline-width:2px;outline-offset:2px}
+ #profilePage .profile-account-actions{margin:13px 2px 0}
+ #profilePage .profile-account-actions button{min-height:34px;padding:7px 10px;font-size:10px}
+}
+
+/* Стабильная геометрия профиля: hover не двигает и не растягивает элементы */
+#profilePage, #profilePage *{box-sizing:border-box}
+#profilePage{overflow-x:hidden}
+#profilePage .profile-showcase,
+#profilePage .profile-center,
+#profilePage .profile-main-card,
+#profilePage .profile-action-list{min-width:0;max-width:100%}
+#profilePage .profile-action-row{transform:none!important;position:relative;min-width:0;}
+#profilePage .profile-action-row:not(.profile-theme-row):hover{transform:none!important}
+#profilePage .profile-action-row:focus-visible{outline:2px solid #a477d9;outline-offset:2px}
+#profilePage .profile-action-copy{min-width:0;overflow-wrap:anywhere}
+#profilePage .profile-action-copy strong,
+#profilePage .profile-action-copy small{overflow-wrap:anywhere}
+#profilePage .profile-theme-row{display:flex;flex-wrap:nowrap;align-items:center}
+#profilePage .profile-theme-row .theme-options{flex:0 0 auto;min-width:0}
+#profilePage .profile-theme-row .theme-option{flex:0 0 auto}
+#profilePage .profile-theme-row .theme-swatch{box-sizing:border-box}
+#profilePage .profile-account-actions{min-width:0}
+#profilePage .profile-account-actions button{flex:0 1 auto;white-space:nowrap}
+@media(max-width:650px){
+ #profilePage .profile-action-row{width:100%;max-width:100%;}
+ #profilePage .profile-theme-row{gap:7px}
+ #profilePage .profile-theme-row .profile-action-copy{flex:1 1 auto}
+ #profilePage .profile-theme-row .theme-options{gap:5px}
+ #profilePage .profile-theme-row .theme-option{width:30px;min-width:30px;height:30px}
+ #profilePage .profile-theme-row .theme-swatch{width:27px;height:27px}
+ #profilePage .profile-account-actions{display:flex;justify-content:space-between;align-items:center}
+}
+/* Restore user-added places on both sides of the profile */
+#profilePage>.profile-page-header{width:min(1480px,100%);}
+#profilePage .profile-showcase{
+  display:grid!important;
+  grid-template-columns:minmax(190px,1fr) minmax(430px,1.55fr) minmax(190px,1fr);
+  align-items:center;
+  gap:20px;
+  width:min(1480px,100%);
+  padding:0 18px 38px;
+}
+#profilePage .profile-side{display:flex!important;flex-direction:column;justify-content:center;gap:14px;min-width:0;}
+#profilePage .profile-side .cards{display:flex;flex-direction:column;gap:14px;}
+#profilePage .profile-side .profile-new-card,
+#profilePage .profile-side.left .profile-new-card,
+#profilePage .profile-side.right .profile-new-card,
+#profilePage .profile-side .profile-new-card:nth-child(even){transform:none!important;}
+#profilePage .profile-side .profile-new-card:hover{transform:none!important;box-shadow:0 0 22px #a855f766,0 8px 24px #05040e99;}
+#profilePage .profile-new-photo{height:clamp(110px,13vw,165px);}
+#profilePage .profile-center{min-width:0;width:100%;}
+@media(max-width:1050px){
+ #profilePage .profile-showcase{grid-template-columns:minmax(145px,.8fr) minmax(390px,1.6fr) minmax(145px,.8fr);gap:10px;padding-left:8px;padding-right:8px;}
+ #profilePage .profile-new-photo{height:115px;}
+}
+@media(max-width:760px){
+ #profilePage .profile-showcase{display:flex!important;flex-direction:column;gap:16px;padding:0 8px 28px;}
+ #profilePage .profile-center{order:0;width:100%;}
+ #profilePage .profile-side{width:100%;order:1;}
+ #profilePage .profile-side .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;}
+ #profilePage .profile-side .profile-new-card{min-width:0;}
+ #profilePage .profile-new-photo{height:95px;}
+ #profilePage .profile-side .profile-new-card .profile-new-body{padding:8px;}
+}
+@media(max-width:480px){
+ #profilePage .profile-side .cards{grid-template-columns:repeat(2,minmax(0,1fr));}
+ #profilePage .profile-new-photo{height:105px;}
+}
+
+
+/* Боковые карточки мест: лёгкий наклон как в референсе + постоянное неоновое свечение */
+#profilePage .profile-side .profile-new-card{
+  transform:rotate(-2.2deg)!important;
+  transform-origin:center center;
+  border:1px solid #9863d5!important;
+  box-shadow:0 9px 26px #07051099,0 0 13px #9b5cff38, inset 0 0 16px #9b5cff0d!important;
+  transition:box-shadow .22s ease,border-color .22s ease,filter .22s ease!important;
+  filter:saturate(1.08);
+}
+#profilePage .profile-side.right .profile-new-card{transform:rotate(2.2deg)!important;}
+#profilePage .profile-side .profile-new-card:nth-child(2){transform:rotate(1.7deg)!important;}
+#profilePage .profile-side .profile-new-card:nth-child(3){transform:rotate(-1.3deg)!important;}
+#profilePage .profile-side.right .profile-new-card:nth-child(2){transform:rotate(-1.7deg)!important;}
+#profilePage .profile-side.right .profile-new-card:nth-child(3){transform:rotate(1.3deg)!important;}
+#profilePage .profile-side .profile-new-card:hover,
+#profilePage .profile-side .profile-new-card:focus-within{
+  border-color:#c08aff!important;
+  box-shadow:0 10px 30px #070510aa,0 0 12px #a855f788,0 0 28px #8b5cf655,inset 0 0 18px #a855f714!important;
+  filter:saturate(1.2) brightness(1.08);
+  /* сохраняем наклон — карточки не прыгают при наведении */
+}
+@media(max-width:760px){
+ #profilePage .profile-side .profile-new-card,
+ #profilePage .profile-side .profile-new-card:nth-child(2),
+ #profilePage .profile-side .profile-new-card:nth-child(3){transform:rotate(-1deg)!important;}
+ #profilePage .profile-side.right .profile-new-card,
+ #profilePage .profile-side.right .profile-new-card:nth-child(2),
+ #profilePage .profile-side.right .profile-new-card:nth-child(3){transform:rotate(1deg)!important;}
+}
+</style>
