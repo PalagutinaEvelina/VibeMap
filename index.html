@@ -3807,6 +3807,44 @@ function selectMood(mood){
   </div>
 </div>
 
+
+<style id="mobile-profile-admin-scroll-fix">
+/* iPhone: прокрутка профиля и админ-панели внутри собственного экрана.
+   Переопределяет более ранние правила, которые отключали overflow у .page. */
+@media (max-width: 700px) {
+  #profilePage.active,
+  #adminPage.active {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    min-height: 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior-y: contain !important;
+    touch-action: pan-y !important;
+    box-sizing: border-box !important;
+    padding-bottom: calc(100px + env(safe-area-inset-bottom)) !important;
+    scrollbar-width: thin;
+  }
+  #profilePage.active *,
+  #adminPage.active * {
+    touch-action: pan-y;
+  }
+  #profilePage #profile,
+  #adminPage > * {
+    min-height: min-content;
+  }
+  #adminPage .admin-section,
+  #adminPage .admin-insights-grid,
+  #adminPage .admin-insights-columns {
+    min-width: 0;
+  }
+}
+</style>
 </body>
 </html>
 <style>
