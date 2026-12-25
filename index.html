@@ -2066,15 +2066,16 @@ async function loadEverything(){
     if(placeError)throw placeError;
     places=placeData||[];
 
-    // Общий счётчик сохранений для всех карточек, подробных окон и меток карты.
-    const {data:allFavoriteRows,error:allFavoritesError}=await db.from('favorites').select('place_id');
+    // Общие счётчики избранного получаем через RPC, чтобы RLS не ограничивал
+    // результат только избранным текущего пользователя. Сами user_id не раскрываем.
     placeFavoriteCounts=new Map();
+    const {data:allFavoriteRows,error:allFavoritesError}=await db.rpc('get_favorite_counts');
     if(allFavoritesError){
-      console.warn('Не удалось получить общий счётчик избранного:',allFavoritesError.message);
+      console.warn('Общие счётчики избранного недоступны. Проверь SQL-функцию get_favorite_counts:',allFavoritesError.message);
     }else{
       (allFavoriteRows||[]).forEach(row=>{
         const key=String(row.place_id);
-        placeFavoriteCounts.set(key,(placeFavoriteCounts.get(key)||0)+1);
+        placeFavoriteCounts.set(key,Number(row.favorite_count)||0);
       });
     }
 
@@ -3729,7 +3730,18 @@ function enableLiveUpdates(){
 }
 function scheduleLiveRefresh(){
   clearTimeout(liveRefreshTimer);
-  liveRefreshTimer=setTimeout(()=>loadEverything(),450);
+  liveRefreshTimer=setTimeout(async()=>{
+    try{
+      await loadEverything();
+      // Если открыто подробное окно места, обновляем отображаемый счётчик.
+      const modal=document.getElementById('detailsModal');
+      const placeId=modal?.dataset?.placeId;
+      if(modal?.classList.contains('show')&&placeId){
+        const place=places.find(item=>String(item.id)===String(placeId));
+        if(place)openPlaceDetails(placeId);
+      }
+    }catch(error){console.warn('Не удалось обновить данные VibeMap:',error)}
+  },500);
 }
 
 // ЗАПУСК
