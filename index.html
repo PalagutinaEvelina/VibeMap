@@ -4890,3 +4890,41 @@ html, body { height:100%; overflow:hidden!important; }
 #profilePage #profile{position:relative;z-index:1;background:transparent!important}
 #profilePage .profile-page-header{position:relative;z-index:2}
 </style>
+
+<style>
+/* iPhone: карточка выбранного места располагается НАД кнопкой добавления,
+   чтобы обе плашки были полностью видны и не перекрывали друг друга. */
+@media screen and (max-width:430px) {
+  .map-featured-card{
+    position:fixed!important;
+    left:12px!important; right:12px!important;
+    bottom:calc(env(safe-area-inset-bottom, 0px) + 94px)!important;
+    width:auto!important; max-width:none!important;
+    min-height:94px!important;
+    z-index:1300!important;
+    box-sizing:border-box!important;
+  }
+  .map-featured-card>img,.map-featured-placeholder{
+    width:88px!important;height:72px!important;flex:0 0 88px!important;
+    object-fit:cover!important;
+  }
+  .map-featured-copy{min-width:0!important;overflow:hidden!important}
+  .map-featured-copy strong,.map-featured-copy span{
+    overflow:hidden!important;text-overflow:ellipsis!important;
+  }
+  .map-add-cta{
+    position:fixed!important;left:12px!important;right:12px!important;
+    bottom:calc(env(safe-area-inset-bottom, 0px) + 12px)!important;
+    width:auto!important;max-width:none!important;
+    min-height:62px!important;z-index:1450!important;
+    box-sizing:border-box!important;
+  }
+  /* Кнопки карты остаются выше карточки и не перекрывают её. */
+  .locate-btn{bottom:calc(env(safe-area-inset-bottom, 0px) + 252px)!important}
+  .zoom-controls{bottom:calc(env(safe-area-inset-bottom, 0px) + 142px)!important}
+}
+@media screen and (max-width:380px){
+  .map-featured-card{bottom:calc(env(safe-area-inset-bottom, 0px) + 92px)!important}
+  .map-featured-card>img,.map-featured-placeholder{width:76px!important;flex-basis:76px!important}
+}
+</style>
