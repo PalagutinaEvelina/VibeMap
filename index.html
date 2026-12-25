@@ -12,7 +12,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#1b222c;color:#f8faf
 button{border:0;cursor:pointer;font-weight:600;transition:transform .15s,filter .15s}
 button:hover{filter:brightness(1.08)}
 button:disabled{opacity:.6;cursor:not-allowed}
-:root{--purple:#6d5dfc;--violet:#4e4cb8;--pink:#8b5cf6;--panel:#181c26;--panel2:#232938;--line:#3b4254;--muted:#aab3c5}
+:root{--purple:#6d5dfc;--violet:#4e4cb8;--pink:#8b5cf6;--panel:#181c26;--panel2:#374977;--line:#3b4254;--muted:#aab3c5}
 header{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:1100;display:flex;align-items:center;gap:12px;padding:7px 18px;border-radius:999px;background:linear-gradient(135deg,#7657f6,#5146c8);border:2px solid rgba(255,255,255,.4);box-shadow:0 6px 22px #6d5dfc66;white-space:nowrap}
 .logo{font-size:24px;font-weight:800;color:#fff}
 #userInfo{font-size:12px;color:#fff!important}
@@ -157,7 +157,29 @@ label{font-size:13px;color:#cbd5e1}
 .comment-date{font-size:10px;color:#94a3b8;margin-top:5px}
 .comment-input{min-height:65px;font-size:13px}
 .comment-photo{width:100%;max-height:280px;object-fit:cover;border-radius:10px;margin-top:10px;display:block;cursor:pointer}
+
+.place-rating{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 10px}
+.rating-stars{display:inline-flex;gap:2px}
+.rating-star{border:0!important;background:transparent!important;color:#697084!important;padding:0 2px!important;font-size:21px!important;line-height:1.2;cursor:pointer}
+.rating-star.active{color:#f6c85f!important;text-shadow:0 0 10px #f6c85f55}
+.rating-meta{font-size:11px;color:#a9a2bb}
+/* Лайк комментария закреплён справа по вертикальному центру */
+.comment{position:relative;padding:14px 116px 14px 12px;min-height:76px}
+.comment-like{position:absolute!important;right:12px!important;top:50%!important;transform:translateY(-50%)!important;margin:0!important;min-width:88px;white-space:nowrap;border:1px solid #51446e!important;background:#302943!important;color:#d9c9ff!important;border-radius:999px!important;padding:8px 11px!important;font-size:11px!important;cursor:pointer;z-index:1}
+.comment-like.liked{color:#ff83b0!important;border-color:#a94d78!important;background:#49283f!important}
+@media(max-width:520px){.comment{padding-right:100px}.comment-like{right:9px!important;min-width:78px;padding:7px 8px!important;font-size:10px!important}}
+/* Пока открыто модальное окно, фон страницы не прокручивается */
+body:has(.modal.show){overflow:hidden!important}
+body:has(.modal.show) .page.active{overflow:hidden!important;overscroll-behavior:none!important}
+#detailsModal .modal-content{overscroll-behavior:contain;scrollbar-width:thin}
+.comment-like.liked{color:#ff83b0!important;border-color:#a94d78!important;background:#49283f!important}
+
 .comment-delete{margin-top:9px;font-size:11px;padding:7px 10px}
+.comment-edit{margin-top:9px;font-size:11px;padding:7px 10px}
+#editPlaceModal .modal-content{border:1px solid #66518d}
+#editPlaceModal label{display:block;margin:10px 0 5px;color:#c9b9e8;font-size:12px}
+#editPlaceModal input,#editPlaceModal textarea,#editPlaceModal select{width:100%;box-sizing:border-box}
+
 .photo-label{display:block;background:#2a3142;color:#ddd6fe;padding:11px;border-radius:12px;margin:8px 0;cursor:pointer;text-align:center}
 .photo-label input{display:none}
 .photo-preview{display:none;width:100%;max-height:180px;object-fit:contain;border-radius:10px;margin:8px 0}
@@ -295,10 +317,13 @@ header{background:linear-gradient(135deg,#7657f6,#5146c8)}
 .map-search-icon{font-size:27px;color:#c4b5fd;line-height:1}
 #mapSearch{position:static;transform:none;width:100%;min-width:0;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;font-size:15px;color:#f8f7ff}
 #mapSearch:focus{outline:none;box-shadow:none}
-.category-toggle{width:48px;height:48px;flex:0 0 48px;border-radius:50%;background:rgba(104,75,190,.28);border:1px solid #ffffff25;color:#d9c8ff;display:grid;place-items:center;padding:0;transition:background .2s,border-color .2s,box-shadow .2s,transform .2s}
-.category-toggle svg{width:25px;height:25px;display:block;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.category-toggle:hover{background:rgba(132,91,255,.42);border-color:#b99aff;box-shadow:0 0 18px #8b5cf688}
-.category-toggle[aria-expanded="true"]{background:#6049bd;border-color:#c4b5fd;box-shadow:0 0 16px #8b5cf688}
+.category-toggle{position:relative;isolation:isolate;width:48px;height:48px;flex:0 0 48px;border-radius:50%;background:linear-gradient(145deg,rgba(132,97,236,.42),rgba(67,49,133,.48));border:1px solid #c8b4ff55;color:#e5d9ff;display:grid;place-items:center;padding:0;overflow:visible;box-shadow:0 5px 16px #08061166,inset 0 1px 0 #ffffff25;transition:background .28s,border-color .28s,box-shadow .28s,transform .28s cubic-bezier(.2,.8,.2,1)}
+.category-toggle:before,.category-toggle:after{content:"";position:absolute;inset:-3px;border-radius:inherit;border:1px solid #b99aff;opacity:0;z-index:-1;pointer-events:none}
+.category-toggle svg{width:25px;height:25px;display:block;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transform-origin:50% 50%;transition:transform .42s cubic-bezier(.2,.8,.2,1),filter .28s}
+.category-toggle:hover{background:linear-gradient(145deg,rgba(151,113,255,.62),rgba(83,61,163,.68));border-color:#d6c5ff;box-shadow:0 0 0 3px #a78bfa22,0 0 24px #8b5cf688,inset 0 1px 0 #ffffff44;transform:translateY(-1px)}
+.category-toggle:active{transform:scale(.88)}
+.category-toggle[aria-expanded="true"]{background:linear-gradient(145deg,#8b6bfa,#5942bd);border-color:#e1d5ff;box-shadow:0 0 0 4px #a78bfa22,0 0 25px #8b5cf6aa,inset 0 1px 0 #ffffff55}
+.category-toggle[aria-expanded="true"] svg{filter:drop-shadow(0 0 5px #fff8)}
 .category-row-wrap{display:none;position:fixed;z-index:1104;top:88px;left:50%;transform:translateX(-50%);width:min(590px,calc(100vw - 28px));padding:10px;border:1px solid #ffffff25;border-radius:20px;background:rgba(10,14,30,.94);box-shadow:0 16px 38px #000b;backdrop-filter:blur(20px)}
 .category-row-wrap.expanded{display:block;animation:categoryDrop .18s ease-out}
 @keyframes categoryDrop{from{opacity:0;transform:translate(-50%,-7px)}to{opacity:1;transform:translate(-50%,0)}}
@@ -441,13 +466,14 @@ nav .nav-add-place.active{background:linear-gradient(145deg,#c4b5fd,#8b5cf6 55%,
 .zoom-btn,.locate-btn{width:54px;height:54px;border-radius:17px;background:rgba(15,20,43,.9);border:1px solid #ffffff30;backdrop-filter:blur(16px);box-shadow:0 8px 25px #0009,0 0 15px #8b5cf622}
 .zoom-btn{font-size:30px}
 .locate-btn{left:28px;right:auto;top:calc(50% - 126px);bottom:auto}
-.map-featured-card{position:fixed;z-index:1100;left:28px;bottom:28px;width:min(470px,42vw);min-height:112px;display:flex;align-items:center;gap:14px;padding:12px;border-radius:24px;background:rgba(15,20,43,.92);border:1px solid #ffffff30;box-shadow:0 14px 38px #0009,0 0 22px #7657f622;backdrop-filter:blur(18px);cursor:pointer;color:#fff}
+.map-featured-card{position:fixed;z-index:1100;left:28px;bottom:28px;width:min(510px,46vw);min-height:132px;display:flex;align-items:center;gap:14px;padding:12px;border-radius:24px;background:rgba(15,20,43,.92);border:1px solid #ffffff30;box-shadow:0 14px 38px #0009,0 0 22px #7657f622;backdrop-filter:blur(18px);cursor:pointer;color:#fff}
 .map-featured-card[hidden]{display:none}
 .map-featured-card>img,.map-featured-placeholder{width:150px;height:86px;flex:0 0 150px;border-radius:15px;object-fit:cover;background:linear-gradient(135deg,#39265e,#172a3d);display:grid;place-items:center}
-.map-featured-copy{min-width:0;flex:1;display:grid;gap:7px}
+.map-featured-copy{min-width:0;flex:1;display:grid;gap:6px}
 .map-featured-copy strong{font-size:17px;line-height:1.25}
 .map-featured-copy span{font-size:13px;color:#b8bad0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.map-featured-save{background:none;color:#f0edff;font-size:27px;padding:6px}
+.map-featured-description{font-size:12px;line-height:1.35;color:#e0def0;display:-webkit-box;line-clamp:2;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal;opacity:.9}
+.map-featured-save{background:none;color:#f0edff;font-size:27px;padding:6px;line-height:1;transition:color .18s ease,transform .18s ease;text-shadow:none}.map-featured-save.saved{color:#fff!important;text-shadow:0 0 10px #ffffff88;transform:scale(1.06)}
 .map-add-cta{position:fixed;z-index:1102;right:28px;bottom:42px;display:flex;align-items:center;gap:13px;padding:16px 30px;border-radius:999px;background:linear-gradient(110deg,#a329ff,#6d28e8 55%,#5018c8);border:1px solid #d6b8ff;color:#fff;font-size:17px;font-weight:750;box-shadow:0 10px 30px #7c2dff88,0 0 30px #8b35ff66}
 .map-add-cta span{font-size:27px;line-height:20px;font-weight:400}
 body.map-view-active nav{display:none!important}
@@ -471,6 +497,8 @@ body:not(.map-view-active) .zoom-controls,body:not(.map-view-active) .locate-btn
  .map-featured-card>img,.map-featured-placeholder{width:112px;height:72px;flex-basis:112px;border-radius:13px}
  .map-featured-copy strong{font-size:14px}
  .map-featured-copy span{font-size:11px}
+ .map-featured-description{font-size:10px;line-height:1.3;-webkit-line-clamp:2}
+ .map-featured-card{min-height:112px}
  .map-featured-save{font-size:23px}
  .map-add-cta{left:50%;right:auto;transform:translateX(-50%);bottom:24px;width:min(345px,calc(100vw - 72px));justify-content:center;padding:13px 22px;font-size:16px;box-shadow:0 9px 28px #7c2dff99,0 0 28px #8b35ff77}
  .map-add-cta span{font-size:25px}
@@ -952,6 +980,298 @@ body.is-picking-location #cancelPickBanner:focus-visible{
  .profile-account-actions button{min-height:28px;padding:5px 8px;font-size:9px}
 }
 
+
+
+/* Профиль VibeMap — компоновка и карточки по референсу */
+@media (min-width: 901px) {
+  #profilePage.active { padding-top: 64px !important; }
+  .profile-page-header { width: min(820px, 100%); margin: 0 auto 12px; }
+  .profile-showcase {
+    width: min(820px, 100%);
+    grid-template-columns: minmax(175px, 1fr) minmax(300px, 1.55fr) minmax(175px, 1fr);
+    gap: 18px;
+    padding: 0 8px 34px;
+    align-items: center;
+  }
+  .profile-center { max-width: none; width: 100%; }
+  .profile-center .profile-main-card { padding: 15px 15px 13px; }
+  .profile-center .profile-identity { gap: 12px; }
+  .profile-center .profile-identity .avatar { width: 58px; height: 58px; flex-basis: 58px; }
+  .profile-center .profile-identity h2 { font-size: 17px; }
+  .profile-center .profile-identity p { font-size: 10px; }
+  .profile-center .stats { margin: 10px 0; gap: 6px; }
+  .profile-center .stat { padding: 8px 4px; }
+  .profile-center .stat strong { font-size: 17px; }
+  .profile-center .stat span { font-size: 9px; }
+  .profile-edit-button { min-height: 36px; font-size: 11px; }
+  .profile-action-list { gap: 7px; margin-top: 10px; }
+  .profile-action-row { min-height: 43px; padding: 6px 10px; gap: 9px; border-radius: 12px; }
+  .profile-action-icon { width: 25px; flex-basis: 25px; font-size: 21px; }
+  .profile-action-copy strong { font-size: 12px; }
+  .profile-action-copy small { font-size: 9px; }
+  .profile-action-arrow { font-size: 22px; }
+  .profile-theme-row { min-height: 46px; }
+  .profile-account-actions { margin-top: 8px; }
+  .profile-account-actions button { min-height: 29px; font-size: 9px; padding: 5px 8px; }
+  .profile-side .cards { gap: 15px; }
+}
+.profile-side .profile-new-card {
+  overflow: visible;
+  border: 1px solid #7650a8;
+  border-radius: 17px;
+  background: linear-gradient(150deg,#1d1930,#111321);
+  box-shadow: 0 7px 22px #05040e99, 0 0 13px #9654e833;
+}
+.profile-new-cover {
+  height: 94px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: visible;
+  border-radius: 16px 16px 0 0;
+  background: linear-gradient(125deg,#38245f 0%,#4a2d70 52%,#291d4a 100%);
+  border-bottom: 1px solid #7650a855;
+}
+.profile-new-brand {
+  color: #fff;
+  font-size: clamp(20px,2vw,27px);
+  font-weight: 800;
+  letter-spacing: -.8px;
+  text-shadow: 0 2px 12px #08061155;
+}
+.profile-new-controls {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.profile-new-icon {
+  width: 27px;
+  height: 27px;
+  border: 1px solid #ffffff25;
+  border-radius: 8px;
+  background: #100e1edb;
+  color: #fff;
+  font-size: 15px;
+  backdrop-filter: blur(8px);
+}
+.profile-new-icon.saved { color: #ff6b91; border-color: #ff6b91; }
+.profile-new-body { padding: 8px 10px 10px; }
+.profile-new-body h3 {
+  margin: 0 0 5px;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 750;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.profile-new-location {
+  margin: 0 0 6px;
+  color: #b8b2c9;
+  font-size: 9px;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.profile-new-category {
+  display: inline-flex;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: linear-gradient(110deg,#61358c,#42236d);
+  color: #eee3ff;
+  font-size: 9px;
+}
+.profile-new-menu {
+  top: 33px;
+  right: 0;
+}
+@media (max-width: 900px) and (min-width: 651px) {
+  .profile-showcase { grid-template-columns: minmax(150px,1fr) minmax(300px,1.5fr); }
+  .profile-center { max-width: none; }
+  .profile-new-cover { height: 88px; }
+}
+@media (max-width: 650px) {
+  .profile-new-cover { height: 92px; }
+  .profile-new-brand { font-size: 23px; }
+  .profile-new-body h3 { font-size: 11px; }
+  .profile-new-location, .profile-new-category { font-size: 9px; }
+}
+
+
+
+/* Стабилизация интерфейса: ничего не должно сдвигать ширину или прыгать при наведении */
+html, body { width:100%; max-width:100%; overflow:hidden!important; }
+body { overscroll-behavior:none; }
+*, *::before, *::after { box-sizing:border-box; }
+main, .page, .modal, .modal-content { min-width:0; }
+.page:not(#mapPage).active {
+  overflow-x:hidden!important;
+  overscroll-behavior:contain;
+  scrollbar-gutter:stable;
+}
+.modal { overflow:hidden; }
+.modal-content {
+  overflow-x:hidden!important;
+  overscroll-behavior:contain;
+  scrollbar-gutter:stable;
+  overflow-y:auto!important;
+}
+.details-modal-content { width:min(680px, calc(100vw - 30px)); }
+.comment {
+  display:block;
+  width:100%;
+  min-width:0;
+  overflow:hidden;
+  padding-right:124px!important;
+}
+.comment-author, .comment-text, .comment-date {
+  max-width:100%;
+  overflow-wrap:anywhere;
+  word-break:break-word;
+}
+.comment-like {
+  right:12px!important;
+  top:50%!important;
+  transform:translateY(-50%)!important;
+  white-space:nowrap!important;
+}
+/* Отключаем сдвиги карточек и кнопок на hover/focus */
+.card:hover, .profile-side .card:hover,
+.category-chip:hover, .category-chip:focus-visible,
+button:hover { translate:none; }
+.card:hover { transform:none!important; }
+@media(max-width:520px){
+  .comment { padding-right:108px!important; }
+  .comment-like { right:8px!important; min-width:82px!important; }
+  .details-modal-content { width:calc(100vw - 20px); }
+}
+
+
+/* Карточка места: полностью отключаем прокрутку и полосу прокрутки */
+#detailsModal{overflow:hidden!important;overscroll-behavior:none!important;touch-action:pan-y!important}
+#detailsModal .modal-content{
+  max-height:calc(100dvh - 32px)!important;
+  overflow:hidden!important;
+  overscroll-behavior:none!important;
+  scrollbar-width:none!important;
+  -ms-overflow-style:none!important;
+  touch-action:pan-y!important;
+}
+#detailsModal .modal-content::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+#detailsModal .details-image{max-height:clamp(150px,34dvh,300px)!important;object-fit:cover}
+
+
+/* Избранное и «Мои места»: прокручивается сама страница профиля,
+   поэтому видны все добавленные карточки, а фон карты остаётся неподвижным. */
+#profilePage.active{
+  position:absolute!important;
+  inset:0!important;
+  height:100dvh!important;
+  max-height:100dvh!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  overscroll-behavior-y:contain!important;
+  -webkit-overflow-scrolling:touch;
+  touch-action:pan-y!important;
+  user-select:auto;
+  scrollbar-width:thin;
+  scrollbar-color:#7657f6 #171426;
+  padding-bottom:calc(110px + env(safe-area-inset-bottom))!important;
+}
+#profilePage.active::-webkit-scrollbar{width:8px}
+#profilePage.active::-webkit-scrollbar-track{background:#171426;border-radius:10px}
+#profilePage.active::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#9b72ff,#5d4bd6);border-radius:10px;border:2px solid #171426}
+#profilePage #profile{min-height:0;padding-bottom:24px}
+#profilePage #profile .cards{align-items:stretch;grid-auto-rows:max-content}
+#profilePage #profile .card{min-height:0}
+@media(max-width:700px){
+  #profilePage.active{padding:76px 12px calc(100px + env(safe-area-inset-bottom))!important}
+  #profilePage #profile .cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:13px}
+}
+
+
+/* Кнопка подбора мест по настроению — отдельно от нижней навигации */
+.mood-topbar-btn{flex:0 0 44px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;line-height:1;padding:0;text-align:center;border:1px solid #bba5ff88;border-radius:15px;background:linear-gradient(145deg,#7654e8,#5137b8);color:#fff;font-size:23px;box-shadow:0 6px 18px #09051570,0 0 15px #8b5cf633;cursor:pointer;transition:transform .18s,box-shadow .18s}
+.mood-topbar-btn:hover,.mood-topbar-btn:focus-visible{transform:translateY(-2px);box-shadow:0 9px 22px #09051590,0 0 20px #a78bfa66;outline:2px solid #c4b5fd;outline-offset:2px}
+@media(max-width:700px){.mood-topbar-btn{flex-basis:42px;width:42px;height:42px;border-radius:14px;font-size:22px;align-items:center;justify-content:center;line-height:1;padding:0}}
+
+/* Mood-based place discovery */
+.mood-modal{z-index:2400}
+.mood-modal-content{width:min(760px,100%);max-width:760px;max-height:88dvh;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#7657f6 #211d35}
+.mood-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin-top:18px}
+.mood-option{min-height:132px;padding:15px 12px;border:1px solid #51466f;border-radius:17px;background:linear-gradient(145deg,#28223f,#1d2030);color:#fff;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:7px;transition:border-color .18s,background .18s,transform .18s,box-shadow .18s}
+.mood-option.active,.mood-option[aria-pressed="true"]{border-color:#c4b5fd;background:linear-gradient(145deg,#493078,#30264f);box-shadow:0 0 0 2px #a78bfa88,0 0 22px #8b5cf699,0 0 38px #7657f644;color:#fff}
+.mood-option.active>span,.mood-option[aria-pressed="true"]>span{filter:drop-shadow(0 0 9px #d8c5ff);transform:scale(1.12)}
+.mood-option:hover,.mood-option:focus-visible{transform:translateY(-3px);border-color:#a78bfa;background:linear-gradient(145deg,#39275c,#24243b);box-shadow:0 10px 24px #7657f633;outline:none}
+.mood-option>span{font-size:27px}
+.mood-option strong{font-size:13px}
+.mood-option small{font-size:11px;line-height:1.35;color:#b9b5cb}
+.mood-results-head{margin:18px 0 4px;color:#ddd6fe;font-size:13px;font-weight:700}
+.mood-results{margin-top:10px!important;max-height:42vh;overflow-y:auto;padding:2px 5px 8px 0;overscroll-behavior:contain}
+.mood-reset{width:100%;margin-top:14px;padding:11px}
+@media(max-width:620px){.mood-modal-content{max-height:90dvh;padding:17px}.mood-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mood-option{min-height:122px;padding:12px 10px}.mood-results{grid-template-columns:1fr!important;max-height:38vh}}
+
+
+/* В карточке места прокручивается только список комментариев, а не всё окно. */
+#detailsModal .comments-list{
+  max-height:min(32dvh,260px);
+  overflow-y:auto;
+  overflow-x:hidden;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  touch-action:pan-y!important;
+  user-select:auto;
+  scrollbar-width:thin;
+  scrollbar-color:#7657f6 #211d35;
+  padding-right:4px;
+}
+#detailsModal .comments-list:empty{display:none}
+#detailsModal .comments-list .comment{margin-bottom:9px}
+
+
+/* Исправление прокрутки комментариев: разрешаем жест прокрутки на списке,
+   при этом само окно места и фон остаются неподвижными. */
+#detailsModal{touch-action:pan-y!important}
+#detailsModal .modal-content{touch-action:pan-y!important;min-height:0!important}
+#detailsModal .comments-list{
+  display:block!important;
+  height:auto!important;
+  max-height: min(38dvh, 320px)!important;
+  min-height:0!important;
+  overflow-y:scroll!important;
+  overflow-x:hidden!important;
+  -webkit-overflow-scrolling:touch!important;
+  touch-action:pan-y!important;
+  overscroll-behavior-y:contain!important;
+  pointer-events:auto!important;
+}
+#detailsModal .comments-list .comment{touch-action:pan-y!important}
+@media(max-width:700px){#detailsModal .comments-list{max-height:min(34dvh,260px)!important}}
+
+
+/* Мягкое усиление свечения маркера места при наведении */
+.leaflet-marker-icon:hover .vibemap-pin span,
+.leaflet-marker-icon:focus-visible .vibemap-pin span{
+  filter:drop-shadow(0 0 6px currentColor) drop-shadow(0 0 12px color-mix(in srgb,currentColor 78%,transparent))!important;
+  transform:scale(1.1)!important;
+}
+.leaflet-marker-icon:hover .vibemap-pin svg,
+.leaflet-marker-icon:focus-visible .vibemap-pin svg{
+  filter:drop-shadow(0 0 3px currentColor)!important;
+}
+
+</style>
+
+<style>
+.admin-maintenance-section{border:1px solid #70445a!important;background:linear-gradient(145deg,#211c2b,#191b27)!important}
+.admin-maintenance-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.admin-maintenance-actions button{min-height:42px;padding:10px 15px;border-radius:12px}
+@media(max-width:700px){.admin-maintenance-actions{display:grid;grid-template-columns:1fr}.admin-maintenance-actions button{width:100%}}
 </style>
 </head>
 <body class="map-view-active">
@@ -960,7 +1280,8 @@ body.is-picking-location #cancelPickBanner:focus-visible{
   <h1>Найди своё место ✨</h1>
   <p class="muted">Открывай интересные места и делись находками.</p>
   <div class="map-topbar">
-    <div class="map-search-wrap"><span class="map-search-icon">⌕</span><input id="mapSearch" class="search" placeholder="Найти место или район" oninput="searchMap()"><button class="category-toggle" type="button" onclick="toggleCategoryList()" aria-expanded="false" aria-controls="categoryRowWrap" aria-label="Показать категории"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h8M16 7h4M4 17h3M11 17h9"/><circle cx="14" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button></div>
+    <div class="map-search-wrap"><span class="map-search-icon">⌕</span><input id="mapSearch" class="search" placeholder="Найти место, метро, улицу или адрес" oninput="searchMap()" onkeydown="if(event.key==='Enter'){event.preventDefault();searchMap(true)}" autocomplete="off"><button class="category-toggle" type="button" onclick="toggleCategoryList()" aria-expanded="false" aria-controls="categoryRowWrap" aria-label="Показать категории"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h8M16 7h4M4 17h3M11 17h9"/><circle cx="14" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button></div>
+    <button class="mood-topbar-btn" type="button" onclick="openMoodFinder()" aria-label="Подобрать места по настроению" title="Подобрать по настроению">☺</button>
     <button class="map-profile-button" type="button" onclick="openProfileFromMap()" aria-label="Открыть профиль"><img id="mapProfileAvatar" src="https://placehold.co/96x96/30265b/e9ddff?text=U" alt=""></button>
   </div>
   <div class="category-row-wrap" id="categoryRowWrap"><div class="category-filters" id="categoryFilters" aria-label="Фильтр по категориям"></div></div>
@@ -995,8 +1316,11 @@ body.is-picking-location #cancelPickBanner:focus-visible{
 </section>
 
 <section id="adminPage" class="page">
-  <h1>⚙ Панель администратора</h1>
-  <p class="muted">Управление VibeMap</p>
+  <div class="admin-page-header">
+    <button class="profile-back-button" type="button" onclick="openPage('profilePage')">← Назад в профиль</button>
+    <div class="admin-page-title"><h1>Панель администратора</h1><p class="muted">Управление VibeMap</p></div>
+    <span class="admin-header-spacer"></span>
+  </div>
   <div class="stats">
     <div class="stat"><strong id="adminPlacesCount">0</strong><span>Места</span></div>
     <div class="stat"><strong id="adminCommentsCount">0</strong><span>Комментарии</span></div>
@@ -1015,6 +1339,15 @@ body.is-picking-location #cancelPickBanner:focus-visible{
     </div>
     <h3 style="margin-top:20px">⚡ Последняя активность</h3>
     <div id="adminActivity"></div>
+  </div>
+  <div class="admin-section admin-maintenance-section">
+    <h2>🧹 Управление содержимым</h2>
+    <p class="muted">Массовые действия доступны только администратору. Перед удалением потребуется подтверждение.</p>
+    <div class="admin-maintenance-actions">
+      <button type="button" class="danger" onclick="adminBulkDelete('comments')">Удалить все комментарии</button>
+      <button type="button" class="danger" onclick="adminBulkDelete('places')">Удалить все места и связанные данные</button>
+      <button type="button" class="danger" onclick="adminBulkDelete('all')">Очистить весь контент</button>
+    </div>
   </div>
   <div class="admin-section">
     <h2>📍 Все места</h2>
@@ -1047,6 +1380,22 @@ body.is-picking-location #cancelPickBanner:focus-visible{
   <button id="adminNavButton" data-page="adminPage" style="display:none" onclick="openPage('adminPage',this)">⚙ Админ</button>
 </nav>
 
+<div class="modal mood-modal" id="moodModal" onclick="if(event.target===this)closeMoodFinder()">
+  <div class="modal-content mood-modal-content">
+    <div class="topline"><div><h2>Какое у тебя настроение?</h2><p class="muted" style="font-size:12px;margin-top:5px">Подберём места под твоё состояние прямо сейчас</p></div><button class="secondary" type="button" onclick="closeMoodFinder()">×</button></div>
+    <div class="mood-options" id="moodOptions">
+      <button class="mood-option" data-mood="calm" onclick="selectMood('calm')"><span>🌿</span><strong>Хочу спокойствия</strong><small>Тихие места, парки, прогулки</small></button>
+      <button class="mood-option" data-mood="fun" onclick="selectMood('fun')"><span>🎉</span><strong>Хочу веселиться</strong><small>Развлечения и яркие впечатления</small></button>
+      <button class="mood-option" data-mood="romantic" onclick="selectMood('romantic')"><span>💜</span><strong>Романтическое</strong><small>Уютные кафе и красивые места</small></button>
+      <button class="mood-option" data-mood="food" onclick="selectMood('food')"><span>🍕</span><strong>Хочу вкусного</strong><small>Кафе и рестораны</small></button>
+      <button class="mood-option" data-mood="explore" onclick="selectMood('explore')"><span>🧭</span><strong>Хочу исследовать</strong><small>Новые места и достопримечательности</small></button>
+      <button class="mood-option" data-mood="photo" onclick="selectMood('photo')"><span>📸</span><strong>Хочу красивых фото</strong><small>Атмосферные и фотогеничные места</small></button>
+    </div>
+    <div class="mood-results-head" id="moodResultsHead" hidden></div>
+    <div id="moodResults" class="cards mood-results" hidden></div>
+    <button class="secondary mood-reset" id="moodReset" type="button" onclick="resetMoodFinder()" hidden>Выбрать другое настроение</button>
+  </div>
+</div>
 <div class="modal logout-modal" id="logoutModal" onclick="if(event.target===this)closeLogoutModal()">
   <div class="modal-content logout-dialog">
     <div class="logout-door-scene"><div class="logout-door"><span></span></div><div class="logout-floor"></div></div>
@@ -1121,6 +1470,18 @@ body.is-picking-location #cancelPickBanner:focus-visible{
 </div>
 </div>
 
+<div class="modal" id="editPlaceModal" onclick="if(event.target===this)closeModal('editPlaceModal')">
+<div class="modal-content">
+  <div class="topline"><h2>Редактировать своё место</h2><button class="secondary" onclick="closeModal('editPlaceModal')">✕</button></div>
+  <input type="hidden" id="editPlaceId">
+  <label>Название</label><input id="editPlaceName" maxlength="90">
+  <label>Категория</label><select id="editPlaceCategory"><option>Кафе</option><option>Ресторан</option><option>Прогулки и парки</option><option>Достопримечательности</option><option>Развлечения</option><option>Магазины</option><option>Другое</option></select>
+  <label>Описание</label><textarea id="editPlaceDescription" rows="4" maxlength="2000"></textarea>
+  <button class="primary" style="width:100%" onclick="savePlaceEdits()">Сохранить изменения</button>
+  <p id="editPlaceError" style="color:#ff7890"></p>
+</div>
+</div>
+
 <div class="modal" id="routeModeModal" onclick="if(event.target===this)closeModal('routeModeModal')">
 <div class="modal-content" style="max-width:390px">
   <div class="topline"><h2>Как добраться?</h2><button class="secondary" onclick="closeModal('routeModeModal')">✕</button></div>
@@ -1178,6 +1539,7 @@ const FEATURES=[
 
 let currentUser=null,profile=null,places=[],comments=[],favorites=[];
 let placeFavoriteCounts=new Map();
+let placeRatings=[],commentLikes=[];
 let visitedPlaces=[];
 
 let selectedPlacePhotos=[];
@@ -1208,6 +1570,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   });
 });
 let map,markers=new Map(),selectedPoint=null,authMode='login',isAdmin=false;
+let searchResultMarker=null,searchDebounceTimer=null,searchRequestId=0;
 let activeCategoryFilter='Все';
 let mapQuietOnly=false;
 let selectedMapCategories=new Set();
@@ -1244,12 +1607,13 @@ function openPage(id,button){
   document.body.classList.toggle('map-view-active',id==='mapPage');
   document.body.classList.toggle('catalog-view-active',id==='catalogPage');
   document.body.classList.toggle('profile-view-active',id==='profilePage');
+  document.body.classList.toggle('admin-view-active',id==='adminPage');
   if(id!=='mapPage')hideBanner();
   document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
   if(button)button.classList.add('active');
   if(id==='mapPage'&&map)setTimeout(()=>map.invalidateSize(),150);
   if(id==='catalogPage'){renderCatalogFilters();renderCatalog();}
-  if(id==='profilePage')renderProfile();
+  if(id==='profilePage'){renderProfile();document.getElementById('profilePage').scrollTop=0;}
   if(id==='adminPage')renderAdmin();
 }
 
@@ -1482,10 +1846,9 @@ function renderProfileSideCards(containerId,list){
   list.forEach(place=>{
     const card=document.createElement('article');
     card.className='profile-new-card';
-    const photoUrls=Array.isArray(place.image_urls)&&place.image_urls.length?place.image_urls:(place.image_url?[place.image_url]:[]);
-    const photo=document.createElement('div');photo.className='profile-new-photo';
-    const img=document.createElement('img');img.src=photoUrls[0]||'https://placehold.co/600x400/30264b/ffffff?text=VibeMap';img.alt=place.name||'Фото места';
-    photo.appendChild(img);
+    const cover=document.createElement('div');cover.className='profile-new-cover';
+    const brand=document.createElement('div');brand.className='profile-new-brand';brand.textContent='VibeMap';
+    cover.appendChild(brand);
     const controls=document.createElement('div');controls.className='profile-new-controls';
     const save=document.createElement('button');save.type='button';save.className='profile-new-icon'+(favorites.includes(place.id)?' saved':'');save.textContent=favorites.includes(place.id)?'♥':'♡';save.title='В избранное';
     save.onclick=async e=>{e.stopPropagation();await toggleFavorite(place.id);save.classList.toggle('saved',favorites.includes(place.id));save.textContent=favorites.includes(place.id)?'♥':'♡'};
@@ -1495,12 +1858,12 @@ function renderProfileSideCards(containerId,list){
     const open=document.createElement('button');open.type='button';open.textContent='Подробнее';open.onclick=()=>openPlaceDetails(place.id);
     const fav=document.createElement('button');fav.type='button';fav.textContent=favorites.includes(place.id)?'Убрать из избранного':'В избранное';fav.onclick=async()=>{await toggleFavorite(place.id);menu.hidden=true;renderProfile()};
     menu.append(open,fav);more.onclick=e=>{e.stopPropagation();document.querySelectorAll('.profile-new-menu').forEach(m=>{if(m!==menu)m.hidden=true});menu.hidden=!menu.hidden};
-    moreWrap.append(more,menu);controls.append(save,moreWrap);photo.appendChild(controls);
+    moreWrap.append(more,menu);controls.append(save,moreWrap);cover.appendChild(controls);
     const body=document.createElement('div');body.className='profile-new-body';
     const title=document.createElement('h3');title.textContent=place.name||'Без названия';
     const location=document.createElement('p');location.className='profile-new-location';location.textContent='⌖ '+placeAddress(place);
     const category=document.createElement('span');category.className='profile-new-category';category.textContent=place.category||'Место';
-    body.append(title,location,category);card.append(photo,body);
+    body.append(title,location,category);card.append(cover,body);
     card.addEventListener('click',e=>{if(!e.target.closest('button'))openPlaceDetails(place.id)});
     box.appendChild(card);
   });
@@ -1529,6 +1892,7 @@ function showFavorites(){
   box.innerHTML=`<div class="topline"><h2>♡ Избранное</h2><button class="secondary" onclick="openPage('mapPage',document.querySelector('[data-page=mapPage]'))">← Назад к карте</button></div><p class="muted">Места, которые ты сохранил.</p><div id="profileFavorites" class="cards"></div>`;
   if(saved.length)renderCards('profileFavorites',saved);
   else document.getElementById('profileFavorites').innerHTML='<div class="empty">Пока ничего нет. Сохрани понравившееся место на карте.</div>';
+  const page=document.getElementById('profilePage'); page.scrollTop=0;
 }
 async function toggleVisited(placeId){
   if(!currentUser){openAuth();return;}
@@ -1564,6 +1928,7 @@ function showMyPlaces(){
     <div class="topline"><h2>Мои места</h2><button class="secondary" onclick="openPage('mapPage',document.querySelector('[data-page=mapPage]'))">← Назад к карте</button></div>
     <div id="myPlaces" class="cards"></div>`;
   renderCards('myPlaces',own);
+  const page=document.getElementById('profilePage'); page.scrollTop=0;
 }
 
 // ЗАГРУЗКА ДАННЫХ
@@ -1588,6 +1953,15 @@ async function loadEverything(){
     const {data:commentData,error:commentError}=await db.from('comments').select('*').order('created_at',{ascending:true});
     if(commentError)throw commentError;
     comments=commentData||[];
+
+    // Рейтинги мест и лайки комментариев (таблицы создаются SQL-файлом рядом с HTML).
+    placeRatings=[];commentLikes=[];
+    const {data:ratingRows,error:ratingError}=await db.from('place_ratings').select('place_id,user_id,rating');
+    if(ratingError){console.warn('Рейтинги пока недоступны. Выполни SQL-настройку:',ratingError.message);}
+    else placeRatings=ratingRows||[];
+    const {data:likeRows,error:likeError}=await db.from('comment_likes').select('comment_id,user_id');
+    if(likeError){console.warn('Лайки комментариев пока недоступны. Выполни SQL-настройку:',likeError.message);}
+    else commentLikes=likeRows||[];
 
     if(currentUser){
       await loadProfile();
@@ -1785,9 +2159,10 @@ function renderMapFeaturedPlace(place){
   if(!place){card.hidden=true;card.innerHTML='';return;}
   const photo=(Array.isArray(place.photos)?place.photos[0]:place.image_url)||'';
   const meta=(Array.isArray(place.features)?place.features.slice(0,2).join(' · '):'')||place.category||'Место рядом';
-  card.innerHTML=`${photo?`<img src="${escapeHTML(photo)}" alt="">`:'<div class="map-featured-placeholder">✦</div>'}<div class="map-featured-copy"><strong>${escapeHTML(place.name||'Интересное место')}</strong><span>${escapeHTML(meta)}</span></div><button type="button" class="map-featured-save" aria-label="Добавить в избранное">♡</button>`;
+  const description=String(place.description||'').trim()||'Откройте место, чтобы посмотреть подробности.';
+  card.innerHTML=`${photo?`<img src="${escapeHTML(photo)}" alt="">`:'<div class="map-featured-placeholder">✦</div>'}<div class="map-featured-copy"><strong>${escapeHTML(place.name||'Интересное место')}</strong><span>${escapeHTML(meta)}</span><div class="map-featured-description">${escapeHTML(description)}</div></div><button type="button" class="map-featured-save${favorites.some(id=>String(id)===String(place.id))?' saved':''}" aria-label="Добавить в избранное">${favorites.some(id=>String(id)===String(place.id))?'♥':'♡'}</button>`;
   card.hidden=false;
-  card.onclick=event=>{if(event.target.closest('.map-featured-save')){event.stopPropagation();toggleFavorite(place.id);return;}openPlaceDetails(place.id);};
+  card.onclick=async event=>{if(event.target.closest('.map-featured-save')){event.stopPropagation();await toggleFavorite(place.id);renderMapFeaturedPlace(place);return;}openPlaceDetails(place.id);};
 }
 
 function refreshMarkers(){
@@ -1818,6 +2193,10 @@ function refreshMarkers(){
     const marker=L.marker([place.lat,place.lng],{icon:markerIcon}).addTo(map);
 
     marker.on('click',()=>{
+      // Плавно приближаем карту к выбранному месту, не отдаляя её,
+      // если пользователь уже смотрит на карту с большим масштабом.
+      const targetZoom=Math.max(map.getZoom(),16);
+      map.flyTo([Number(place.lat),Number(place.lng)],targetZoom,{animate:true,duration:0.75,easeLinearity:0.25});
       markers.forEach(other=>{const el=other.getElement()?.querySelector('.vibemap-pin');if(el)el.classList.remove('is-selected')});
       const pin=marker.getElement()?.querySelector('.vibemap-pin');if(pin)pin.classList.add('is-selected');
       showPlaceBanner(place);renderMapFeaturedPlace(place);ensurePlaceAddress(place);
@@ -1825,26 +2204,134 @@ function refreshMarkers(){
     markers.set(place.id,marker);
   });
 }
-function searchMap(){
-  const query=document.getElementById('mapSearch').value.toLowerCase().trim();
+function searchMap(runImmediately=false){
+  const input=document.getElementById('mapSearch');
   const box=document.getElementById('mapResults');
+  if(!input||!box)return;
+  const raw=input.value.trim(),query=raw.toLocaleLowerCase('ru');
+  const requestId=++searchRequestId;
+  if(searchDebounceTimer)clearTimeout(searchDebounceTimer);
   box.innerHTML='';
-  if(!query)return;
+  if(!raw){box.hidden=true;return;}
+  box.hidden=false;
 
-  places.filter(p=>(p.name+' '+p.description+' '+p.category).toLowerCase().includes(query)).slice(0,8).forEach(place=>{
-    const button=document.createElement('button');
-    button.className='secondary';
-    button.style.width='100%';
-    button.style.textAlign='left';
-    button.style.margin='4px 0';
-    button.textContent='📍 '+place.name;
-    button.onclick=()=>{
-      map.setView([place.lat,place.lng],16);
-      markers.get(place.id)?.openPopup();
-      box.innerHTML='';
-    };
-    box.appendChild(button);
-  });
+  const localMatches=places.filter(p=>
+    [p.name,p.description,p.category,p.address].some(value=>String(value||'').toLocaleLowerCase('ru').includes(query))
+  ).slice(0,6);
+
+  if(localMatches.length){
+    appendSearchHeading(box,'Ваши места');
+    localMatches.forEach(place=>{
+      box.appendChild(makeSearchResultButton('📍',place.name,placeAddress(place),()=>{
+        map.setView([Number(place.lat),Number(place.lng)],16);
+        const marker=markers.get(place.id);
+        if(marker)marker.openPopup();else showPlaceBanner(place);
+        box.innerHTML='';box.hidden=true;
+      }));
+    });
+  }
+  if(raw.length<2){
+    if(!localMatches.length)showSearchMessage(box,'Введите минимум 2 символа');
+    return;
+  }
+
+  const loading=document.createElement('div');
+  loading.className='map-search-status';
+  loading.textContent='Ищем места, станции метро и адреса…';
+  box.appendChild(loading);
+
+  const run=async()=>{
+    try{
+      const response=await fetch('https://photon.komoot.io/api/?q='+encodeURIComponent(raw)+'&limit=8&lang=ru',{headers:{'Accept':'application/json'}});
+      if(!response.ok)throw new Error('search');
+      const data=await response.json();
+      if(requestId!==searchRequestId)return;
+      loading.remove();
+      const features=Array.isArray(data.features)?data.features:[];
+      const seen=new Set();
+      const external=features.filter(feature=>{
+        const props=feature.properties||{},coords=feature.geometry?.coordinates;
+        if(!Array.isArray(coords)||coords.length<2)return false;
+        const key=[props.osm_type,props.osm_id,props.name,coords[0],coords[1]].join('|');
+        if(seen.has(key))return false;
+        seen.add(key);return true;
+      });
+      if(external.length){
+        appendSearchHeading(box,'Места на карте');
+        external.forEach(feature=>{
+          const props=feature.properties||{},coords=feature.geometry.coordinates;
+          const name=props.name||props.street||props.locality||'Без названия';
+          const address=[props.street,props.housenumber,props.district,props.city||props.locality,props.state]
+            .filter(Boolean).filter((value,index,array)=>array.indexOf(value)===index).join(', ');
+          const subtitle=[searchFeatureKind(props),address].filter(Boolean).join(' · ');
+          box.appendChild(makeSearchResultButton(searchFeatureIcon(props),name,subtitle,()=>{
+            if(!map)return;
+            if(searchResultMarker)map.removeLayer(searchResultMarker);
+            const lat=Number(coords[1]),lng=Number(coords[0]);
+            map.setView([lat,lng],searchZoomFor(props));
+            searchResultMarker=L.circleMarker([lat,lng],{
+              radius:10,color:'#fff',weight:2,fillColor:'#8b5cf6',fillOpacity:1
+            }).addTo(map);
+            const popup=document.createElement('div');popup.className='search-map-popup';
+            const title=document.createElement('strong');title.textContent=name;popup.appendChild(title);
+            if(subtitle){const detail=document.createElement('div');detail.textContent=subtitle;detail.className='search-map-popup-detail';popup.appendChild(detail);}
+            searchResultMarker.bindPopup(popup).openPopup();
+            box.innerHTML='';box.hidden=true;
+          }));
+        });
+      }else if(!localMatches.length)showSearchMessage(box,'Ничего не найдено. Попробуйте другое название или адрес.');
+    }catch(error){
+      if(requestId!==searchRequestId)return;
+      loading.remove();
+      if(!localMatches.length)showSearchMessage(box,'Не удалось выполнить поиск. Проверьте подключение к интернету.');
+      console.warn('Ошибка поиска по карте:',error);
+    }
+  };
+  if(runImmediately)run();else searchDebounceTimer=setTimeout(run,500);
+}
+function appendSearchHeading(box,label){
+  const heading=document.createElement('div');heading.className='map-search-heading';heading.textContent=label;box.appendChild(heading);
+}
+function showSearchMessage(box,message){
+  const status=document.createElement('div');status.className='map-search-status';status.textContent=message;box.appendChild(status);
+}
+function makeSearchResultButton(icon,title,subtitle,onSelect){
+  const button=document.createElement('button');button.type='button';button.className='map-search-result';
+  const symbol=document.createElement('span');symbol.className='map-search-result-icon';symbol.textContent=icon;
+  const copy=document.createElement('span');copy.className='map-search-result-copy';
+  const strong=document.createElement('strong');strong.textContent=title;copy.appendChild(strong);
+  if(subtitle){const small=document.createElement('small');small.textContent=subtitle;copy.appendChild(small);}
+  const arrow=document.createElement('span');arrow.className='map-search-result-arrow';arrow.textContent='›';
+  button.append(symbol,copy,arrow);button.onclick=onSelect;return button;
+}
+function searchFeatureKind(props){
+  const type=String(props.osm_value||props.type||props.osm_key||'').toLowerCase();
+  if(type.includes('station')||type.includes('subway')||type.includes('railway'))return 'Станция / транспорт';
+  if(type.includes('restaurant')||type.includes('cafe')||type.includes('fast_food'))return 'Еда и напитки';
+  if(type.includes('park')||type.includes('garden'))return 'Парк / природа';
+  if(type.includes('museum')||type.includes('theatre')||type.includes('gallery'))return 'Культура';
+  if(type.includes('shop')||type.includes('supermarket'))return 'Магазины';
+  if(type.includes('hotel'))return 'Отель';
+  if(type.includes('street'))return 'Улица';
+  return props.osm_key==='place'?'Населённый пункт':'Место на карте';
+}
+function searchFeatureIcon(props){
+  const kind=searchFeatureKind(props);
+  if(kind.includes('транспорт'))return '🚇';
+  if(kind.includes('Еда'))return '☕';
+  if(kind.includes('Парк'))return '🌳';
+  if(kind.includes('Культура'))return '🏛️';
+  if(kind.includes('Магазины'))return '🛍️';
+  if(kind.includes('Отель'))return '🏨';
+  if(kind.includes('Улица'))return '🛣️';
+  return '📍';
+}
+function searchZoomFor(props){
+  const type=String(props.osm_value||props.type||'').toLowerCase();
+  if(type.includes('station')||type.includes('subway')||type.includes('restaurant')||type.includes('cafe'))return 16;
+  if(type.includes('street'))return 15;
+  if(props.osm_key==='place')return 12;
+  return 16;
 }
 
 // ДОБАВЛЕНИЕ МЕСТ
@@ -2120,6 +2607,54 @@ function escapeHTML(value){
   })[char]);
 }
 
+function getPlaceRating(placeId){
+  const rows=placeRatings.filter(r=>String(r.place_id)===String(placeId));
+  const average=rows.length?rows.reduce((sum,r)=>sum+Number(r.rating||0),0)/rows.length:0;
+  const mine=currentUser?rows.find(r=>String(r.user_id)===String(currentUser.id)):null;
+  return {average,count:rows.length,mine:Number(mine?.rating||0)};
+}
+function createPlaceRating(place){
+  const info=getPlaceRating(place.id);
+  const wrap=document.createElement('div');wrap.className='place-rating';
+  const stars=document.createElement('div');stars.className='rating-stars';
+  for(let n=1;n<=5;n++){
+    const star=document.createElement('button');star.type='button';star.className='rating-star'+(n<=Math.round(info.average)?' active':'');
+    star.textContent='★';star.title=`Оценить на ${n} из 5`;
+    star.onclick=()=>setPlaceRating(place.id,n);stars.appendChild(star);
+  }
+  const meta=document.createElement('span');meta.className='rating-meta';
+  meta.textContent=info.count?`${info.average.toFixed(1)} · ${info.count} оценок`:'Пока нет оценок';
+  wrap.append(stars,meta);return wrap;
+}
+async function setPlaceRating(placeId,rating){
+  if(!currentUser){openAuth();return;}
+  const existing=placeRatings.find(r=>String(r.place_id)===String(placeId)&&String(r.user_id)===String(currentUser.id));
+  try{
+    if(existing){
+      const {error}=await db.from('place_ratings').update({rating}).eq('place_id',placeId).eq('user_id',currentUser.id);
+      if(error)throw error;
+    }else{
+      const {error}=await db.from('place_ratings').insert({place_id:placeId,user_id:currentUser.id,rating});
+      if(error)throw error;
+    }
+    await loadEverything();
+  }catch(error){alert('Не удалось сохранить оценку. Проверь SQL-настройку рейтингов: '+error.message);}
+}
+async function toggleCommentLike(commentId){
+  if(!currentUser){openAuth();return;}
+  const liked=commentLikes.some(r=>String(r.comment_id)===String(commentId)&&String(r.user_id)===String(currentUser.id));
+  try{
+    if(liked){
+      const {error}=await db.from('comment_likes').delete().eq('comment_id',commentId).eq('user_id',currentUser.id);
+      if(error)throw error;
+    }else{
+      const {error}=await db.from('comment_likes').insert({comment_id:commentId,user_id:currentUser.id});
+      if(error)throw error;
+    }
+    await loadEverything();
+  }catch(error){alert('Не удалось поставить лайк. Проверь SQL-настройку лайков: '+error.message);}
+}
+
 function renderCards(containerId,list){
   const box=document.getElementById(containerId);
   if(!box)return;
@@ -2151,6 +2686,7 @@ function renderCards(containerId,list){
     const category=document.createElement('div');
     category.className='category';
     category.textContent=place.category;
+    const rating=createPlaceRating(place);
 
     const description=document.createElement('p');
     description.className='description';
@@ -2184,7 +2720,12 @@ function renderCards(containerId,list){
     favorite.onclick=()=>toggleFavorite(place.id);
     actions.appendChild(favorite);
 
-    if(currentUser&&place.user_id===currentUser.id){
+    if(currentUser&&String(place.user_id)===String(currentUser.id)){
+      const edit=document.createElement('button');
+      edit.className='secondary';
+      edit.textContent='✎ Редактировать';
+      edit.onclick=()=>openEditPlace(place.id);
+      actions.appendChild(edit);
       const remove=document.createElement('button');
       remove.className='danger';
       remove.textContent='Удалить';
@@ -2200,7 +2741,7 @@ function renderCards(containerId,list){
     addressLine.className='place-address';
     addressLine.textContent='📍 '+placeAddress(place);
 
-    content.append(title,category,addressLine,description);
+    content.append(title,category,rating,addressLine,description);
     const savedCount=placeFavoriteCounts.get(String(place.id))||0;
     const saved=document.createElement('div');
     saved.className='discovery-save-count';
@@ -2223,6 +2764,9 @@ function openPlaceDetails(placeId){
 
   document.getElementById('detailsTitle').textContent=place.name;
   document.getElementById('detailsCategory').textContent=place.category;
+  let detailsRating=document.getElementById('detailsRating');
+  if(!detailsRating){detailsRating=document.createElement('div');detailsRating.id='detailsRating';document.getElementById('detailsCategory').after(detailsRating);}
+  detailsRating.replaceChildren(createPlaceRating(place));
   let addressLine=document.getElementById('detailsAddress');
   if(!addressLine){
     addressLine=document.createElement('p');
@@ -2286,6 +2830,10 @@ function renderComments(place,box){
   title.textContent='💬 Комментарии ('+list.length+')';
   box.appendChild(title);
 
+  const commentsList=document.createElement('div');
+  commentsList.className='comments-list';
+  box.appendChild(commentsList);
+
   list.forEach(comment=>{
     const item=document.createElement('div');
     item.className='comment';
@@ -2310,12 +2858,23 @@ function renderComments(place,box){
       item.appendChild(image);
     }
 
+    const likes=commentLikes.filter(r=>String(r.comment_id)===String(comment.id));
+    const likedByMe=currentUser&&likes.some(r=>String(r.user_id)===String(currentUser.id));
+    const likeButton=document.createElement('button');likeButton.type='button';likeButton.className='comment-like'+(likedByMe?' liked':'');
+    likeButton.textContent=`${likedByMe?'♥':'♡'} ${likes.length}`;likeButton.onclick=()=>toggleCommentLike(comment.id);
+    item.appendChild(likeButton);
+
     const date=document.createElement('div');
     date.className='comment-date';
     date.textContent=new Date(comment.created_at).toLocaleDateString('ru-RU');
     item.appendChild(date);
 
-    if(currentUser&&comment.user_id===currentUser.id){
+    if(currentUser&&String(comment.user_id)===String(currentUser.id)){
+      const edit=document.createElement('button');
+      edit.className='secondary comment-delete';
+      edit.textContent='✎ Изменить комментарий';
+      edit.onclick=()=>editComment(comment.id);
+      item.appendChild(edit);
       const remove=document.createElement('button');
       remove.className='danger comment-delete';
       remove.textContent='Удалить комментарий';
@@ -2323,7 +2882,7 @@ function renderComments(place,box){
       item.appendChild(remove);
     }
 
-    box.appendChild(item);
+    commentsList.appendChild(item);
   });
 
   if(!list.length){
@@ -2331,7 +2890,7 @@ function renderComments(place,box){
     empty.className='muted';
     empty.style.fontSize='12px';
     empty.textContent='Пока нет комментариев.';
-    box.appendChild(empty);
+    commentsList.appendChild(empty);
   }
 
   if(currentUser){
@@ -2444,6 +3003,66 @@ async function addComment(place,textarea,button,fileInput){
   }
 }
 
+async function editComment(commentId){
+  if(!currentUser)return;
+  const comment=comments.find(c=>String(c.id)===String(commentId));
+  if(!comment||String(comment.user_id)!==String(currentUser.id)){
+    alert('Можно изменять только свои комментарии.');return;
+  }
+  const next=prompt('Измени текст комментария:',comment.body||'');
+  if(next===null)return;
+  const body=next.trim();
+  if(!body&&!comment.image_url){alert('Комментарий не может быть пустым.');return;}
+  try{
+    const {data,error}=await db.from('comments').update({body:body||'📷 Фотография'}).eq('id',commentId).eq('user_id',currentUser.id).select('id');
+    if(error)throw error;
+    if(!data||!data.length)throw new Error('Комментарий не найден или у тебя нет прав на его изменение.');
+    await loadEverything();
+    const place=places.find(p=>String(p.id)===String(comment.place_id));
+    if(place)openPlaceDetails(place.id);
+  }catch(error){alert('Не удалось изменить комментарий: '+error.message);}
+}
+
+function openEditPlace(placeId){
+  if(!currentUser)return;
+  const place=places.find(p=>String(p.id)===String(placeId));
+  if(!place||String(place.user_id)!==String(currentUser.id)){
+    alert('Можно изменять только свои места.');return;
+  }
+  document.getElementById('editPlaceId').value=place.id;
+  document.getElementById('editPlaceName').value=place.name||'';
+  document.getElementById('editPlaceCategory').value=place.category||'Другое';
+  document.getElementById('editPlaceDescription').value=place.description||'';
+  document.getElementById('editPlaceError').textContent='';
+  document.getElementById('editPlaceModal').classList.add('show');
+}
+
+async function savePlaceEdits(){
+  if(!currentUser)return;
+  const id=document.getElementById('editPlaceId').value;
+  const place=places.find(p=>String(p.id)===String(id));
+  if(!place||String(place.user_id)!==String(currentUser.id)){
+    alert('Можно изменять только свои места.');return;
+  }
+  const name=document.getElementById('editPlaceName').value.trim();
+  const category=document.getElementById('editPlaceCategory').value;
+  const description=document.getElementById('editPlaceDescription').value.trim();
+  const errorBox=document.getElementById('editPlaceError');
+  if(!name){errorBox.textContent='Укажи название места.';return;}
+  const button=document.querySelector('#editPlaceModal .primary');
+  setBusy(button,true,'Сохранить изменения');
+  try{
+    const {data,error}=await db.from('places').update({name,category,description})
+      .eq('id',id).eq('user_id',currentUser.id).select('id');
+    if(error)throw error;
+    if(!data||!data.length)throw new Error('Место не найдено или у тебя нет прав на его изменение.');
+    closeModal('editPlaceModal');
+    await loadEverything();
+    if(document.getElementById('detailsModal').classList.contains('show'))openPlaceDetails(id);
+  }catch(error){errorBox.textContent='Не удалось сохранить: '+error.message;}
+  finally{setBusy(button,false,'Сохранить изменения');}
+}
+
 async function deleteComment(commentId){
   if(!currentUser)return;
 
@@ -2547,6 +3166,49 @@ async function confirmDeleteAllMyPlaces(){
   if(button)button.disabled=false;
   await loadEverything();
   renderProfile();
+}
+
+// Массовое управление контентом — только для подтверждённого администратора.
+async function adminBulkDelete(kind){
+  if(!currentUser||!isAdmin){alert('Недостаточно прав.');return;}
+  const labels={comments:'все комментарии',places:'все места и связанные данные',all:'весь пользовательский контент'};
+  const phrase='УДАЛИТЬ';
+  if(prompt(`Будут удалены ${labels[kind]}. Это действие необратимо.
+Для подтверждения введи ${phrase}:`)!==phrase)return;
+  // В таблицах связей нет универсального столбца id: используем реальные FK-поля.
+  const deleteAllRows=async(table)=>{
+    const filters={
+      comment_likes:['comment_id'],
+      place_ratings:['place_id'],
+      favorites:['user_id'],
+      comments:['id'],
+      places:['id']
+    };
+    const column=filters[table];
+    if(!column)throw new Error(`Неизвестная таблица: ${table}`);
+    const result=await db.from(table).delete().not(column,'is',null);
+    if(result.error)throw new Error(`${table}: ${result.error.message}`);
+  };
+  try{
+    if(kind==='comments'||kind==='all'){
+      await deleteAllRows('comment_likes');
+      await deleteAllRows('comments');
+    }
+    if(kind==='places'||kind==='all'){
+      // Удаляем дочерние данные до мест, чтобы не оставить осиротевшие записи.
+      await deleteAllRows('place_ratings');
+      await deleteAllRows('favorites');
+      await deleteAllRows('comment_likes');
+      await deleteAllRows('comments');
+      await deleteAllRows('places');
+    }
+    await loadEverything();
+    if(typeof renderAdmin==='function')await renderAdmin();
+    alert('Удаление завершено.');
+  }catch(error){
+    console.error('Admin bulk delete failed:',error);
+    alert('Не удалось выполнить удаление. Проверьте права RLS и таблицы Supabase. Подробности: '+error.message);
+  }
 }
 
 // АДМИН-ПАНЕЛЬ
@@ -2986,6 +3648,43 @@ async function startApp(){
 }
 
 startApp();
+
+// Подбор мест по текущему настроению
+const MOOD_RULES={
+ calm:{title:'Спокойствие',terms:['парк','прогул','тих','природ','набереж','сквер','озер','сад'],cats:['прогулки и парки','тихие места','красивые фото'],features:['тихо','спокойно','природа','уединение']},
+ fun:{title:'Веселье',terms:['развлеч','игр','аттракцион','кино','клуб','актив'],cats:['развлечения'],features:['активно','весело']},
+ romantic:{title:'Романтика',terms:['уют','вид','закат','свидан','красив','атмосфер'],cats:['кафе','ресторан','красивые фото','тихие места'],features:['романтика','красивый вид','уютно']},
+ food:{title:'Вкусная еда',terms:['еда','кофе','десерт','кухн','завтрак','обед'],cats:['кафе','ресторан'],features:['еда','кофе']},
+ explore:{title:'Исследования',terms:['музей','истор','архитект','памятник','галере','достопримеч'],cats:['достопримечательности','магазины','другое'],features:['интересно','необычно']},
+ photo:{title:'Красивые фотографии',terms:['фото','вид','панорам','красив','арт'],cats:['красивые фото','достопримечательности','прогулки и парки'],features:['фотогенично','красивый вид']}
+};
+function openMoodFinder(){
+ const modal=document.getElementById('moodModal');if(!modal)return;
+ resetMoodFinder();modal.classList.add('show');
+}
+function closeMoodFinder(){document.getElementById('moodModal')?.classList.remove('show')}
+function resetMoodFinder(){
+ const opts=document.getElementById('moodOptions'),head=document.getElementById('moodResultsHead'),results=document.getElementById('moodResults'),reset=document.getElementById('moodReset');
+ if(opts){opts.hidden=false;opts.querySelectorAll('.mood-option').forEach(button=>{button.classList.remove('active');button.setAttribute('aria-pressed','false')})}if(head){head.hidden=true;head.textContent=''}if(results){results.hidden=true;results.innerHTML=''}if(reset)reset.hidden=true;
+}
+function selectMood(mood){
+ const rule=MOOD_RULES[mood];if(!rule)return;
+ document.querySelectorAll('#moodOptions .mood-option').forEach(button=>{const selected=button.dataset.mood===mood;button.classList.toggle('active',selected);button.setAttribute('aria-pressed',selected?'true':'false')});
+ const norm=v=>String(v||'').toLocaleLowerCase('ru-RU');
+ const score=place=>{
+  const category=norm(place.category),hay=[place.name,place.description,place.address,place.category,...(place.features||[])].map(norm).join(' ');
+  let n=0;
+  if(rule.cats.some(c=>category.includes(c)))n+=5;
+  if((place.features||[]).some(f=>rule.features.some(t=>norm(f).includes(t))))n+=4;
+  rule.terms.forEach(t=>{if(hay.includes(t))n+=2});
+  return n;
+ };
+ const ranked=(places||[]).map(p=>({place:p,score:score(p)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).map(x=>x.place);
+ const opts=document.getElementById('moodOptions'),head=document.getElementById('moodResultsHead'),results=document.getElementById('moodResults'),reset=document.getElementById('moodReset');
+ opts.hidden=true;head.hidden=false;head.textContent='Подборка под настроение «'+rule.title+'» · '+ranked.length+' мест';results.hidden=false;reset.hidden=false;
+ if(ranked.length){renderCards('moodResults',ranked)}else{results.innerHTML='<div class="empty">Пока не нашли подходящих мест. Попробуй другое настроение или добавь описание и особенности к местам.</div>'}
+}
+
 </script>
 
 <div class="modal delete-places-modal" id="deletePlacesModal" aria-hidden="true" onclick="if(event.target===this)closeDeletePlacesModal()">
@@ -3240,4 +3939,824 @@ startApp();
  #profilePage .profile-side.right .profile-new-card:nth-child(2),
  #profilePage .profile-side.right .profile-new-card:nth-child(3){transform:rotate(1deg)!important;}
 }
+
+
+/* Финальная подгонка профиля: экран без прокрутки и строка темы без переносов */
+body:has(#profilePage.active) {
+  overflow: hidden !important;
+}
+#profilePage.active {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100%;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: 54px 12px 10px !important;
+}
+#profilePage.active .profile-page-header {
+  flex: 0 0 auto;
+  width: min(820px, 100%);
+  margin: 0 auto 8px;
+  padding: 0 8px;
+}
+#profilePage.active .profile-showcase {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto;
+  width: min(820px, 100%);
+  margin: 0 auto;
+  padding: 4px 8px 8px;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 1.55fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  overflow: hidden;
+}
+#profilePage.active .profile-center {
+  min-height: 0;
+  width: 100%;
+  max-width: none;
+}
+#profilePage.active .profile-side {
+  min-width: 0;
+  max-height: 100%;
+  justify-content: center;
+}
+#profilePage.active .profile-side .cards {
+  min-width: 0;
+  gap: 12px;
+}
+#profilePage.active .profile-side .profile-new-card {
+  min-width: 0;
+}
+#profilePage.active .profile-center .profile-main-card {
+  padding: 13px 14px 11px;
+}
+#profilePage.active .profile-center .profile-identity {
+  gap: 10px;
+}
+#profilePage.active .profile-center .profile-identity .avatar {
+  width: 54px;
+  height: 54px;
+  flex-basis: 54px;
+}
+#profilePage.active .profile-center .profile-identity h2 {
+  font-size: 17px;
+}
+#profilePage.active .profile-center .profile-identity p {
+  font-size: 10px;
+  line-height: 1.25;
+}
+#profilePage.active .profile-center .stats {
+  margin: 9px 0;
+  gap: 6px;
+}
+#profilePage.active .profile-center .stat {
+  padding: 7px 4px;
+}
+#profilePage.active .profile-center .stat strong {
+  font-size: 17px;
+}
+#profilePage.active .profile-edit-button {
+  min-height: 36px;
+  padding: 7px 10px;
+  font-size: 11px;
+}
+#profilePage.active .profile-action-list {
+  gap: 6px;
+  margin: 9px 0 0;
+}
+#profilePage.active .profile-action-row {
+  min-height: 43px;
+  padding: 6px 10px;
+  gap: 9px;
+  border-radius: 13px;
+}
+#profilePage.active .profile-action-icon {
+  width: 27px;
+  flex-basis: 27px;
+  font-size: 21px;
+}
+#profilePage.active .profile-action-copy {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+#profilePage.active .profile-action-copy strong {
+  font-size: 12px;
+  line-height: 1.2;
+}
+#profilePage.active .profile-action-copy small {
+  font-size: 9px;
+  line-height: 1.2;
+}
+#profilePage.active .profile-action-arrow {
+  font-size: 22px;
+}
+#profilePage.active .profile-theme-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  min-height: 54px;
+}
+#profilePage.active .profile-theme-row .profile-action-copy {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+}
+#profilePage.active .profile-theme-row .profile-action-copy strong,
+#profilePage.active .profile-theme-row .profile-action-copy small {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+#profilePage.active .profile-theme-row .theme-options {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 7px;
+  margin-left: auto;
+}
+#profilePage.active .profile-theme-row .theme-option {
+  flex: 0 0 30px;
+  width: 30px;
+  min-width: 30px;
+  height: 30px;
+}
+#profilePage.active .profile-theme-row .theme-swatch {
+  width: 29px;
+  height: 29px;
+}
+#profilePage.active .profile-account-actions {
+  margin-top: 7px;
+}
+#profilePage.active .profile-account-actions button {
+  min-height: 28px;
+  padding: 4px 8px;
+  font-size: 9px;
+}
+@media (max-width: 900px) {
+  #profilePage.active .profile-showcase {
+    grid-template-columns: minmax(0, .72fr) minmax(300px, 1.5fr);
+    gap: 10px;
+  }
+  #profilePage.active .profile-side.right { display: none; }
+  #profilePage.active .profile-side.left .profile-new-card:nth-child(n+3) { display: none; }
+}
+@media (max-width: 650px) {
+  #profilePage.active { padding: 48px 8px 8px !important; }
+  #profilePage.active .profile-page-header { margin-bottom: 5px; }
+  #profilePage.active .profile-showcase {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0;
+    padding: 0 4px;
+  }
+  #profilePage.active .profile-center {
+    width: 100%;
+    max-width: 480px;
+    flex: 0 1 auto;
+  }
+  #profilePage.active .profile-side { display: none !important; }
+  #profilePage.active .profile-center .profile-main-card { padding: 10px 11px 9px; }
+  #profilePage.active .profile-center .profile-identity .avatar {
+    width: 48px;
+    height: 48px;
+    flex-basis: 48px;
+  }
+  #profilePage.active .profile-center .profile-identity h2 { font-size: 15px; }
+  #profilePage.active .profile-center .profile-identity p { font-size: 9px; }
+  #profilePage.active .profile-center .stats { margin: 7px 0; gap: 5px; }
+  #profilePage.active .profile-center .stat { padding: 6px 3px; }
+  #profilePage.active .profile-center .stat strong { font-size: 15px; }
+  #profilePage.active .profile-center .stat span { font-size: 9px; }
+  #profilePage.active .profile-edit-button { min-height: 33px; font-size: 10px; }
+  #profilePage.active .profile-action-list { gap: 5px; margin-top: 7px; }
+  #profilePage.active .profile-action-row { min-height: 39px; padding: 5px 8px; }
+  #profilePage.active .profile-action-copy strong { font-size: 11px; }
+  #profilePage.active .profile-action-copy small { font-size: 8px; }
+  #profilePage.active .profile-theme-row { min-height: 46px; gap: 6px; }
+  #profilePage.active .profile-theme-row .theme-options { gap: 5px; }
+  #profilePage.active .profile-theme-row .theme-option {
+    flex-basis: 25px; width: 25px; min-width: 25px; height: 25px;
+  }
+  #profilePage.active .profile-theme-row .theme-swatch { width: 24px; height: 24px; }
+  #profilePage.active .profile-account-actions { margin-top: 6px; }
+}
+@media (max-height: 680px) and (min-width: 651px) {
+  #profilePage.active { padding-top: 38px !important; }
+  #profilePage.active .profile-center .profile-main-card { padding: 9px 11px 8px; }
+  #profilePage.active .profile-action-list { gap: 4px; margin-top: 6px; }
+  #profilePage.active .profile-action-row { min-height: 37px; padding: 4px 8px; }
+  #profilePage.active .profile-theme-row { min-height: 43px; }
+  #profilePage.active .profile-account-actions { margin-top: 4px; }
+}
+
+
+
+/* Увеличенный профиль и аккуратное поведение боковых карточек */
+@media (min-width: 901px) {
+  #profilePage.active .profile-page-header {
+    width: min(1040px, 100%);
+  }
+  #profilePage.active .profile-showcase {
+    width: min(1040px, 100%);
+    grid-template-columns: minmax(220px, 1fr) minmax(390px, 1.55fr) minmax(220px, 1fr);
+    gap: 22px;
+  }
+  #profilePage.active .profile-center .profile-main-card {
+    padding: 17px 18px 15px;
+  }
+  #profilePage.active .profile-center .profile-identity .avatar {
+    width: 64px;
+    height: 64px;
+    flex-basis: 64px;
+  }
+  #profilePage.active .profile-center .profile-identity h2 {
+    font-size: 19px;
+  }
+  #profilePage.active .profile-center .profile-identity p {
+    font-size: 11px;
+  }
+  #profilePage.active .profile-center .stats {
+    margin: 12px 0;
+    gap: 8px;
+  }
+  #profilePage.active .profile-center .stat {
+    padding: 9px 5px;
+  }
+  #profilePage.active .profile-center .stat strong {
+    font-size: 19px;
+  }
+  #profilePage.active .profile-edit-button {
+    min-height: 40px;
+    font-size: 12px;
+  }
+  #profilePage.active .profile-action-list {
+    gap: 8px;
+    margin-top: 12px;
+  }
+  #profilePage.active .profile-action-row {
+    min-height: 49px;
+    padding: 8px 12px;
+  }
+  #profilePage.active .profile-action-copy strong {
+    font-size: 13px;
+  }
+  #profilePage.active .profile-action-copy small {
+    font-size: 10px;
+  }
+  #profilePage.active .profile-theme-row {
+    min-height: 56px;
+  }
+  #profilePage.active .profile-theme-row .theme-option {
+    flex-basis: 33px;
+    width: 33px;
+    min-width: 33px;
+    height: 33px;
+  }
+  #profilePage.active .profile-theme-row .theme-swatch {
+    width: 32px;
+    height: 32px;
+  }
+  #profilePage.active .profile-side .cards {
+    gap: 17px;
+  }
+  #profilePage.active .profile-new-cover {
+    height: 108px;
+  }
+  #profilePage.active .profile-new-brand {
+    font-size: 29px;
+  }
+  #profilePage.active .profile-new-body {
+    padding: 10px 12px 12px;
+  }
+  #profilePage.active .profile-new-body h3 {
+    font-size: 12px;
+  }
+  #profilePage.active .profile-new-location,
+  #profilePage.active .profile-new-category {
+    font-size: 10px;
+  }
+}
+/* Наклон в покое, выравнивание при наведении — с приоритетом над углами карточек */
+#profilePage.active .profile-side.left .profile-new-card:nth-child(1) { transform: rotate(-3.2deg) translateX(-2px); }
+#profilePage.active .profile-side.left .profile-new-card:nth-child(2) { transform: rotate(2.7deg) translateX(5px); }
+#profilePage.active .profile-side.left .profile-new-card:nth-child(3) { transform: rotate(-2deg) translateX(-3px); }
+#profilePage.active .profile-side.right .profile-new-card:nth-child(1) { transform: rotate(3deg) translateX(2px); }
+#profilePage.active .profile-side.right .profile-new-card:nth-child(2) { transform: rotate(-2.7deg) translateX(-5px); }
+#profilePage.active .profile-side.right .profile-new-card:nth-child(3) { transform: rotate(2deg) translateX(3px); }
+#profilePage.active .profile-side .profile-new-card {
+  transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease;
+}
+#profilePage.active .profile-side.left .profile-new-card:hover,
+#profilePage.active .profile-side.right .profile-new-card:hover {
+  transform: translateY(-5px) rotate(0deg) scale(1.025) !important;
+  z-index: 8;
+  border-color: #c18aff;
+  box-shadow: 0 14px 32px #05040ecc, 0 0 22px #a855f766;
+}
+
+
+
+/* Кнопки разделов профиля — немного крупнее и удобнее для нажатия */
+#profilePage.active .profile-action-list {
+  gap: 9px;
+}
+#profilePage.active .profile-action-row {
+  min-height: 56px;
+  padding: 10px 14px;
+  gap: 12px;
+  border-radius: 15px;
+}
+#profilePage.active .profile-action-icon {
+  width: 31px;
+  flex-basis: 31px;
+  font-size: 25px;
+}
+#profilePage.active .profile-action-copy strong {
+  font-size: 14px;
+  line-height: 1.2;
+}
+#profilePage.active .profile-action-copy small {
+  font-size: 11px;
+  line-height: 1.25;
+}
+#profilePage.active .profile-action-arrow {
+  font-size: 26px;
+}
+#profilePage.active .profile-theme-row {
+  min-height: 60px;
+}
+@media (max-width: 650px) {
+  #profilePage.active .profile-action-list { gap: 6px; }
+  #profilePage.active .profile-action-row {
+    min-height: 47px;
+    padding: 7px 10px;
+    gap: 9px;
+  }
+  #profilePage.active .profile-action-icon {
+    width: 28px;
+    flex-basis: 28px;
+    font-size: 22px;
+  }
+  #profilePage.active .profile-action-copy strong { font-size: 12px; }
+  #profilePage.active .profile-action-copy small { font-size: 9px; }
+  #profilePage.active .profile-action-arrow { font-size: 23px; }
+  #profilePage.active .profile-theme-row { min-height: 51px; }
+}
+
+
+
+/* Админ-панель VibeMap — единый стиль с профилем */
+body.admin-view-active nav {
+  display: none !important;
+}
+body.admin-view-active {
+  overflow: hidden;
+}
+#adminPage.active {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  box-sizing: border-box;
+  overflow-y: auto !important;
+  overflow-x: hidden;
+  padding: 34px max(18px, calc((100vw - 1120px) / 2)) 42px !important;
+  background:
+    radial-gradient(ellipse at 50% 0%, #21163d 0%, #111322 48%, #0c0d19 100%) !important;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.admin-page-header {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  margin: 0 auto 24px;
+}
+.admin-page-header .profile-back-button { justify-self: start; }
+.admin-page-title { text-align: center; }
+.admin-page-title h1 {
+  margin: 0 0 5px !important;
+  font-size: 27px !important;
+  letter-spacing: -.5px;
+}
+.admin-page-title p { margin: 0; font-size: 13px; }
+.admin-header-spacer { display: block; }
+#adminPage > .stats {
+  max-width: 900px;
+  margin: 0 auto 20px;
+  gap: 14px;
+}
+#adminPage > .stats .stat {
+  padding: 18px 12px;
+  border: 1px solid #49416d;
+  border-radius: 17px;
+  background: linear-gradient(145deg,#292344,#191a2b);
+  box-shadow: 0 8px 24px #05040e66;
+}
+#adminPage > .stats .stat strong {
+  color: #e6d9ff;
+  font-size: 29px;
+}
+#adminPage > .stats .stat span {
+  font-size: 12px;
+  color: #c9c1dc;
+}
+#adminPage .admin-section {
+  max-width: 1120px;
+  margin: 16px auto;
+  padding: 20px;
+  border: 1px solid #40385f;
+  border-radius: 19px;
+  background: linear-gradient(150deg,#1e1d32,#151727);
+  box-shadow: 0 12px 30px #05040e66;
+}
+#adminPage .admin-section h2 {
+  font-size: 18px;
+  margin: 0 0 14px;
+}
+#adminPage .admin-insights .topline {
+  align-items: center;
+  gap: 12px;
+}
+#adminPage .admin-insight-card {
+  padding: 17px;
+  border-radius: 15px;
+  background: linear-gradient(145deg,#302653,#211d38);
+  border: 1px solid #5d4b8c;
+}
+#adminPage .admin-insight-card span { font-size: 12px; }
+#adminPage .admin-insight-card strong { font-size: 32px; }
+#adminPage .admin-insight-card small { font-size: 11px; }
+#adminPage .admin-insights-columns > div,
+#adminPage #adminActivity {
+  min-width: 0;
+}
+#adminPage .admin-user {
+  background: linear-gradient(145deg,#25233c,#191a2b);
+  border: 1px solid #403b5d;
+  border-radius: 14px;
+}
+#adminPage .cards { gap: 13px; }
+#adminPage .card {
+  border: 1px solid #49416d;
+  background: linear-gradient(150deg,#24213b,#171827);
+}
+#adminPage button.secondary {
+  border-radius: 11px;
+}
+@media (max-width: 700px) {
+  #adminPage.active {
+    padding: 18px 12px 28px !important;
+  }
+  .admin-page-header {
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .admin-page-title {
+    text-align: right;
+  }
+  .admin-page-title h1 { font-size: 20px !important; }
+  .admin-page-title p { font-size: 10px; }
+  .admin-header-spacer { display: none; }
+  .admin-page-header .profile-back-button {
+    min-height: 34px;
+    padding: 7px 10px;
+    font-size: 10px;
+  }
+  #adminPage > .stats { gap: 7px; margin-bottom: 12px; }
+  #adminPage > .stats .stat { padding: 12px 5px; }
+  #adminPage > .stats .stat strong { font-size: 22px; }
+  #adminPage > .stats .stat span { font-size: 10px; }
+  #adminPage .admin-section { padding: 13px; margin: 11px auto; }
+  #adminPage .admin-insights-grid { gap: 8px; }
+}
+
+
+/* Поиск по карте: свои места + геопоиск улиц, станций метро и POI */
+#mapResults{width:min(460px,calc(100vw - 28px));max-height:min(58vh,520px);overflow-y:auto;padding:8px;border:1px solid #554779;border-radius:17px;background:linear-gradient(155deg,#1d1b30f7,#121522f7);box-shadow:0 16px 42px #05040ecc,0 0 18px #8b5cf622;backdrop-filter:blur(16px)}
+#mapResults:empty,#mapResults[hidden]{display:none!important}
+.map-search-heading{padding:8px 10px 5px;color:#bda7ed;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.map-search-result{width:100%;display:flex;align-items:center;gap:11px;margin:3px 0;padding:10px 11px;text-align:left;border:1px solid transparent;border-radius:12px;background:#242139;color:#f5f0ff;cursor:pointer;transition:background .16s,border-color .16s,transform .16s}
+.map-search-result:hover{background:#30264b;border-color:#8d65ce;transform:translateX(2px)}
+.map-search-result-icon{width:32px;height:32px;flex:0 0 32px;display:grid;place-items:center;border-radius:10px;background:#49356d;font-size:16px}
+.map-search-result-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+.map-search-result-copy strong{font-size:12px;line-height:1.25;overflow-wrap:anywhere}
+.map-search-result-copy small{color:#aaa3bf;font-size:10px;line-height:1.3}
+.map-search-result-arrow{color:#cbb8f3;font-size:22px}
+.map-search-status{padding:12px 10px;color:#bdb5d0;font-size:11px;line-height:1.4}
+.search-map-popup{color:#191528;font-size:13px;font-weight:700}
+.search-map-popup-detail{margin-top:4px;color:#5f5870;font-size:11px;font-weight:400}
+@media(max-width:700px){#mapResults{top:156px;max-height:52vh}.map-search-result{padding:9px;gap:9px}}
+
+
+/* Финальная прокрутка разделов профиля: Избранное, Мои места и путешествия */
+html, body { height:100%; overflow:hidden!important; }
+#profilePage.active {
+  position:fixed!important;
+  top:0!important; right:0!important; bottom:0!important; left:0!important;
+  width:100%!important; height:auto!important; min-height:0!important;
+  max-height:none!important;
+  overflow-x:hidden!important; overflow-y:scroll!important;
+  overscroll-behavior-y:contain!important;
+  -webkit-overflow-scrolling:touch!important;
+  touch-action:pan-y!important;
+  scrollbar-width:auto!important;
+  scrollbar-color:#9270ff #171426!important;
+  padding:90px max(24px,calc((100vw - 1180px)/2)) 120px!important;
+}
+#profilePage.active::-webkit-scrollbar { display:block!important; width:12px!important; }
+#profilePage.active::-webkit-scrollbar-track { background:#171426!important; }
+#profilePage.active::-webkit-scrollbar-thumb { background:linear-gradient(180deg,#a78bfa,#6046d8)!important; border:3px solid #171426!important; border-radius:20px!important; }
+#profilePage #profile { display:block!important; width:100%!important; min-height:max-content!important; height:auto!important; overflow:visible!important; padding-bottom:40px!important; }
+#profilePage #profile .cards { display:grid!important; grid-auto-rows:max-content!important; align-items:stretch!important; overflow:visible!important; height:auto!important; max-height:none!important; padding-bottom:30px!important; }
+#profilePage #profile .card { height:auto!important; min-height:0!important; overflow:visible!important; }
+#profilePage #profile .topline, #profilePage #profile > .muted { flex-shrink:0!important; }
+@media(max-width:700px){
+  #profilePage.active { padding:76px 12px calc(110px + env(safe-area-inset-bottom))!important; }
+  #profilePage #profile .cards { grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))!important; gap:13px!important; }
+}
+
+
+/* Исправление прокрутки комментариев: разрешаем жест прокрутки на списке,
+   при этом само окно места и фон остаются неподвижными. */
+#detailsModal{touch-action:pan-y!important}
+#detailsModal .modal-content{touch-action:pan-y!important;min-height:0!important}
+#detailsModal .comments-list{
+  display:block!important;
+  height:auto!important;
+  max-height: min(38dvh, 320px)!important;
+  min-height:0!important;
+  overflow-y:scroll!important;
+  overflow-x:hidden!important;
+  -webkit-overflow-scrolling:touch!important;
+  touch-action:pan-y!important;
+  overscroll-behavior-y:contain!important;
+  pointer-events:auto!important;
+}
+#detailsModal .comments-list .comment{touch-action:pan-y!important}
+@media(max-width:700px){#detailsModal .comments-list{max-height:min(34dvh,260px)!important}}
+</style>
+
+
+/* FIX: прокрутка полного списка в «Избранном» и «Моих местах» */
+html, body { height:100%; overflow:hidden!important; }
+#profilePage.active {
+  display:block!important;
+  position:fixed!important;
+  inset:0!important;
+  width:100%!important;
+  height:100vh!important;
+  height:100dvh!important;
+  max-height:none!important;
+  overflow-y:scroll!important;
+  overflow-x:hidden!important;
+  overscroll-behavior-y:contain!important;
+  -webkit-overflow-scrolling:touch!important;
+  touch-action:pan-y!important;
+  padding:90px max(24px,calc((100vw - 1180px)/2)) calc(130px + env(safe-area-inset-bottom))!important;
+  scrollbar-width:auto!important;
+}
+#profilePage.active::-webkit-scrollbar { display:block!important; width:9px!important; }
+#profilePage.active::-webkit-scrollbar-track { background:#171426!important; }
+#profilePage.active::-webkit-scrollbar-thumb { background:#7657f6!important; border-radius:12px!important; border:2px solid #171426!important; }
+#profilePage #profile { display:block!important; height:auto!important; min-height:0!important; overflow:visible!important; padding-bottom:30px!important; }
+#profilePage #profile .cards { display:grid!important; height:auto!important; max-height:none!important; overflow:visible!important; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); align-content:start!important; }
+#profilePage #profile .card { min-height:0!important; }
+@media(max-width:700px){
+  #profilePage.active { padding:78px 14px calc(120px + env(safe-area-inset-bottom))!important; }
+  #profilePage #profile .cards { grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr)); }
+}
+
+<style>
+/* Мобильная адаптация: удобная навигация, крупные зоны нажатия и компактная карта */
+@media (max-width: 700px) {
+  html, body { min-height:100%; -webkit-text-size-adjust:100%; }
+  button, a, input, select, textarea { touch-action:manipulation; }
+  button { -webkit-tap-highlight-color:transparent; }
+
+  header {
+    top:max(8px, env(safe-area-inset-top));
+    min-height:44px; padding:5px 12px; gap:8px;
+    border-radius:16px; max-width:calc(100vw - 24px);
+  }
+  .logo { font-size:19px; }
+  #userInfo { max-width:100px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  #authButton { min-height:36px; padding:7px 10px; }
+
+  #mapSearch {
+    top:64px; width:calc(100vw - 24px); min-height:46px;
+    padding:12px 16px; font-size:16px; border-radius:15px;
+  }
+  .category-filters {
+    top:116px; width:calc(100vw - 20px); max-height:76px;
+    overflow-x:auto!important; overflow-y:hidden!important;
+    display:flex!important; flex-wrap:nowrap!important; justify-content:flex-start!important;
+    padding:3px 2px 8px; gap:7px; scrollbar-width:none;
+  }
+  .category-filters::-webkit-scrollbar { display:none; }
+  .category-chip { width:auto; min-height:38px; padding:9px 12px; font-size:12px; }
+  .mood-floating-btn {
+    top:auto; right:12px; bottom:calc(91px + env(safe-area-inset-bottom));
+    min-height:44px; padding:10px 14px; border-radius:14px;
+    font-size:12px; box-shadow:0 6px 20px #09051599;
+  }
+  .zoom-controls { left:10px; top:auto; bottom:calc(150px + env(safe-area-inset-bottom)); transform:none; gap:7px; }
+  .zoom-btn { width:40px; height:40px; border-radius:12px; }
+  .locate-btn { right:12px; bottom:calc(148px + env(safe-area-inset-bottom)); width:42px; height:42px; border-radius:13px; }
+
+  nav {
+    left:10px; right:10px; bottom:max(8px, env(safe-area-inset-bottom));
+    transform:none; width:auto; max-width:none; justify-content:flex-start;
+    gap:4px; padding:6px; border-radius:17px;
+    overflow-x:auto; overflow-y:hidden; scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+  }
+  nav::-webkit-scrollbar { display:none; }
+  nav button {
+    flex:0 0 auto; min-height:44px; min-width:62px;
+    padding:9px 11px; border-radius:12px; font-size:12px;
+  }
+
+  .profile-page-header, .catalog-page-header {
+    display:grid; grid-template-columns:1fr auto; align-items:center;
+    gap:10px; margin-bottom:14px;
+  }
+  .profile-page-header h1 { font-size:20px; text-align:right; }
+  .profile-back-button {
+    min-height:44px; padding:10px 13px; border-radius:14px;
+    font-size:13px; white-space:nowrap; box-shadow:0 4px 13px #05040e66;
+  }
+  .topline { align-items:center; flex-wrap:wrap; gap:9px; }
+  .topline h2 { font-size:19px; }
+  .topline > button, .topline .secondary {
+    min-height:44px; padding:10px 14px; border-radius:13px;
+    font-size:13px; white-space:nowrap;
+  }
+
+  /* На телефоне внутренние страницы прокручиваются естественно */
+  main { overflow:hidden; }
+  .page:not(#mapPage).active {
+    position:absolute; inset:0; width:100%; height:100dvh;
+    overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;
+    padding:calc(62px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom));
+  }
+  #profilePage.active { overflow-y:auto!important; padding:62px 12px 24px!important; }
+
+  .modal { padding:8px; align-items:flex-end; }
+  .modal-content {
+    width:100%; max-width:none; max-height:calc(92dvh - env(safe-area-inset-top));
+    padding:17px; border-radius:22px 22px 16px 16px;
+    overflow-y:auto; overscroll-behavior:contain;
+  }
+  .modal .topline { position:sticky; top:-17px; z-index:2; padding:4px 0 10px; background:inherit; }
+  .mood-modal-content { max-height:90dvh; padding:16px; }
+  .mood-option { min-height:112px; border-radius:16px; }
+  .mood-reset { min-height:46px; border-radius:14px; }
+
+  .cards { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .cards .card { min-width:0; }
+  .card button, .card a { min-height:40px; }
+}
+@media (max-width: 390px) {
+  header { gap:6px; padding:5px 9px; }
+  .logo { font-size:17px; }
+  #userInfo { max-width:74px; font-size:10px; }
+  nav button { min-width:56px; padding:8px 9px; font-size:11px; }
+  .profile-page-header h1 { font-size:17px; }
+  .profile-back-button { padding:9px 10px; font-size:12px; }
+  .cards { grid-template-columns:1fr; }
+}
+
+/* Исправление прокрутки комментариев: разрешаем жест прокрутки на списке,
+   при этом само окно места и фон остаются неподвижными. */
+#detailsModal{touch-action:pan-y!important}
+#detailsModal .modal-content{touch-action:pan-y!important;min-height:0!important}
+#detailsModal .comments-list{
+  display:block!important;
+  height:auto!important;
+  max-height: min(38dvh, 320px)!important;
+  min-height:0!important;
+  overflow-y:scroll!important;
+  overflow-x:hidden!important;
+  -webkit-overflow-scrolling:touch!important;
+  touch-action:pan-y!important;
+  overscroll-behavior-y:contain!important;
+  pointer-events:auto!important;
+}
+#detailsModal .comments-list .comment{touch-action:pan-y!important}
+@media(max-width:700px){#detailsModal .comments-list{max-height:min(34dvh,260px)!important}}
+</style>
+
+<style id="mobile-no-page-scroll-fix">
+/* Мобильный режим: экран приложения фиксирован, страница не прокручивается */
+@media (max-width: 700px) {
+  html, body {
+    width:100%; height:100%; min-height:0; max-height:100%;
+    overflow:hidden!important; overscroll-behavior:none!important;
+    position:fixed!important; inset:0!important;
+  }
+  body { touch-action:pan-x pan-y; }
+  main { height:100dvh!important; min-height:0!important; overflow:hidden!important; }
+  #mapPage, .page:not(#profilePage), #profilePage {
+    max-height:100dvh!important; height:100dvh!important;
+    overflow:hidden!important; overscroll-behavior:none!important;
+  }
+  .page:not(#mapPage).active, #profilePage.active {
+    position:fixed!important; inset:0!important;
+    height:100dvh!important; max-height:100dvh!important;
+    overflow:hidden!important; padding-bottom:calc(76px + env(safe-area-inset-bottom))!important;
+  }
+  /* Прокрутка документа отключена; длинные окна остаются доступными внутри себя */
+  .modal-content, #mapResults {
+    overscroll-behavior:contain!important;
+  }
+}
+
+/* Исправление прокрутки комментариев: разрешаем жест прокрутки на списке,
+   при этом само окно места и фон остаются неподвижными. */
+#detailsModal{touch-action:pan-y!important}
+#detailsModal .modal-content{touch-action:pan-y!important;min-height:0!important}
+#detailsModal .comments-list{
+  display:block!important;
+  height:auto!important;
+  max-height: min(38dvh, 320px)!important;
+  min-height:0!important;
+  overflow-y:scroll!important;
+  overflow-x:hidden!important;
+  -webkit-overflow-scrolling:touch!important;
+  touch-action:pan-y!important;
+  overscroll-behavior-y:contain!important;
+  pointer-events:auto!important;
+}
+#detailsModal .comments-list .comment{touch-action:pan-y!important}
+@media(max-width:700px){#detailsModal .comments-list{max-height:min(34dvh,260px)!important}}
+
+
+/* Карточка места: прокручивается всё содержимое, включая форму нового комментария.
+   Это гарантирует доступ к кнопке публикации на коротких мобильных экранах. */
+#detailsModal{
+  align-items:flex-start!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  -webkit-overflow-scrolling:touch!important;
+  touch-action:pan-y!important;
+  padding:12px!important;
+}
+#detailsModal .details-modal-content{
+  width:min(760px,100%)!important;
+  max-height:calc(100dvh - 24px)!important;
+  height:auto!important;
+  min-height:0!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  overscroll-behavior:contain!important;
+  -webkit-overflow-scrolling:touch!important;
+  touch-action:pan-y!important;
+  scrollbar-width:thin;
+  scrollbar-color:#7657f6 #211d35;
+}
+#detailsModal .comments-list{
+  height:auto!important;
+  max-height:none!important;
+  overflow:visible!important;
+  touch-action:auto!important;
+}
+#detailsModal .comment-input,
+#detailsModal .photo-label,
+#detailsModal .photo-preview,
+#detailsModal #detailsComments>button{
+  flex-shrink:0;
+}
+@media(max-width:700px){
+  #detailsModal{padding:8px!important;align-items:flex-start!important}
+  #detailsModal .details-modal-content{
+    max-height:calc(100dvh - 16px)!important;
+    padding:13px 14px!important;
+    margin:0 auto!important;
+  }
+}
+
+</style>
+
+<style>
+/* Компактная кнопка лайка комментария: только сердце и количество лайков */
+.comment-like{min-width:52px!important;width:auto!important;padding:8px 10px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:4px!important;font-size:13px!important;letter-spacing:.2px}
+@media(max-width:520px){.comment{padding-right:76px!important}.comment-like{min-width:48px!important;padding:7px 8px!important;font-size:12px!important}}
 </style>
